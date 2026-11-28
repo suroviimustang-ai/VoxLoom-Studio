@@ -26,8 +26,8 @@
   },
   {
     "path": ".github/workflows/release.yml",
-    "bytes": 4641,
-    "sha256": "c6785e6de86efee6eea2d6332c867f3006cef5e6d101e424e762b7b6134cdc84"
+    "bytes": 4666,
+    "sha256": "ddb8baaec5e21b5c27f3ff783fdebc71d214c96d639811e8ad591eb673cb4220"
   },
   {
     "path": ".gitignore",
@@ -1136,8 +1136,8 @@
   },
   {
     "path": "voxloom/smoke.py",
-    "bytes": 8386,
-    "sha256": "392584d86172289c9a6beb5c3d49a00a909dd11ab578d69f6d97c3558cd08197"
+    "bytes": 8610,
+    "sha256": "db212eebd3a3c51f92c6361aba6cff4cb9452cd65865eaedf21a5419d17999a1"
   },
   {
     "path": "voxloom/speech.py",

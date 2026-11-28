@@ -16,6 +16,7 @@ def run(app, window, fixture, destination):
 
     diagnostic_log = logging.FileHandler(root / "runtime.log", encoding="utf-8")
     LOG.addHandler(diagnostic_log)
+
     class Checks(list):
         def append(self, value):
             super().append(value)
@@ -130,6 +131,9 @@ def run(app, window, fixture, destination):
             )
             checks.append("flexsed-selection-to-asr")
             window.grab().save(str(root / "release-events.png"))
+        # Clicking an event selects its channel. Return to the All channels
+        # session where the VAD regions were detected before testing batch ASR.
+        window.channel.setCurrentIndex(window.channel.findData(0))
         window.select_range(window.regions[0].start, window.regions[-1].end)
         window.language.setCurrentIndex(window.language.findData("en"))
         pauses = []

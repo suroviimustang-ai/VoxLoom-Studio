@@ -9,6 +9,7 @@ on:
       - voxloom/__init__.py
       - tools/build_model_packs.py
       - tools/release_assets.py
+      - voxloom/smoke.py
 permissions:
   contents: read
 concurrency:
