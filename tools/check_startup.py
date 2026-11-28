@@ -60,13 +60,24 @@ def check(name):
             window.ui_language,
             window.export_button,
             window.play_button,
+            window.pause_button,
+            window.channel,
+            window.auto_height,
+            window.pipeline_button,
+            window.add_clean_stage,
+            window.add_normalize_stage,
             window.stop_button,
             window.a_b,
             window.zoom_in,
             window.zoom_out,
             window.fit_button,
             window.clean_button,
+            window.preview_button,
+            window.effect_settings_button,
             window.method,
+            window.hum_frequency,
+            window.hum_harmonics,
+            window.low_cut,
             window.noise_button,
             window.norm_mode,
             window.target,
@@ -77,6 +88,7 @@ def check(name):
             window.asr_model,
             window.language,
             window.transcribe_button,
+            window.transcribe_all,
             window.event_queries,
             window.event_threshold,
             window.event_channel,
@@ -115,9 +127,15 @@ def check(name):
     # Populate the UI with synthetic data and long metadata without loading models.
     time = np.arange(48000 * 8) / 48000
     amplitude = 0.3 * np.maximum(0, np.sin(time * 2.2))
-    signal = (amplitude * np.sin(time * 2 * np.pi * 190)).astype(np.float32)[:, None]
+    signal = np.column_stack(
+        [
+            amplitude * np.sin(time * 2 * np.pi * 190),
+            amplitude * 0.07 * np.sin(time * 2 * np.pi * 310),
+        ]
+    ).astype(np.float32)
     window.source = signal
-    window.result = signal * 0.8
+    window.result = signal * 0.008
+    window.reset_channels()
     window.rate = 48000
     window.timeline.set_audio(window.source, window.result, window.rate)
     window.timeline.fit()
@@ -132,6 +150,9 @@ def check(name):
         "Очень длинное имя аудиозаписи " * 12 + ".wav • 48 000 Hz • 2 ch"
     )
     window.refresh()
+    app.processEvents()
+    check_controls()
+    window.method.setCurrentIndex(window.method.findData("dsp"))
     app.processEvents()
     check_controls()
     # Changing UI language must not reset audio, selection, edits or ASR settings.
@@ -158,18 +179,28 @@ def check(name):
             assert not app._qt_language.isEmpty(), "Qt Russian dialogs are missing"
         window.player.stream = SimpleNamespace(active=True)
         window.tick()
-        assert window.play_button.text() == ("Pause" if code == "en" else "Пауза")
+        assert window.pause_button.text() == ("Pause" if code == "en" else "Пауза")
+        assert window.pause_button.isEnabled()
         window.player.stream = None
         window.tick()
         check_controls()
+        window.method.setCurrentIndex(window.method.findData("speech_eq"))
+        check_controls()
         window.grab().save(str(OUT / f"{name}-{code}-workspace.png"))
+        for channel in (1, 2, 0):
+            window.channel.setCurrentIndex(window.channel.findData(channel))
+            app.processEvents()
+            assert window.timeline.channel == channel
+            check_controls()
+            if channel == 2:
+                window.grab().save(str(OUT / f"{name}-{code}-right-channel.png"))
         if name == "laptop":
 
             def check_models():
                 dialog = app.activeModalWidget()
                 assert available.contains(dialog.frameGeometry())
                 browser = dialog.findChild(W.QTextBrowser)
-                assert browser.toHtml().count("releases/download/") == 5
+                assert browser.toHtml().count("releases/download/") == 6
                 dialog.grab().save(str(OUT / f"{name}-{code}-models.png"))
                 dialog.accept()
 

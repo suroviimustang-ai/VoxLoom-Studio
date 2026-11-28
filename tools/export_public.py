@@ -38,6 +38,7 @@ TOOLS = (
     "check_powershell.ps1",
     "prepare_models.py",
     "prepare_flexsed.py",
+    "prepare_query_translation.py",
     "prepare_assets.py",
     "prepare_speech_fixture.ps1",
     "collect_licenses.py",
@@ -68,6 +69,7 @@ DOCS = (
     "PUBLISHING.md",
     "DOWNLOADS.md",
     "MODULES.md",
+    "CLEANUP_GUIDE.md",
     "RELEASE_NOTES.md",
 )
 

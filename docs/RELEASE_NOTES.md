@@ -1,32 +1,40 @@
-# VoxLoom Studio 0.4.2 — Playback during transcription
+# VoxLoom Studio 0.5.0 — Speech restoration workflow
 
-Preview for Windows x64, Ubuntu 24.04 x86_64 and macOS 15+ Apple Silicon.
+Preview release for Windows 10/11 x64, Ubuntu 24.04 x86_64 and macOS 15+ Apple Silicon.
 
-- Starting Whisper no longer pauses playback. Play/Pause, Stop and Listen remain
-  available during transcription; the source track and selected interval stay locked.
-- Classic File, Edit, View, Process and About menus with live EN/RU switching.
-- Menu commands follow audio, selection and busy states.
-- Ctrl+Alt+Z undoes audio processing; Ctrl+Z keeps its native text-editor behavior.
-- English on first launch on every platform; switch to Russian in the top bar.
-  The choice persists. Switching preserves audio, selections and transcript edits.
-- Transcription language is a separate setting in the Speech tab.
-- Models now lists every built-in component and all five optional packs, with
-  download links, installation status and activation instructions in both languages.
-- Documentation is maintained in English; separate `*.ru.md` files are removed.
-- The v1 model packs from 0.3.0 remain compatible. Existing installations keep
-  their model storage; no new weights are needed for the language update.
+- Six built-in restoration effects: speech leveler, speech EQ, click repair,
+  de-esser, pause expander and experimental clipping repair. No new DSP downloads.
+- Non-destructive 10-second A/B preview with optional RMS level matching.
+- Editable processing chains with bypass, reordering, parameter snapshots,
+  starter presets, cancellation and one-step undo of the complete chain.
+- Batch Whisper transcription of all marked speech, progressive timestamped text
+  and preservation of completed output on cancellation.
+- Left/right channel selection for monitoring and processing, separate waveforms
+  with display-only Auto scale, and export retaining all channels.
+- Separate Play/Pause/Stop, configurable harmonic notch filter, and directional
+  parameter help in English and Russian. Zero strength is now sample-exact bypass.
+- Comma-separated Russian or English sound queries. A sixth optional model pack
+  adds offline Russian-to-English translation, a reviewed audio glossary and an
+  editable translation check before FlexSED search. English queries need no translator.
+- English on first launch, live Russian switch, English-only documentation.
 
-[Installation](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.4.2/docs/DOWNLOADS.md) ·
-[All modules](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.4.2/docs/MODULES.md)
+[Install](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.5.0/docs/DOWNLOADS.md) ·
+[Modules and exact pack links](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.5.0/docs/MODULES.md) ·
+[Cleanup guide](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.5.0/docs/CLEANUP_GUIDE.md)
 
-Every platform package must pass native tests, both-language layout checks,
-installation of all five packs, frozen GUI/model checks and an installed or mounted
-distribution check. Build reports identify the source commit and completed checks.
-`SHA256SUMS.txt` covers applications, model packs and sources. The speech fixture
-is synthetic test audio and contains no user recordings.
+Existing v1 model packs from 0.3.0 remain compatible. Only Russian event queries
+need the new OPUS-MT pack. Compact distributions install packs via Models; the
+source-build option can bundle all six packs for offline use.
 
-Windows binaries are unsigned. The macOS app is not Developer ID signed or
-notarized. Intel Mac builds are not included. Verify model outputs by listening.
+Native packages must pass source tests, both-language layout checks, verified model
+installation and frozen worker tests before publication. Release reports identify
+source commits and completed checks. SHA256SUMS.txt covers release assets.
+The test speech fixture is synthetic; user recordings are not distributed.
 
-Application sources are GPL-3.0-only. Dependencies and weights retain their original
-licenses, included in the app and model packs.
+Windows binaries are unsigned. The macOS app is not Developer ID signed/notarized;
+Intel Mac builds are not included. Clipping repair remains experimental. Essentia,
+dereverberation and target-speaker separation are not integrated in this release.
+Review model outputs by listening; cleanup does not guarantee improved recognition.
+
+Application source is GPL-3.0-only. Dependencies and model weights retain their
+licenses; the query translator is CC BY 4.0 with attribution included in the packs.

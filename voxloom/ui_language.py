@@ -14,7 +14,7 @@ def _translated(value):
 
 def bind(widget, method, *arguments):
     """Set a property and retain only localized arguments for future changes."""
-    indexed = method in ("setItemText", "setTabText")
+    indexed = method in ("setItemText", "setTabText", "setItemData")
     key = (method, arguments[0] if indexed else None)
     bindings = getattr(widget, "_language_bindings", {})
     if _translated(arguments):

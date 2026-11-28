@@ -46,6 +46,7 @@ py -3.11 -m venv .venv311
 .venv311/Scripts/python tools/doctor.py
 .venv311/Scripts/python tools/prepare_models.py
 .venv311/Scripts/python tools/prepare_flexsed.py
+.venv311/Scripts/python tools/prepare_query_translation.py
 .venv311/Scripts/python tools/doctor.py --models
 .venv311/Scripts/python main.py
 ```
@@ -76,6 +77,7 @@ python tools/install_dependencies.py
 python tools/doctor.py
 python tools/prepare_models.py
 python tools/prepare_flexsed.py
+python tools/prepare_query_translation.py
 python tools/doctor.py --models
 python main.py
 python tools/build_portable.py
@@ -107,6 +109,7 @@ python tools/install_dependencies.py
 python tools/doctor.py
 python tools/prepare_models.py
 python tools/prepare_flexsed.py
+python tools/prepare_query_translation.py
 python tools/doctor.py --models
 python main.py
 python tools/build_portable.py
@@ -184,7 +187,7 @@ To create optional model packs, prepare the pinned models first, then run:
 python tools/build_model_packs.py
 ```
 
-This checks every file against the committed catalog before writing the five ZIPs.
+This checks every file against the committed catalog before writing the six ZIPs.
 `--write-catalog` is a maintainer operation for reviewed upstream model updates,
 not a workaround for a checksum mismatch. Users import packs using the
 [download guide](DOWNLOADS.md). Installed model revisions remain available if a

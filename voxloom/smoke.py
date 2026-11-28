@@ -16,8 +16,14 @@ def run(app, window, fixture, destination):
 
     diagnostic_log = logging.FileHandler(root / "runtime.log", encoding="utf-8")
     LOG.addHandler(diagnostic_log)
-    errors, checks = [], []
+    class Checks(list):
+        def append(self, value):
+            super().append(value)
+            (root / "progress.json").write_text(json.dumps(self), encoding="utf-8")
+
+    errors, checks = [], Checks()
     W.QMessageBox.warning = lambda parent, title, text: errors.append(text)
+    W.QMessageBox.critical = lambda parent, title, text: errors.append(text)
 
     def wait(timeout=240):
         end = time.monotonic() + timeout
@@ -53,7 +59,7 @@ def run(app, window, fixture, destination):
         assert window.menus.actions["open"].isEnabled()
         assert not window.menus.actions["export"].isEnabled()
         checks.append("classic-desktop-menus")
-        assert catalog_html().count("releases/download/") == 5
+        assert catalog_html().count("releases/download/") == 6
         checks.append("complete-model-download-catalog")
         from .processing import WHISPER_MODELS, whisper_ready
 
@@ -61,11 +67,34 @@ def run(app, window, fixture, destination):
             "Incomplete offline ASR bundle"
         )
         checks.append("all-whisper-models-bundled")
+        query_result = {}
+        window.run_job(
+            {
+                "action": "translate_queries",
+                "text": "речь, хлопок двери, стук по стеклу",
+            },
+            "Test offline query translation",
+            lambda response, _: query_result.update(response),
+        )
+        wait()
+        assert query_result["model_queries"][:2] == ["speech", "door slamming"]
+        assert "glass" in query_result["model_queries"][2].lower(), query_result
+        checks.append("offline-russian-sound-queries")
         window.load_path(fixture)
         wait()
         original = window.source.copy()
         checks.append("decode")
-        for method in ["spectral", "rnnoise", "deepfilter"]:
+        for method in [
+            "spectral",
+            "rnnoise",
+            "deepfilter",
+            "leveler",
+            "speech_eq",
+            "declick",
+            "deesser",
+            "softgate",
+            "declip",
+        ]:
             window.a_b.setCurrentIndex(0)
             window.method.setCurrentIndex(window.method.findData(method))
             window.clean()
@@ -115,6 +144,14 @@ def run(app, window, fixture, destination):
         transcript = window.transcript.toPlainText()
         assert "speech" in transcript.lower(), transcript
         checks.append("whisper-small")
+        window.transcribe_all.setChecked(True)
+        window.transcribe()
+        wait()
+        assert window.transcript_segments
+        assert transcript in window.transcript.toPlainText()
+        transcript = window.transcript.toPlainText()
+        window.transcribe_all.setChecked(False)
+        checks.append("batch-speech-transcription")
         selection = window.selection
         for code, expected in (("ru", "Открыть аудио"), ("en", "Open audio")):
             window.ui_language.setCurrentIndex(window.ui_language.findData(code))

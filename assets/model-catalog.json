@@ -116,6 +116,46 @@
           "sha256": "7cf30175124c36888c984f4f541e2bc77bd59d1336f65085f0272e319d7fd7ac"
         }
       }
+    },
+    "query-ru-en": {
+      "files": {
+        "config.json": {
+          "bytes": 1381,
+          "sha256": "5ea76c78596bce8fe005ef89e00de0924bf83e5f532ce08784ff1fcefb699f5f"
+        },
+        "generation_config.json": {
+          "bytes": 293,
+          "sha256": "31cff5e74efc263ff53efac09e3e350cd462d5c8198b1136b455d63a02d8cad5"
+        },
+        "provenance.json": {
+          "bytes": 280,
+          "sha256": "82872aa94040d0986c33821f1a1b69856e635fcb3e06c5721bd25e2d2bb8e18b"
+        },
+        "pytorch_model.bin": {
+          "bytes": 306991893,
+          "sha256": "535450eb5613f3cc912f9ca3e54cfef6c14d201b319c24a88faf776a65538b5d"
+        },
+        "README.md": {
+          "bytes": 3159,
+          "sha256": "58decd5dfb14dfd59bd63a80286869798f94b7d432d249dd289de467ba9a1417"
+        },
+        "source.spm": {
+          "bytes": 1080169,
+          "sha256": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c"
+        },
+        "target.spm": {
+          "bytes": 802781,
+          "sha256": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d"
+        },
+        "tokenizer_config.json": {
+          "bytes": 42,
+          "sha256": "8d826099b8c67179c83ab4ff94aff7ca7bf24ca14319cb0287b9a0b4c40b2a96"
+        },
+        "vocab.json": {
+          "bytes": 2601758,
+          "sha256": "33e95da3be3fa3b50169c4c46693ba2f29fbf4cb29d99044bd07d72d181fa1e9"
+        }
+      }
     }
   }
 }

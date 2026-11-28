@@ -24,6 +24,9 @@ class Timeline(W.QWidget):
         self.setFocusPolicy(C.Qt.FocusPolicy.StrongFocus)
         self.data = [None, None]
         self.envelopes = [None, None]
+        self.peaks = [None, None]
+        self.channel = 0  # 0 = all; otherwise one-based source channel.
+        self.auto_height = True
         self.rate = 48000
         self.duration = 0.0
         self.left, self.span = 0.0, 10.0
@@ -39,7 +42,7 @@ class Timeline(W.QWidget):
             self,
             "setToolTip",
             tr(
-                "Drag to select • Ctrl + wheel to zoom • wheel to scroll • double-click to fit"
+                "Drag to select • Ctrl + wheel to zoom • Shift + wheel for height • double-click to fit. Auto scale changes the display only, not the audio."
             ),
         )
 
@@ -51,23 +54,43 @@ class Timeline(W.QWidget):
                 self.data[i] = data
                 if data is None:
                     self.envelopes[i] = None
+                    self.peaks[i] = None
                 else:
-                    # Block envelope preserves transients of every channel, not a decimated line.
-                    low, high = data.min(axis=1), data.max(axis=1)
+                    # Preserve each channel's transients and phase without averaging.
                     block = 256
                     count = (len(data) + block - 1) // block
-                    low = (
-                        np.pad(low, (0, count * block - len(low)), mode="edge")
-                        .reshape(count, block)
-                        .min(axis=1)
-                    )
-                    high = (
-                        np.pad(high, (0, count * block - len(high)), mode="edge")
-                        .reshape(count, block)
-                        .max(axis=1)
-                    )
+                    # reduceat avoids a recording-sized padded temporary allocation.
+                    starts = np.arange(count) * block
+                    low = np.minimum.reduceat(data, starts, axis=0)
+                    high = np.maximum.reduceat(data, starts, axis=0)
                     self.envelopes[i] = (low, high)
+                    self.peaks[i] = np.maximum(
+                        np.abs(low).max(axis=0), np.abs(high).max(axis=0)
+                    )
         self.update()
+
+    def set_channel(self, channel: int) -> None:
+        self.channel = channel
+        self.update()
+
+    def set_auto_height(self, enabled: bool) -> None:
+        self.auto_height = enabled
+        self.amplitude = 1.0
+        self.update()
+
+    def visible_channels(self, track: int) -> list[int]:
+        data = self.data[track]
+        if data is None:
+            return []
+        if self.channel:
+            return [self.channel - 1] if self.channel <= data.shape[1] else []
+        return list(range(data.shape[1]))
+
+    def display_gain(self, track: int, channel: int) -> float:
+        """Stable full-track peak scale, independent of horizontal zoom/panning."""
+        peak = float(self.peaks[track][channel])
+        gain = 1.0 / peak if self.auto_height and peak > 1e-12 else 1.0
+        return gain * self.amplitude
 
     def fit(self):
         self.left, self.span = 0.0, max(0.02, self.duration)
@@ -147,6 +170,7 @@ class Timeline(W.QWidget):
             p.drawLine(130, round(mid), width - 14, round(mid))
             p.save()
             p.setClipRect(C.QRectF(130, top, width - 144, track_height - 3))
+            speech_captions = []
             for index, region in enumerate(self.regions):
                 a, b = self.x_at(region.start), self.x_at(region.end)
                 if b < 130 or a > width:
@@ -162,10 +186,18 @@ class Timeline(W.QWidget):
                     min(b, width - 14) - label_left
                     >= p.fontMetrics().horizontalAdvance(caption) + 3
                 ):
-                    p.setPen(G.QColor("#5bdac6"))
-                    p.drawText(round(label_left), round(top + 17), caption)
+                    speech_captions.append(
+                        (round(label_left), round(top + 17), caption)
+                    )
             data = self.data[i]
-            if data is not None:
+            channels = self.visible_channels(i)
+            for lane, channel in enumerate(channels):
+                lane_height = (track_height - 3) / len(channels)
+                lane_top = top + lane * lane_height
+                mid = lane_top + lane_height / 2
+                gain = self.display_gain(i, channel)
+                p.setPen(G.QColor("#344050"))
+                p.drawLine(130, round(mid), width - 14, round(mid))
                 path = G.QPainterPath()
                 n = len(data)
                 for px in range(130, max(131, width - 14)):
@@ -174,17 +206,62 @@ class Timeline(W.QWidget):
                     if b - a > 512:
                         lo, hi = self.envelopes[i]
                         start, end = a // 256, max(a // 256 + 1, (b + 255) // 256)
-                        minimum, maximum = lo[start:end].min(), hi[start:end].max()
+                        minimum, maximum = (
+                            lo[start:end, channel].min(),
+                            hi[start:end, channel].max(),
+                        )
                     else:
-                        minimum, maximum = data[a:b].min(), data[a:b].max()
-                    scale = track_height * 0.39 * self.amplitude
+                        minimum, maximum = (
+                            data[a:b, channel].min(),
+                            data[a:b, channel].max(),
+                        )
+                    scale = lane_height * 0.39 * gain
                     path.moveTo(px, mid - float(minimum) * scale)
                     path.lineTo(px, mid - float(maximum) * scale)
                 p.setPen(G.QPen(G.QColor(color), 1))
+                p.save()
+                p.setClipRect(
+                    C.QRectF(130, lane_top, width - 144, lane_height),
+                    C.Qt.ClipOperation.IntersectClip,
+                )
                 p.drawPath(path)
+                p.restore()
+                if lane_height >= 22:
+                    caption = (
+                        ("L" if channel == 0 else "R")
+                        if data.shape[1] == 2
+                        else str(channel + 1)
+                    )
+                    badge = f"{caption}  ×{gain:.3g}"
+                    baseline = round(lane_top + lane_height - 3)
+                    p.fillRect(
+                        C.QRectF(
+                            132,
+                            baseline - 12,
+                            p.fontMetrics().horizontalAdvance(badge) + 4,
+                            15,
+                        ),
+                        G.QColor(16, 21, 29, 215),
+                    )
+                    p.setPen(G.QColor("#dbe5f3"))
+                    p.drawText(134, baseline, badge)
+            for label_x, label_y, caption in speech_captions:
+                p.fillRect(
+                    C.QRectF(
+                        label_x - 2,
+                        label_y - 12,
+                        p.fontMetrics().horizontalAdvance(caption) + 4,
+                        15,
+                    ),
+                    G.QColor(16, 21, 29, 215),
+                )
+                p.setPen(G.QColor("#5bdac6"))
+                p.drawText(label_x, label_y, caption)
             # Separate lanes for event categories; analysis is tied to its A/B source.
             event_labels = list(dict.fromkeys(e["label"] for e in self.events))
             for index, item in enumerate(self.events):
+                if self.channel and item["channel"] != self.channel:
+                    continue
                 if item["track"] != ("original" if i == 0 else "result"):
                     continue
                 a, b = self.x_at(item["start"]), self.x_at(item["end"])

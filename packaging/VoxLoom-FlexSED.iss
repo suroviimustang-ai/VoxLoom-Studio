@@ -1,4 +1,4 @@
-#define AppVersion "0.4.2"
+#define AppVersion "0.5.0"
 [Setup]
 AppId={{E7154787-0A29-47F9-AC3F-031CA0F2C83A}
 AppName=VoxLoom Studio

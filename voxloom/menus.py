@@ -162,6 +162,11 @@ class WorkspaceMenus:
         idle = window.job is None
         for action, button in self.linked:
             action.setEnabled(button.isEnabled())
+        bind(
+            self.actions["transcribe"],
+            "setText",
+            window.transcribe_button._language_bindings[("setText", None)][0],
+        )
         self.actions["text"].setEnabled(idle and bool(window.transcript.toPlainText()))
         self.actions["cancel"].setEnabled(not idle)
         for action in self.idle:

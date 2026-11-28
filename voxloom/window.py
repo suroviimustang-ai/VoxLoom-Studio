@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,7 @@ from .diagnostics import LOG
 from .files import write_text_atomic
 from .i18n import language, tr
 from .jobs import Job
+from .parameter_help import install_parameter_help, update_target_help
 from .playback import Playback
 from .processing import WHISPER_MODELS, resource_root, writable_models
 from .speech import Region
@@ -25,7 +27,7 @@ STYLE = """
 QWidget { background: #161c25; color: #dbe5f3; font-family: 'Segoe UI'; font-size: 10pt; }
 QMainWindow { background: #10151d; }
 QMenuBar { background: #161c25; padding: 2px; }
-QMenuBar::item { padding: 4px 10px; background: transparent; }
+QMenuBar::item { padding: 4px 6px; background: transparent; }
 QMenuBar::item:selected, QMenu::item:selected { background: #31425a; }
 QMenu { background: #202b3b; border: 1px solid #37475f; padding: 4px; }
 QMenu::item { padding: 6px 24px; }
@@ -130,6 +132,11 @@ class MainWindow(W.QMainWindow):
         self.job = None
         self.region_index = -1
         self.transcript_segments = []
+        self._channel = 0
+        self._channel_sessions = {}
+        self.pipeline_stages = []
+        self.effect_options = {}
+        self._pipeline_run = None
         self.player = Playback()
         self.settings = settings if settings is not None else C.QSettings()
         self._density_mode = None
@@ -207,12 +214,26 @@ class MainWindow(W.QMainWindow):
             header.addWidget(widget)
         layout.addLayout(header)
         transport = self.transport_layout = W.QHBoxLayout()
-        self.play_button = self.button(tr("Play"), self.toggle_play)
+        self.play_button = self.button(tr("Play"), self.play)
+        self.pause_button = self.button(tr("Pause"), self.pause)
+        self.play_button.setIcon(
+            self.style().standardIcon(W.QStyle.StandardPixmap.SP_MediaPlay)
+        )
+        self.pause_button.setIcon(
+            self.style().standardIcon(W.QStyle.StandardPixmap.SP_MediaPause)
+        )
         self.stop_button = self.button(tr("Stop"), self.stop)
         self.stop_button.setIcon(
             self.style().standardIcon(W.QStyle.StandardPixmap.SP_MediaStop)
         )
-        bind(self.play_button, "setToolTip", tr("Play / pause — Space"))
+        bind(
+            self.play_button,
+            "setToolTip",
+            tr("Play from the cursor. Space toggles play/pause."),
+        )
+        bind(
+            self.pause_button, "setToolTip", tr("Pause and keep the current position.")
+        )
         bind(self.stop_button, "setToolTip", tr("Stop — Esc"))
         self.clock = label("00:00.000", "clock")
         self.a_b = W.QComboBox()
@@ -227,6 +248,7 @@ class MainWindow(W.QMainWindow):
         self.selection_label = ElidedLabel(tr("Whole file"))
         for widget in [
             self.play_button,
+            self.pause_button,
             self.stop_button,
             self.clock,
             self.a_b,
@@ -246,6 +268,55 @@ class MainWindow(W.QMainWindow):
             tr("Local processing • recordings are not sent to the cloud")
         )
         layout.addWidget(self.file_label)
+        channel_row = W.QHBoxLayout()
+        channel_row.addWidget(label(tr("Channel")))
+        self.channel = W.QComboBox()
+        add_item(self.channel, tr("All channels"), 0)
+        self.channel.setMinimumContentsLength(12)
+        self.channel.setSizeAdjustPolicy(
+            W.QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        bind(
+            self.channel,
+            "setToolTip",
+            tr(
+                "Choose the channel to view, hear, clean and transcribe. Other channels remain unchanged. Export always keeps all channels."
+            ),
+        )
+        self.channel.currentIndexChanged.connect(self.switch_channel)
+        channel_row.addWidget(self.channel)
+        self.auto_height = W.QCheckBox()
+        bind(self.auto_height, "setText", tr("Auto scale"))
+        bind(
+            self.auto_height,
+            "setToolTip",
+            tr(
+                "Fits each waveform to its own peak without changing audio volume. Turn off to compare actual amplitudes. Shift + wheel adjusts vertical zoom."
+            ),
+        )
+        self.auto_height.setChecked(True)
+        self.auto_height.toggled.connect(
+            lambda checked: self.timeline.set_auto_height(checked)
+        )
+        channel_row.addWidget(self.auto_height)
+        self.pipeline_button = self.button(tr("Chain (0)"), self.show_pipeline)
+        bind(
+            self.pipeline_button,
+            "setToolTip",
+            tr(
+                "Review, reorder, edit or disable processing stages. Every stage uses the previous result; the original is preserved."
+            ),
+        )
+        channel_row.addWidget(self.pipeline_button)
+        channel_row.addStretch()
+        layout.addLayout(channel_row)
+        bind(
+            self.export_button,
+            "setToolTip",
+            tr(
+                "Export the active A/B track with all channels, or the selected time interval. Channel monitoring and waveform height do not change the exported audio."
+            ),
+        )
         body = self.body = W.QSplitter(C.Qt.Orientation.Horizontal)
         body.setChildrenCollapsible(False)
         layout.addWidget(body, 1)
@@ -266,10 +337,78 @@ class MainWindow(W.QMainWindow):
             (tr("Spectral Gate · adaptive"), "spectral"),
             (tr("RNNoise · neural"), "rnnoise"),
             (tr("DeepFilterNet3 · neural"), "deepfilter"),
-            (tr("DSP · 50 Hz hum / low frequencies"), "dsp"),
+            (tr("Hum · notch filter"), "dsp"),
         ]:
             add_item(self.method, name, key)
         clean_layout.addWidget(self.method)
+        self.method_help = [
+            tr(
+                "Reduces steady hiss and background noise. Start here for general cleanup. A noise-only selection can improve the result; excessive strength may sound watery."
+            ),
+            tr(
+                "Reduces background noise around speech using RNNoise. Useful for conversations; may also suppress music and quiet voices."
+            ),
+            tr(
+                "Improves speech using DeepFilterNet3. Requires its model pack. Compare with the original: very quiet words may be suppressed."
+            ),
+            tr(
+                "Removes tonal hum with narrow notch filters at the fundamental and its multiples. Set the hum frequency, for example 50 or 60 Hz. Does not remove broad hiss. Low cut is optional."
+            ),
+        ]
+        from .effects import catalog
+
+        for key, effect in catalog().items():
+            add_item(self.method, effect.name, key)
+            self.method_help.append(effect.help)
+        for index, tip in enumerate(self.method_help):
+            bind(self.method, "setItemData", index, tip, C.Qt.ItemDataRole.ToolTipRole)
+        self.hum_controls = W.QWidget()
+        hum_form = W.QFormLayout(self.hum_controls)
+        hum_form.setContentsMargins(0, 0, 0, 0)
+        self.hum_frequency = W.QDoubleSpinBox()
+        self.hum_frequency.setRange(20, 1000)
+        self.hum_frequency.setDecimals(1)
+        self.hum_frequency.setValue(50)
+        self.hum_frequency.setSuffix(" Hz")
+        self.hum_harmonics = W.QSpinBox()
+        self.hum_harmonics.setRange(1, 32)
+        self.hum_harmonics.setValue(6)
+        self.low_cut = W.QDoubleSpinBox()
+        self.low_cut.setRange(0, 300)
+        self.low_cut.setValue(70)
+        self.low_cut.setSuffix(" Hz")
+        for title, control, tip in [
+            (
+                tr("Fundamental"),
+                self.hum_frequency,
+                tr(
+                    "Frequency of the hum in Hz. For mains hum try 50 or 60 Hz; other tonal noises may need a different value."
+                ),
+            ),
+            (
+                tr("Harmonics"),
+                self.hum_harmonics,
+                tr(
+                    "Includes the fundamental: 3 at 60 Hz removes 60, 120 and 180 Hz. Frequencies at or above half the sample rate are skipped. More notches can affect the voice."
+                ),
+            ),
+            (
+                tr("Low cut"),
+                self.low_cut,
+                tr(
+                    "Reduces low rumble below this frequency. Set 0 Hz to disable. High values can make voices sound thin."
+                ),
+            ),
+        ]:
+            caption = label(title)
+            bind(caption, "setToolTip", tip)
+            bind(control, "setToolTip", tip)
+            hum_form.addRow(caption, control)
+        clean_layout.addWidget(self.hum_controls)
+        self.effect_settings_button = self.button(
+            tr("Filter settings…"), self.edit_effect
+        )
+        clean_layout.addWidget(self.effect_settings_button)
         self.strength = W.QSlider(C.Qt.Orientation.Horizontal)
         self.strength.setRange(0, 100)
         self.strength.setValue(80)
@@ -291,8 +430,32 @@ class MainWindow(W.QMainWindow):
         self.noise_label = label(tr("Select at least 0.1 s without speech."), "muted")
         self.noise_label.setWordWrap(True)
         clean_layout.addWidget(self.noise_label)
+        self.method.currentIndexChanged.connect(self.update_cleanup_controls)
+        self.update_cleanup_controls()
         self.clean_button = self.button(tr("Clean"), self.clean, True)
-        clean_layout.addWidget(self.clean_button)
+        self.add_clean_stage = self.button(
+            tr("Add stage"), lambda: self.add_pipeline_stage("denoise")
+        )
+        bind(
+            self.add_clean_stage,
+            "setToolTip",
+            tr(
+                "Add the current filter settings to the chain without processing audio."
+            ),
+        )
+        clean_actions = W.QHBoxLayout()
+        clean_actions.addWidget(self.clean_button)
+        clean_actions.addWidget(self.add_clean_stage)
+        clean_layout.addLayout(clean_actions)
+        self.preview_button = self.button(tr("Preview · 10 s"), self.preview_cleanup)
+        bind(
+            self.preview_button,
+            "setToolTip",
+            tr(
+                "Process up to 10 seconds from the selection or cursor, then compare before and after without changing the track."
+            ),
+        )
+        clean_layout.addWidget(self.preview_button)
         clean_layout.addStretch()
         level = W.QWidget()
         level_layout = W.QVBoxLayout(level)
@@ -309,7 +472,20 @@ class MainWindow(W.QMainWindow):
         self.norm_mode.currentIndexChanged.connect(self.normalization_mode)
         level_layout.addWidget(self.target)
         self.normalize_button = self.button(tr("Normalize"), self.apply_normalize)
-        level_layout.addWidget(self.normalize_button)
+        self.add_normalize_stage = self.button(
+            tr("Add stage"), lambda: self.add_pipeline_stage("normalize")
+        )
+        bind(
+            self.add_normalize_stage,
+            "setToolTip",
+            tr(
+                "Add the current normalization target to the chain without changing audio."
+            ),
+        )
+        level_actions = W.QHBoxLayout()
+        level_actions.addWidget(self.normalize_button)
+        level_actions.addWidget(self.add_normalize_stage)
+        level_layout.addLayout(level_actions)
         note = label(
             tr(
                 "Processes the active A/B track, or just the selection if present. The original remains available."
@@ -357,6 +533,16 @@ class MainWindow(W.QMainWindow):
         ]:
             add_item(self.language, text, key)
         speech_layout.addWidget(self.language)
+        self.transcribe_all = W.QCheckBox()
+        bind(
+            self.transcribe_all,
+            "setToolTip",
+            tr(
+                "Recognize all speech fragments in time order on the active track and channel. The time selection is ignored. Completed text is kept if you cancel. New runs are appended to the text field."
+            ),
+        )
+        self.transcribe_all.toggled.connect(self.refresh)
+        speech_layout.addWidget(self.transcribe_all)
         self.transcribe_button = self.button(
             tr("Transcribe selection"), self.transcribe, True
         )
@@ -382,16 +568,17 @@ class MainWindow(W.QMainWindow):
         event_layout.addWidget(label(tr("FLEXSED · SEARCH BY DESCRIPTION"), "section"))
         event_hint = label(
             tr(
-                "Enter events in English separated by semicolons. The model also works with Russian recordings. Results are markers for listening."
+                "Enter sound descriptions separated by commas. Russian queries use the offline RU → EN pack; English queries work directly."
             ),
             "muted",
         )
         event_hint.setWordWrap(True)
         event_layout.addWidget(event_hint)
-        self.event_queries = W.QLineEdit("Speech; Conversation; Whispering")
-        bind(self.event_queries, "setPlaceholderText", "Speech; Dog; Door")
+        self.event_queries = W.QLineEdit("Speech, Conversation, Whispering")
+        bind(self.event_queries, "setPlaceholderText", "Speech, Dog, Door")
         event_layout.addWidget(self.event_queries)
-        event_layout.addWidget(label(tr("Model score threshold"), "muted"))
+        self.event_threshold_label = label(tr("Model score threshold"), "muted")
+        event_layout.addWidget(self.event_threshold_label)
         self.event_threshold = W.QDoubleSpinBox()
         self.event_threshold.setRange(0.05, 0.95)
         self.event_threshold.setSingleStep(0.05)
@@ -569,6 +756,7 @@ class MainWindow(W.QMainWindow):
             combo.setSizePolicy(
                 W.QSizePolicy.Policy.Expanding, W.QSizePolicy.Policy.Fixed
             )
+        install_parameter_help(self)
         self._apply_density()
 
     def change_language(self):
@@ -638,8 +826,100 @@ class MainWindow(W.QMainWindow):
             self.job is None or getattr(self.job, "action", None) == "transcribe"
         )
 
+    def channel_slice(self) -> slice:
+        """Keep the samples-by-channels contract even for a single channel."""
+        return (
+            slice(None)
+            if self._channel == 0
+            else slice(self._channel - 1, self._channel)
+        )
+
+    def selected_audio(self) -> np.ndarray:
+        return self.active()[:, self.channel_slice()]
+
+    def reset_channels(self) -> None:
+        self._channel = 0
+        self._channel_sessions.clear()
+        blocker = C.QSignalBlocker(self.channel)
+        self.channel.clear()
+        add_item(self.channel, tr("All channels"), 0)
+        for index in range(self.source.shape[1]):
+            title = (
+                (tr("Left · L") if index == 0 else tr("Right · R"))
+                if self.source.shape[1] == 2
+                else tr("Channel {v0}", v0=index + 1)
+            )
+            add_item(self.channel, title, index + 1)
+        del blocker
+        self.timeline.set_channel(0)
+
+    def switch_channel(self) -> None:
+        if self.source is None or self.job:
+            return
+        playing = self.player.playing
+        self.pause()
+        self._channel_sessions[self._channel] = (
+            self.regions,
+            self.selection,
+            self.transcript.toPlainText(),
+            self.transcript_segments,
+        )
+        self._channel = self.channel.currentData()
+        self.timeline.set_channel(self._channel)
+        regions, selection, text, segments = self._channel_sessions.get(
+            self._channel, ([], self.selection, "", [])
+        )
+        self.regions = regions
+        self.update_regions()
+        self.select_range(*(selection or (0, 0)))
+        self.transcript.setPlainText(text)
+        self.transcript_segments = segments
+        self.refresh()
+        if playing:
+            self.play()
+
     def refresh(self):
         loaded, busy = self.source is not None, self.job is not None
+        self.pipeline_button.setEnabled(not busy)
+        bind(
+            self.pipeline_button,
+            "setText",
+            tr("Chain ({v0})", v0=len(self.pipeline_stages)),
+        )
+        self.add_clean_stage.setEnabled(loaded and not busy)
+        self.add_normalize_stage.setEnabled(loaded and not busy)
+        count = len(self.regions)
+        bind(self.transcribe_all, "setText", tr("All found fragments ({v0})", v0=count))
+        self.transcribe_all.setEnabled(loaded and bool(count) and not busy)
+        batch = self.transcribe_all.isChecked()
+        bind(
+            self.speech_hint,
+            "setText",
+            tr("Recognize all marked speech fragments, ignoring the time selection.")
+            if batch
+            else tr(
+                "Recognize the selected time interval on the active track and channel."
+            ),
+        )
+        bind(
+            self.transcribe_button,
+            "setText",
+            tr("Transcribe {v0} fragments", v0=count)
+            if batch
+            else tr("Transcribe selection"),
+        )
+        bind(
+            self.transcribe_button,
+            "setToolTip",
+            tr("Recognize all marked speech fragments, ignoring the time selection.")
+            if batch
+            else tr(
+                "Recognize the selected time interval on the active track and channel."
+            ),
+        )
+        self.transcript.setReadOnly(busy)
+        self.channel.setEnabled(loaded and not busy)
+        self.event_channel.setEnabled(not busy and self._channel == 0)
         for widget in [
             self.controls,
             self.timeline,
@@ -654,6 +934,7 @@ class MainWindow(W.QMainWindow):
         for widget in [
             self.export_button,
             self.clean_button,
+            self.preview_button,
             self.normalize_button,
             self.detect_button,
             self.add_region_button,
@@ -663,11 +944,14 @@ class MainWindow(W.QMainWindow):
         ]:
             widget.setEnabled(loaded and not busy)
         self.play_button.setEnabled(self.playback_available())
+        self.pause_button.setEnabled(self.playback_available() and self.player.playing)
         self.stop_button.setEnabled(self.playback_available())
         self.a_b.model().item(1).setEnabled(self.result is not None)
         self.noise_button.setEnabled(loaded and self.selection is not None and not busy)
         self.transcribe_button.setEnabled(
-            loaded and self.selection is not None and not busy
+            loaded
+            and (bool(count) if batch else self.selection is not None)
+            and not busy
         )
         self.listen_button.setEnabled(
             self.playback_available() and self.selection is not None
@@ -720,7 +1004,9 @@ class MainWindow(W.QMainWindow):
                 str(Path(path).resolve()),
             )
             self.source.setflags(write=False)
+            self.reset_channels()
             self.result = self.previous = self.noise = None
+            self.pipeline_stages.clear()
             self.regions, self.selection, self.region_index = [], None, -1
             self.timeline.selection = None
             self.timeline.cursor = 0.0
@@ -757,7 +1043,16 @@ class MainWindow(W.QMainWindow):
             loaded,
         )
 
-    def run_job(self, request, title, callback, data=None, noise=None):
+    def run_job(
+        self,
+        request,
+        title,
+        callback,
+        data=None,
+        noise=None,
+        on_progress=None,
+        on_finished=None,
+    ):
         if self.job:
             return
         if request.get("action") != "transcribe":
@@ -765,14 +1060,22 @@ class MainWindow(W.QMainWindow):
         job = Job(self)
         job.action = request.get("action")
         self.job = job
+        self.progress.setRange(
+            0, len(request["regions"]) if "regions" in request else 0
+        )
+        self.progress.setValue(0)
+        if on_progress is not None:
+            job.progress.connect(on_progress)
         bind(self.message, "setText", title)
         self.refresh()
 
         def finished(response, output):
             self.job = None
+            success = False
             try:
                 if response.get("ok"):
                     callback(response, output)
+                    success = True
                     bind(self.message, "setText", response.get("message", tr("Done.")))
                 elif job.cancelled:
                     bind(self.message, "setText", response["error"])
@@ -788,6 +1091,8 @@ class MainWindow(W.QMainWindow):
             finally:
                 job.deleteLater()
                 self.refresh()
+                if on_finished is not None:
+                    on_finished(success)
 
         job.finished.connect(finished)
         try:
@@ -799,6 +1104,8 @@ class MainWindow(W.QMainWindow):
             job.deleteLater()
             self.refresh()
             self.error(str(exc))
+            if on_finished is not None:
+                on_finished(False)
 
     def cancel_job(self):
         if self.job:
@@ -809,14 +1116,16 @@ class MainWindow(W.QMainWindow):
             return bounds(*self.selection, self.rate, len(self.source))
         return 0, len(self.source)
 
-    def process_audio(self, request, title, noise=None):
+    def process_audio(self, request, title, noise=None, on_finished=None):
         if self.source is None or self.job:
             return
         current = self.active()
         a, b = self.processing_range()
+        channels = self.channel_slice()
+        selected = current[a:b, channels]
 
         def completed(response, output):
-            if output.shape != current[a:b].shape or not np.isfinite(output).all():
+            if output.shape != selected.shape or not np.isfinite(output).all():
                 raise ValueError(tr("Invalid processing result."))
             self.previous = self.result
             updated = current.copy()
@@ -825,36 +1134,190 @@ class MainWindow(W.QMainWindow):
             if a > 0 and fade:
                 weights = np.linspace(0, 1, fade)[:, None]
                 output[:fade] = (
-                    current[a : a + fade] * (1 - weights) + output[:fade] * weights
+                    selected[:fade] * (1 - weights) + output[:fade] * weights
                 )
             if b < len(current) and fade:
                 weights = np.linspace(1, 0, fade)[:, None]
                 output[-fade:] = (
-                    current[b - fade : b] * (1 - weights) + output[-fade:] * weights
+                    selected[-fade:] * (1 - weights) + output[-fade:] * weights
                 )
-            updated[a:b] = output
+            updated[a:b, channels] = output
             self.result = updated
             self.invalidate_result_events()
             self.a_b.setCurrentIndex(1)
             self.timeline.set_audio(self.source, self.result, self.rate)
 
         self.run_job(
-            dict(request, rate=self.rate), title, completed, current[a:b], noise
+            dict(request, rate=self.rate),
+            title,
+            completed,
+            selected,
+            None if noise is None else noise[:, channels],
+            **({"on_finished": on_finished} if on_finished is not None else {}),
+        )
+
+    def cleanup_request(self):
+        return dict(
+            action="denoise",
+            method=self.method.currentData(),
+            strength=self.strength.value() / 100,
+            hum_frequency=self.hum_frequency.value(),
+            hum_harmonics=self.hum_harmonics.value(),
+            low_cut=self.low_cut.value(),
+            effect_options=dict(self.effect_options.get(self.method.currentData(), {})),
+        )
+
+    def normalization_request(self):
+        return dict(
+            action="normalize",
+            mode=self.norm_mode.currentData(),
+            target=self.target.value(),
+        )
+
+    def add_pipeline_stage(self, action):
+        if self.source is None or self.job:
+            return
+        from .pipeline import Stage
+
+        if len(self.pipeline_stages) >= 32:
+            return self.error(tr("A chain can contain up to 32 stages."))
+        request = (
+            self.cleanup_request()
+            if action == "denoise"
+            else self.normalization_request()
+        )
+        noise = None
+        if request.get("method") == "spectral" and self.use_noise.isChecked():
+            if self.noise is None:
+                return self.error(
+                    tr("Capture a noise profile before adding this stage.")
+                )
+            noise = self.noise.copy()
+            noise.setflags(write=False)
+        self.pipeline_stages.append(Stage(request, noise))
+        bind(
+            self.message,
+            "setText",
+            tr("Stage added. Open Chain to review and run the sequence."),
+        )
+        self.refresh()
+
+    def show_pipeline(self):
+        if self.job:
+            return
+        from .pipeline import PipelineDialog
+
+        PipelineDialog(self).exec()
+
+    def run_pipeline(self):
+        if self.source is None or self.job or self._pipeline_run is not None:
+            return
+        from .pipeline import Stage
+
+        stages = [
+            Stage(dict(s.request), s.noise) for s in self.pipeline_stages if s.enabled
+        ]
+        if not stages:
+            return
+        self._pipeline_run = dict(stages=stages, index=0, before=self.result)
+        self._run_pipeline_step()
+
+    def _run_pipeline_step(self):
+        state = self._pipeline_run
+        stage = state["stages"][state["index"]]
+        title = tr(
+            "Chain: stage {v0} of {v1} · {v2}",
+            v0=state["index"] + 1,
+            v1=len(state["stages"]),
+            v2=stage.title(),
+        )
+
+        def settled(success):
+            if success:
+                state["index"] += 1
+                # One undo restores the state before the entire chain.
+                self.previous = state["before"]
+            if not success or state["index"] == len(state["stages"]):
+                self._pipeline_run = None
+                bind(
+                    self.message,
+                    "setText",
+                    tr(
+                        "Chain stopped after {v0} of {v1} stages. The last completed result is kept.",
+                        v0=state["index"],
+                        v1=len(state["stages"]),
+                    )
+                    if not success
+                    else tr(
+                        "Chain complete: {v0} stages. Undo restores the pre-chain result.",
+                        v0=state["index"],
+                    ),
+                )
+                self.refresh()
+            else:
+                self._run_pipeline_step()
+
+        self.process_audio(stage.request, title, stage.noise, on_finished=settled)
+
+    def update_cleanup_controls(self):
+        method = self.method.currentData()
+        from .effects import catalog
+
+        self.effect_settings_button.setVisible(method in catalog())
+        self.hum_controls.setVisible(method == "dsp")
+        for widget in (self.use_noise, self.noise_button, self.noise_label):
+            widget.setVisible(method == "spectral")
+        bind(self.method, "setToolTip", self.method_help[self.method.currentIndex()])
+
+    def edit_effect(self):
+        from .effect_ui import EffectSettings
+
+        method = self.method.currentData()
+        dialog = EffectSettings(self, method, self.effect_options.get(method))
+        if dialog.exec() == W.QDialog.DialogCode.Accepted:
+            self.effect_options[method] = dialog.options()
+
+    def preview_cleanup(self):
+        if self.source is None or self.job:
+            return
+        use_noise = (
+            self.method.currentData() == "spectral" and self.use_noise.isChecked()
+        )
+        if use_noise and self.noise is None:
+            return self.error(tr("Capture a noise profile before previewing."))
+        a, b = self.processing_range()
+        if self.selection is None:
+            a = min(max(0, self.player.position), len(self.source) - 1)
+        b = min(b, a + 10 * self.rate)
+        original = self.active()[a:b, self.channel_slice()].copy()
+        rate = self.rate
+
+        def completed(response, output):
+            from .effect_ui import PreviewDialog
+
+            PreviewDialog(self, original, output, rate).exec()
+
+        self.run_job(
+            dict(self.cleanup_request(), rate=rate),
+            tr("Preparing preview…"),
+            completed,
+            original,
+            self.noise[:, self.channel_slice()] if use_noise else None,
         )
 
     def clean(self):
-        if self.use_noise.isChecked() and self.noise is None:
+        if (
+            self.method.currentData() == "spectral"
+            and self.use_noise.isChecked()
+            and self.noise is None
+        ):
             return self.error(
                 tr(
                     "Select a fragment without speech, then click Capture noise from selection."
                 )
             )
         self.process_audio(
-            {
-                "action": "denoise",
-                "method": self.method.currentData(),
-                "strength": self.strength.value() / 100,
-            },
+            self.cleanup_request(),
             tr("Reducing noise…"),
             self.noise
             if self.use_noise.isChecked() and self.method.currentData() == "spectral"
@@ -886,14 +1349,11 @@ class MainWindow(W.QMainWindow):
         self.target.setRange(-36, -1)
         self.target.setValue(-1 if peak else -16)
         bind(self.target, "setSuffix", " dBFS" if peak else " LUFS")
+        update_target_help(self)
 
     def apply_normalize(self):
         self.process_audio(
-            {
-                "action": "normalize",
-                "mode": self.norm_mode.currentData(),
-                "target": self.target.value(),
-            },
+            self.normalization_request(),
             tr("Normalizing loudness…"),
         )
 
@@ -933,7 +1393,7 @@ class MainWindow(W.QMainWindow):
             },
             tr("Silero VAD: finding speech…"),
             completed,
-            self.active(),
+            self.selected_audio(),
         )
 
     def update_regions(self):
@@ -959,6 +1419,8 @@ class MainWindow(W.QMainWindow):
         )
         self.region_index = -1
 
+        self.refresh()
+
     def detect_events(self):
         if self.source is None or self.job:
             return
@@ -974,6 +1436,30 @@ class MainWindow(W.QMainWindow):
                 )
         except ValueError as exc:
             return self.error(str(exc))
+        if any(re.search(r"[А-Яа-яЁё]", q) for q in queries):
+            from .query_ui import QueryReview
+
+            approved = []
+
+            def translated(response, output):
+                dialog = QueryReview(self, queries, response["model_queries"])
+                if dialog.exec() == W.QDialog.DialogCode.Accepted:
+                    approved.extend(dialog.queries())
+
+            self.run_job(
+                {"action": "translate_queries", "text": self.event_queries.text()},
+                tr("Translating sound descriptions offline…"),
+                translated,
+                on_finished=lambda success: (
+                    self._run_event_search(queries, approved)
+                    if success and approved
+                    else None
+                ),
+            )
+            return
+        self._run_event_search(queries, queries)
+
+    def _run_event_search(self, queries, model_queries):
         a, b = self.processing_range()
         track = self.a_b.currentData()
 
@@ -988,6 +1474,18 @@ class MainWindow(W.QMainWindow):
                 for k in ("model", "queries", "threshold", "frame_rate", "score_kind")
             }
             self.event_analysis.update(track=track, start=offset, end=b / self.rate)
+            self.event_analysis["model_queries"] = response.get(
+                "model_queries", queries
+            )
+            prompts = ", ".join(self.event_analysis["model_queries"])
+            bind(
+                self.event_note,
+                "setText",
+                tr(
+                    "CLAP search descriptions: {v0}. Review translations and event markers by listening.",
+                    v0=prompts,
+                ),
+            )
             self.update_events()
             self.select_range(0, 0)
             self.region_tabs.setCurrentIndex(1)
@@ -1003,8 +1501,9 @@ class MainWindow(W.QMainWindow):
                 action="events",
                 rate=self.rate,
                 queries=queries,
+                model_queries=model_queries,
                 threshold=self.event_threshold.value(),
-                channel=self.event_channel.currentData(),
+                channel=self._channel or self.event_channel.currentData(),
             ),
             tr("FlexSED: analyzing sound events…"),
             completed,
@@ -1061,6 +1560,7 @@ class MainWindow(W.QMainWindow):
             return
         event = self.events[index]
         self.player.pause()
+        self.channel.setCurrentIndex(self.channel.findData(event["channel"]))
         self.a_b.setCurrentIndex(
             1 if event["track"] == "result" and self.result is not None else 0
         )
@@ -1096,8 +1596,9 @@ class MainWindow(W.QMainWindow):
         self.table.selectRow(index)
         self.table.blockSignals(False)
         self.timeline.cursor = region.start
-        self.transcript.setPlainText(region.text)
-        self.transcript_segments = []
+        if not self.transcribe_all.isChecked():
+            self.transcript.setPlainText(region.text)
+            self.transcript_segments = []
         if (
             not self.timeline.left
             <= region.start
@@ -1110,8 +1611,9 @@ class MainWindow(W.QMainWindow):
         self.refresh()
 
     def select_range(self, start, end):
-        self.transcript.clear()
-        self.transcript_segments = []
+        if not self.transcribe_all.isChecked():
+            self.transcript.clear()
+            self.transcript_segments = []
         self.selection = (start, end) if end > start else None
         self.timeline.selection = self.selection
         self.region_index = -1
@@ -1149,6 +1651,10 @@ class MainWindow(W.QMainWindow):
         self.select_range(0, 0)
 
     def transcribe(self):
+        if self.job or self.source is None:
+            return
+        if self.transcribe_all.isChecked():
+            return self.transcribe_found_regions()
         if not self.selection or self.source is None:
             return
         a, b = self.processing_range()
@@ -1181,7 +1687,77 @@ class MainWindow(W.QMainWindow):
             },
             tr("Whisper: transcribing the selected fragment…"),
             completed,
-            self.active()[a:b],
+            self.selected_audio()[a:b],
+        )
+
+    def transcribe_found_regions(self):
+        if not self.regions or self.source is None or self.job:
+            return
+        regions = list(self.regions)
+        received = set()
+        channel = self.channel.currentText()
+        track = self.a_b.currentText()
+
+        def progress(record):
+            index = record["index"]
+            if index in received:
+                return
+            if not received:
+                self.transcript_segments = []
+                heading = tr("Transcription run · {v0} · {v1}", v0=track, v1=channel)
+                cursor = self.transcript.textCursor()
+                cursor.movePosition(G.QTextCursor.MoveOperation.End)
+                cursor.insertText(
+                    ("\n\n" if self.transcript.toPlainText() else "") + heading + "\n"
+                )
+            received.add(index)
+            text = record["text"] or tr("[No speech recognized]")
+            if not record["ok"]:
+                text = tr("[Recognition failed: {v0}]", v0=record["error"])
+            else:
+                regions[index].text = record["text"]
+                self.transcript_segments.extend(record["segments"])
+            caption = tr("[{v0:.3f}–{v1:.3f} s]", v0=record["start"], v1=record["end"])
+            cursor = self.transcript.textCursor()
+            cursor.movePosition(G.QTextCursor.MoveOperation.End)
+            cursor.insertText("\n" + caption + "\n" + text + "\n")
+            self.transcript.setTextCursor(cursor)
+            self.transcript.ensureCursorVisible()
+            self.progress.setValue(record["completed"])
+            bind(
+                self.message,
+                "setText",
+                tr(
+                    "Recognized {v0} of {v1} fragments. Completed text is kept on cancellation.",
+                    v0=record["completed"],
+                    v1=record["total"],
+                ),
+            )
+            if self._narrow_results:
+                self.results_tabs.setCurrentWidget(self.transcript_box)
+
+        def completed(response, output):
+            # Also consume the final response, without duplicating streamed text.
+            for record in response["regions"]:
+                progress(record)
+            response["message"] = tr(
+                "Batch complete: {v0} fragments, {v1} errors.",
+                v0=len(received),
+                v1=response["errors"],
+            )
+
+        self.run_job(
+            dict(
+                action="transcribe",
+                rate=self.rate,
+                model=self.asr_model.currentText(),
+                language=self.language.currentData(),
+                regions=[r.as_dict() for r in regions],
+            ),
+            tr("Whisper: loading the model for all speech fragments…"),
+            completed,
+            self.selected_audio(),
+            on_progress=progress,
         )
 
     def seek(self, seconds):
@@ -1195,17 +1771,32 @@ class MainWindow(W.QMainWindow):
             self.toggle_play()
 
     def toggle_play(self):
+        if self.player.playing:
+            self.pause()
+        else:
+            self.play()
+
+    def pause(self):
+        if not self.playback_available():
+            return
+        if self.player.stream is not None:
+            self.player.pause()
+            self.timeline.cursor = self.player.position / self.rate
+        else:
+            self.player.pause()
+        self.timeline.update()
+
+    def play(self):
         if not self.playback_available():
             return
         if self.player.playing:
-            self.player.pause()
             return
         a, b = self.processing_range()
         start = round(self.timeline.cursor * self.rate)
         if not a <= start < b:
             start = a
         try:
-            self.player.play(self.active(), self.rate, start, b)
+            self.player.play(self.selected_audio(), self.rate, start, b)
         except Exception as exc:
             self.error(tr("Could not open the playback device: {v0}", v0=exc))
 
@@ -1224,18 +1815,7 @@ class MainWindow(W.QMainWindow):
         if self.player.stream is not None:
             self.timeline.cursor = self.player.position / self.rate
             self.timeline.update()
-        bind(
-            self.play_button,
-            "setText",
-            tr("Pause") if self.player.playing else tr("Play"),
-        )
-        self.play_button.setIcon(
-            self.style().standardIcon(
-                W.QStyle.StandardPixmap.SP_MediaPause
-                if self.player.playing
-                else W.QStyle.StandardPixmap.SP_MediaPlay
-            )
-        )
+        self.pause_button.setEnabled(self.playback_available() and self.player.playing)
         t = self.timeline.cursor
         bind(self.clock, "setText", f"{int(t // 60):02}:{t % 60:06.3f}")
 
@@ -1307,6 +1887,7 @@ class MainWindow(W.QMainWindow):
             "source": self.path,
             "rate": self.rate,
             "frames": len(self.source),
+            "speech_channel": self._channel,
             "regions": [r.as_dict() for r in self.regions],
             "events": self.events,
             "event_analysis": self.event_analysis,

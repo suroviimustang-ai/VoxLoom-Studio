@@ -29,8 +29,8 @@ def execute(request_path: str) -> int:
             from .modelpacks import install_pack
 
             paths = request.get("paths")
-            if not isinstance(paths, list) or not 1 <= len(paths) <= 5:
-                raise ValueError(tr("Select between one and five model packs."))
+            if not isinstance(paths, list) or not 1 <= len(paths) <= 6:
+                raise ValueError(tr("Select between one and six model packs."))
             staging = request.get("staging_root")
             installed = [
                 install_pack(
@@ -39,6 +39,12 @@ def execute(request_path: str) -> int:
                 for path in paths
             ]
             result = {"message": tr("Installed models: ") + ", ".join(installed)}
+        elif action == "translate_queries":
+            from .events import parse_queries
+            from .query_translation import translate_queries
+
+            queries = parse_queries(request["text"])
+            result = {"queries": queries, "model_queries": translate_queries(queries)}
         elif action == "load":
             data, rate = load_audio(request["path"])
             np.save(root / "output.npy", data, allow_pickle=False)
@@ -53,7 +59,15 @@ def execute(request_path: str) -> int:
                     else None
                 )
                 output = denoise(
-                    data, rate, request["method"], request["strength"], noise
+                    data,
+                    rate,
+                    request["method"],
+                    request["strength"],
+                    noise,
+                    hum_frequency=request.get("hum_frequency", 50.0),
+                    hum_harmonics=request.get("hum_harmonics", 6),
+                    low_cut=request.get("low_cut", 70.0),
+                    effect_options=request.get("effect_options"),
                 )
                 np.save(root / "output.npy", output, allow_pickle=False)
             elif action == "normalize":
@@ -78,9 +92,34 @@ def execute(request_path: str) -> int:
                     request["queries"],
                     request.get("threshold", 0.5),
                     request.get("channel", 0),
+                    model_queries=request.get("model_queries"),
                 )
             elif action == "transcribe":
-                result = transcribe(data, rate, request["model"], request["language"])
+                if "regions" in request:
+                    from .files import write_text_atomic
+                    from .speech import transcribe_regions
+
+                    progress = root / "progress"
+                    progress.mkdir()
+
+                    def report(record):
+                        write_text_atomic(
+                            progress / f"{record['completed']:06}.json",
+                            json.dumps(record, ensure_ascii=False),
+                        )
+
+                    result = transcribe_regions(
+                        data,
+                        rate,
+                        request["model"],
+                        request["language"],
+                        request["regions"],
+                        report,
+                    )
+                else:
+                    result = transcribe(
+                        data, rate, request["model"], request["language"]
+                    )
             elif action == "export":
                 save_audio(request["path"], data, rate)
                 result = {"message": tr("Saved: {v0}", v0=request["path"])}

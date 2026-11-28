@@ -142,8 +142,8 @@ def main():
         )
     elif args.action == "upload-models":
         files = sorted((ROOT / "release-native/models").glob("VoxLoom-Models-*.zip"))
-        if len(files) != 5:
-            raise RuntimeError("All five model packs are required")
+        if len(files) != 6:
+            raise RuntimeError("All six model packs are required")
         source = ROOT / f"release-native/VoxLoom-Studio-{VERSION}-source.zip"
         subprocess.run(
             [

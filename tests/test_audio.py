@@ -46,6 +46,55 @@ def test_antiphase_speech_not_cancelled(audio):
     assert np.max(np.abs(mono_for_speech(x))) > 0.19
 
 
+@pytest.mark.parametrize("fundamental", [50, 60, 137.5])
+def test_hum_filter_removes_requested_harmonics_without_mixing_stereo(fundamental):
+    rate = 16000
+    t = np.arange(rate * 4) / rate
+
+    def tone(hz):
+        return np.sin(2 * np.pi * hz * t)
+
+    left = 0.1 * (tone(fundamental) + tone(2 * fundamental) + tone(3 * fundamental))
+    right = 0.1 * tone(997)
+    source = np.column_stack([left, right]).astype(np.float32)
+    result = denoise(
+        source, rate, "dsp", 1, hum_frequency=fundamental, hum_harmonics=2, low_cut=0
+    )
+    middle = slice(rate, -rate)
+
+    def amplitude(channel, hz):
+        return abs(np.mean(channel[middle] * np.exp(-2j * np.pi * hz * t[middle]))) * 2
+
+    assert amplitude(result[:, 0], fundamental) < 0.005
+    assert amplitude(result[:, 0], 2 * fundamental) < 0.005
+    assert amplitude(result[:, 0], 3 * fundamental) > 0.09
+    assert amplitude(result[:, 1], 997) > 0.09
+    assert amplitude(result[:, 1], fundamental) < 0.001
+    np.testing.assert_array_equal(denoise(source, rate, "dsp", 0), source)
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"hum_frequency": float("nan")},
+        {"hum_frequency": 0},
+        {"hum_harmonics": 0},
+        {"hum_harmonics": 1.5},
+        {"low_cut": -1},
+    ],
+)
+def test_hum_filter_rejects_invalid_settings(audio, options):
+    source, rate = audio
+    with pytest.raises(ValueError):
+        denoise(source, rate, "dsp", **options)
+
+
+def test_hum_filter_skips_harmonics_above_nyquist():
+    source = np.zeros((8000, 2), np.float32)
+    result = denoise(source, 8000, "dsp", hum_frequency=1000, hum_harmonics=32)
+    np.testing.assert_array_equal(source, result)
+
+
 def test_resampling_duration(audio):
     x, rate = audio
     assert resample(x, rate, 48000).shape == (96000, 2)

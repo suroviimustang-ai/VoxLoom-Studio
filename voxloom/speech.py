@@ -7,7 +7,7 @@ from itertools import groupby
 
 import numpy as np
 
-from .audio import mono_for_speech, resample
+from .audio import bounds, mono_for_speech, resample
 from .i18n import tr
 from .processing import model_directory
 
@@ -124,6 +124,11 @@ def detect(
 def transcribe(
     data: np.ndarray, rate: int, model: str = "small", language: str = "ru"
 ) -> dict:
+    return transcribe_with_engine(create_whisper_engine(model), data, rate, language)
+
+
+def create_whisper_engine(model: str):
+    """Load one offline model per job, reusable across a batch of regions."""
     from .processing import whisper_ready
 
     if not whisper_ready(model):
@@ -138,13 +143,16 @@ def transcribe(
 
     path = model_directory(f"whisper-{model}")
     compute = "int8" if "int8" in get_supported_compute_types("cpu") else "float32"
-    engine = WhisperModel(
+    return WhisperModel(
         str(path),
         device="cpu",
         compute_type=compute,
         cpu_threads=4,
         local_files_only=True,
     )
+
+
+def transcribe_with_engine(engine, data: np.ndarray, rate: int, language: str) -> dict:
     audio = resample(mono_for_speech(data), rate, 16000)
     parts, info = engine.transcribe(
         audio,
@@ -163,3 +171,45 @@ def transcribe(
         "segments": segments,
         "review_count": sum(s["needs_review"] for s in segments),
     }
+
+
+def transcribe_regions(data, rate, model, language, regions, on_progress) -> dict:
+    """Recognize time-ordered regions, reporting each completed result durably."""
+    if not isinstance(regions, list) or not 1 <= len(regions) <= 10000:
+        raise ValueError(tr("Select between one and 10000 speech fragments."))
+    prepared = []
+    for index, region in enumerate(regions):
+        start, end = region["start"], region["end"]
+        a, b = bounds(start, end, rate, len(data))
+        if start < 0 or end > len(data) / rate:
+            raise ValueError(tr("Speech fragment is outside the recording."))
+        prepared.append((a, b, index))
+    prepared.sort()
+    engine = create_whisper_engine(model)
+    results, segments = [], []
+    for number, (a, b, index) in enumerate(prepared, 1):
+        record = dict(
+            index=index,
+            start=a / rate,
+            end=b / rate,
+            completed=number,
+            total=len(prepared),
+        )
+        try:
+            response = transcribe_with_engine(engine, data[a:b], rate, language)
+            record.update(response, ok=True)
+            record["segments"] = [
+                dict(s, start=s["start"] + a / rate, end=s["end"] + a / rate)
+                for s in response["segments"]
+            ]
+            segments.extend(record["segments"])
+        except Exception as exc:
+            record.update(ok=False, error=str(exc), text="", segments=[])
+        # Persist outside the inference exception handler: disk failures must stop the job.
+        on_progress(record)
+        results.append(record)
+    return dict(
+        regions=results,
+        segments=segments,
+        errors=sum(not item["ok"] for item in results),
+    )

@@ -57,6 +57,7 @@ jobs:
         run: |
           python tools/prepare_models.py
           python tools/prepare_flexsed.py
+          python tools/prepare_query_translation.py
           python tools/build_model_packs.py
       - name: Create draft and upload verified packs
         run: |

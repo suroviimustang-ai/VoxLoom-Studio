@@ -28,6 +28,27 @@ assert {"flexsed-offline-events", "flexsed-selection-to-asr"} <= set(smoke["chec
 assert read("artifacts/qt-import-check.json") == []
 assert {"all-whisper-models-bundled", "screen-sized-startup"} <= set(smoke["checks"])
 assert "whisper-base-offline" in codecs["checks"]
+assert {
+    "offline-russian-sound-queries",
+    "batch-speech-transcription",
+    "leveler",
+    "speech_eq",
+    "declick",
+    "deesser",
+    "softgate",
+    "declip",
+} <= set(smoke["checks"])
+catalog = read("assets/model-catalog.json")["models"]
+bundled_files = 0
+for model, specification in catalog.items():
+    for relative, expected in specification["files"].items():
+        path = ROOT / "dist-flexsed/VoxLoom/_internal/models" / model / relative
+        content = path.read_bytes()
+        if path.suffix.lower() in {".json", ".txt", ".ini"}:
+            content = content.replace(b"\r\n", b"\n")
+        assert len(content) == expected["bytes"], path
+        assert hashlib.sha256(content).hexdigest() == expected["sha256"], path
+        bundled_files += 1
 installer = ROOT / f"release/VoxLoom-Studio-Setup-{VERSION}-Offline-win-x64.exe"
 assert installer.is_file() and installer.stat().st_size > 1024**3
 checkpoint = ROOT / "dist-flexsed/VoxLoom/_internal/models/flexsed/flexsed_as.pt"
@@ -54,6 +75,7 @@ report = dict(
     codecs_and_offline_asr=codecs,
     model_provenance=read("models/flexsed/manifest.json"),
     bundled_whisper_sha256=whisper_models,
+    verified_bundled_files=bundled_files,
     startup_display_checks=startup,
     limits=[
         "Tested on this Windows PC, not a clean VM.",

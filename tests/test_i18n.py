@@ -70,7 +70,7 @@ def test_all_trusted_packs_have_download_and_activation_instructions():
     )
     modules = catalog()
     packs = [module for module in modules if "pack" in module]
-    assert len(modules) == 10 and len(packs) == 5
+    assert len(modules) == 17 and len(packs) == 6
     assert {module["id"] for module in packs} == set(trusted["models"])
     for module in modules:
         assert "→" in module["instructions"]
@@ -79,5 +79,5 @@ def test_all_trusted_packs_have_download_and_activation_instructions():
     russian = catalog_html()
     assert "Download ZIP" in english and "Скачать ZIP" in russian
     assert (
-        english.count("releases/download/") == russian.count("releases/download/") == 5
+        english.count("releases/download/") == russian.count("releases/download/") == 6
     )

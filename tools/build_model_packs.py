@@ -13,6 +13,7 @@ MODELS = (
     "whisper-large-v3-turbo",
     "DeepFilterNet3",
     "flexsed",
+    "query-ru-en",
 )
 
 
@@ -82,6 +83,7 @@ def main():
         "licenses/FlexSED/LICENSE",
         "licenses/CLAP/APACHE-2.0.txt",
         "licenses/CLAP/UPSTREAM_CODE_LICENSE",
+        "licenses/OPUS-MT/CC-BY-4.0.txt",
     ]
     license_texts = {name: (ROOT / name).read_text("utf-8") for name in license_paths}
     for name, model in actual["models"].items():

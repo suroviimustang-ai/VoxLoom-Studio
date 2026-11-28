@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.5.0
+
+- Add non-destructive 10-second A/B filter preview with optional RMS level matching.
+- Add built-in speech leveler, speech EQ, click repair, de-esser, gentle pause
+  expansion and experimental clipping repair, using the bundled libavfilter.
+- Add conservative starter chains; explain every new parameter in English/Russian.
+- Make zero cleanup strength a sample-exact bypass, including loud peaks.
+- Accept comma-separated English/Russian sound descriptions. Add a sixth optional
+  pack for local OPUS-MT translation, a reviewed audio glossary, editable translation
+  review, and exported original/model prompts. Legacy semicolons remain accepted.
+- Include the cleanup guide in public sources and native packages.
+
+
+- Add an ordered processing chain with parameter/noise-profile snapshots, stage
+  editing, reordering and bypass. Stages run on the previous result; failure or
+  cancellation stops the chain while retaining completed work. One audio undo
+  returns to the pre-chain result. New recordings clear the session-only chain.
+
+- Add an All found fragments checkbox for chronological batch transcription with
+  one Whisper model load. Append timestamped results progressively, keep completed
+  text on cancellation, and continue after individual fragment errors. SRT exports
+  successful segments from the latest started output run with source timestamps.
+
+- Add directional parameter help in English and Russian, including matching form
+  captions and mode-specific normalization targets. Rename Auto height to Auto
+  scale and reduce horizontal spacing between top-level menu items.
+
+- Add a shared All channels / Left / Right selector (numbered channels for other
+  layouts) for monitoring, cleanup, normalization, VAD and transcription.
+  Single-channel edits preserve all other channels; export retains the full layout.
+- Keep speech annotations and transcript drafts separately for each channel view.
+- Show separate channel waveforms with automatic peak-based display height for
+  each A/B channel, a visible scale factor and an opt-out for amplitude comparisons.
+  Display scaling never changes audio samples or export levels.
+
+- Separate Play, Pause and Stop with standard transport icons. Pause preserves
+  the exact playback position; Space still toggles playback.
+- Replace the fixed 50 Hz DSP preset with a configurable harmonic notch bank:
+  fundamental 20–1000 Hz, 1–32 harmonics including the fundamental, and optional
+  low cut (0–300 Hz). Harmonics at or above Nyquist are skipped.
+- Add English/Russian explanations for all cleanup methods and hum settings.
+- Hide noise-profile controls outside Spectral Gate and avoid requiring a noise
+  profile when running another method.
+
 ## 0.4.2
 
 - Keep playback running when Whisper starts, completes, fails or is cancelled.

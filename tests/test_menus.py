@@ -32,9 +32,105 @@ def test_menu_translation_preserves_clap_queries_and_labels(window):
     assert [a.text() for a in window.menuBar().actions()] == expected
     for code in ("ru", "en"):
         window.ui_language.setCurrentIndex(window.ui_language.findData(code))
-        assert window.event_queries.text() == "Speech; Conversation; Whispering"
+        assert window.event_queries.text() == "Speech, Conversation, Whispering"
         assert window.menus.actions[code].isChecked()
     assert [a.text() for a in window.menuBar().actions()] == expected
+
+
+def test_separate_transport_buttons_preserve_position(window):
+    window.source = np.zeros((48000 * 3, 2), np.float32)
+    window.rate = 48000
+    player = SimpleNamespace(playing=True, stream=object(), position=36000)
+    player.pause = Mock(side_effect=lambda: setattr(player, "playing", False))
+    player.play = Mock(side_effect=lambda *args: setattr(player, "playing", True))
+    window.player = player
+    window.refresh()
+    window.play_button.click()
+    player.pause.assert_not_called()
+    window.pause_button.click()
+    assert window.timeline.cursor == 0.75
+    window.play_button.click()
+    assert player.play.call_args.args[2] == 36000
+    window.tick()
+    assert window.play_button.text() == "Play"
+    assert window.pause_button.text() == "Pause"
+    window.stop_button.click()
+    assert window.timeline.cursor == 0
+
+
+def test_hum_controls_tooltips_and_worker_request(window):
+    window.method.setCurrentIndex(window.method.findData("dsp"))
+    assert window.hum_controls.isVisible()
+    assert not window.noise_button.isVisible()
+    window.hum_frequency.setValue(60)
+    window.hum_harmonics.setValue(3)
+    window.low_cut.setValue(0)
+    window.use_noise.setChecked(True)
+    window.process_audio = Mock()
+    window.clean()
+    request = window.process_audio.call_args.args[0]
+    assert (request["hum_frequency"], request["hum_harmonics"], request["low_cut"]) == (
+        60,
+        3,
+        0,
+    )
+    for index in range(window.method.count()):
+        assert window.method.itemData(index, C.Qt.ItemDataRole.ToolTipRole)
+    window.ui_language.setCurrentIndex(window.ui_language.findData("ru"))
+    assert "Подавляет" in window.method.itemData(3, C.Qt.ItemDataRole.ToolTipRole)
+    assert "Подавляет" in window.method.toolTip()
+    assert window.hum_frequency.value() == 60
+
+
+def test_effect_chain_keeps_independent_option_snapshots(window):
+    window.source = np.zeros((16000, 2), np.float32)
+    window.method.setCurrentIndex(window.method.findData("speech_eq"))
+    window.effect_options["speech_eq"] = {"body": -5}
+    window.add_pipeline_stage("denoise")
+    window.effect_options["speech_eq"]["body"] = 2
+    assert window.pipeline_stages[0].request["effect_options"] == {"body": -5}
+    assert window.effect_settings_button.isVisible()
+    assert not window.hum_controls.isVisible()
+
+
+def test_preview_uses_channel_cursor_and_does_not_commit(window, monkeypatch):
+    from voxloom import effect_ui
+
+    data = np.arange(16000 * 30, dtype=np.float32).reshape(-1, 2) / 1000000
+    window.source = data.copy()
+    window.rate = 16000
+    window.reset_channels()
+    window.channel.setCurrentIndex(window.channel.findData(2))
+    window.player.position = 32000
+    window.run_job = Mock()
+    window.preview_cleanup()
+    args = window.run_job.call_args.args
+    np.testing.assert_array_equal(args[3], data[32000:192000, 1:2])
+    dialog = Mock()
+    monkeypatch.setattr(effect_ui, "PreviewDialog", dialog)
+    args[2]({}, args[3] * 0.5)
+    assert window.result is None and window.previous is None
+    np.testing.assert_array_equal(window.source, data)
+    dialog.return_value.exec.assert_called_once()
+
+
+def test_russian_query_review_cancel_does_not_search(window, monkeypatch):
+    from voxloom import events, query_ui
+
+    monkeypatch.setattr(events, "available", lambda: True)
+    dialog = Mock()
+    dialog.return_value.exec.return_value = W.QDialog.DialogCode.Rejected
+    monkeypatch.setattr(query_ui, "QueryReview", dialog)
+    window.source = np.zeros((16000, 1), np.float32)
+    window.event_queries.setText("лай собаки, речь")
+    window.run_job = Mock()
+    window._run_event_search = Mock()
+    window.detect_events()
+    call = window.run_job.call_args
+    assert call.args[0]["action"] == "translate_queries"
+    call.args[2]({"model_queries": ["dog barking", "speech"]}, None)
+    call.kwargs["on_finished"](True)
+    window._run_event_search.assert_not_called()
 
 
 def test_menu_commands_follow_busy_and_selection_states(window, monkeypatch):
@@ -144,3 +240,343 @@ def test_audio_replacement_jobs_still_pause_playback(window, monkeypatch, action
     assert not window.play_button.isEnabled()
     window.toggle_play()
     assert not player.playing
+
+
+@pytest.fixture
+def stereo_window(window):
+    window.source = np.column_stack(
+        [np.linspace(-0.2, 0.2, 4800), np.linspace(0.01, -0.01, 4800)]
+    ).astype(np.float32)
+    window.source.setflags(write=False)
+    window.reset_channels()
+    window.timeline.set_audio(window.source, None, window.rate)
+    window.refresh()
+    return window
+
+
+def test_channel_edits_preserve_other_samples_and_undo(stereo_window):
+    window = stereo_window
+    original = window.source.copy()
+
+    def complete(request, title, callback, data, noise=None):
+        callback({}, data.copy() * 0.5)
+
+    window.run_job = complete
+    window.channel.setCurrentIndex(1)
+    window.select_range(0.02, 0.06)
+    window.clean()
+    first = window.result.copy()
+    np.testing.assert_array_equal(first[:, 1], original[:, 1])
+    np.testing.assert_array_equal(first[:960], original[:960])
+    np.testing.assert_array_equal(first[2880:], original[2880:])
+    assert np.max(abs(first[1200:2400, 0] - original[1200:2400, 0])) > 0
+    window.channel.setCurrentIndex(2)
+    window.select_range(0, 0)
+    window.clean()
+    np.testing.assert_array_equal(window.result[:, 0], first[:, 0])
+    np.testing.assert_allclose(window.result[:, 1], original[:, 1] * 0.5)
+    window.undo()
+    np.testing.assert_array_equal(window.result, first)
+    np.testing.assert_array_equal(window.source, original)
+
+
+def test_selected_channel_reaches_audio_jobs_and_noise_profile(stereo_window):
+    window = stereo_window
+    window.noise = window.source[:1000].copy()
+    window.use_noise.setChecked(True)
+    window.run_job = Mock()
+    window.channel.setCurrentIndex(2)
+    window.clean()
+    args = window.run_job.call_args.args
+    np.testing.assert_array_equal(args[3], window.source[:, 1:2])
+    np.testing.assert_array_equal(args[4], window.noise[:, 1:2])
+    window.detect()
+    np.testing.assert_array_equal(
+        window.run_job.call_args.args[3], window.source[:, 1:2]
+    )
+    window.select_range(0.02, 0.06)
+    window.transcribe()
+    np.testing.assert_array_equal(
+        window.run_job.call_args.args[3], window.source[960:2880, 1:2]
+    )
+
+
+def test_channel_switch_keeps_transcripts_and_playback_position(stereo_window):
+    window = stereo_window
+    window.channel.setCurrentIndex(1)
+    window.select_range(0.02, 0.06)
+    window.transcript.setPlainText("Left transcript")
+    player = SimpleNamespace(playing=True, stream=object(), position=1440)
+    player.pause = Mock(side_effect=lambda: setattr(player, "playing", False))
+    player.play = Mock(side_effect=lambda *args: setattr(player, "playing", True))
+    window.player = player
+    window.channel.setCurrentIndex(2)
+    np.testing.assert_array_equal(player.play.call_args.args[0], window.source[:, 1:2])
+    assert player.play.call_args.args[2] == 1440
+    assert window.transcript.toPlainText() == ""
+    window.transcript.setPlainText("Right transcript")
+    window.channel.setCurrentIndex(1)
+    assert window.transcript.toPlainText() == "Left transcript"
+    window.channel.setCurrentIndex(2)
+    assert window.transcript.toPlainText() == "Right transcript"
+
+
+def test_export_keeps_stereo_and_channel_is_locked_during_jobs(
+    stereo_window, monkeypatch, tmp_path
+):
+    window = stereo_window
+    window.path = str(tmp_path / "original.wav")
+    window.channel.setCurrentIndex(2)
+    window.run_job = Mock()
+    monkeypatch.setattr(
+        W.QFileDialog,
+        "getSaveFileName",
+        lambda *args: (str(tmp_path / "result.wav"), ""),
+    )
+    window.export_audio()
+    np.testing.assert_array_equal(window.run_job.call_args.args[3], window.source)
+    window.job = SimpleNamespace(action="transcribe")
+    window.refresh()
+    assert not window.channel.isEnabled()
+    assert window.play_button.isEnabled()
+
+
+def test_channel_labels_translate_and_loading_resets_selection(stereo_window):
+    window = stereo_window
+    assert [window.channel.itemText(i) for i in range(3)] == [
+        "All channels",
+        "Left · L",
+        "Right · R",
+    ]
+    window.channel.setCurrentIndex(2)
+    window.ui_language.setCurrentIndex(window.ui_language.findData("ru"))
+    assert window.channel.currentText() == "Правый · R"
+    assert window._channel == window.timeline.channel == 2
+    window.source = np.zeros((200, 1), np.float32)
+    window.reset_channels()
+    assert window.channel.count() == 2
+    assert window._channel == window.timeline.channel == 0
+    assert not window._channel_sessions
+
+
+def test_parameter_help_translates_without_changing_settings(window):
+    controls = [
+        window.strength,
+        window.hum_frequency,
+        window.hum_harmonics,
+        window.low_cut,
+        window.use_noise,
+        window.noise_button,
+        window.threshold,
+        window.silence,
+        window.asr_model,
+        window.language,
+        window.event_queries,
+        window.event_threshold,
+        window.event_channel,
+        window.norm_mode,
+        window.target,
+    ]
+    before = [widget.toolTip() for widget in controls]
+    assert all(before)
+    window.threshold.setValue(0.35)
+    window.silence.setValue(700)
+    window.ui_language.setCurrentIndex(window.ui_language.findData("ru"))
+    assert all(
+        widget.toolTip() != english
+        for widget, english in zip(controls, before, strict=True)
+    )
+    assert window.threshold.value() == 0.35 and window.silence.value() == 700
+    assert "Меньше" in window.threshold.toolTip()
+    assert window.auto_height.text() == "Автомасштабирование"
+    assert window.strength_label.toolTip() == window.strength.toolTip()
+    for form in window.findChildren(W.QFormLayout):
+        for control in (
+            window.hum_frequency,
+            window.hum_harmonics,
+            window.low_cut,
+            window.threshold,
+            window.silence,
+        ):
+            caption = form.labelForField(control)
+            if caption is not None:
+                assert caption.toolTip() == control.toolTip()
+
+
+def test_target_help_tracks_normalization_mode_and_language(window):
+    assert "LUFS" in window.target.toolTip()
+    window.norm_mode.setCurrentIndex(window.norm_mode.findData("peak"))
+    assert "dBFS" in window.target.toolTip() and "LUFS" not in window.target.toolTip()
+    window.ui_language.setCurrentIndex(window.ui_language.findData("ru"))
+    assert "громче" in window.target.toolTip()
+    window.norm_mode.setCurrentIndex(window.norm_mode.findData("lufs"))
+    assert "LUFS" in window.target.toolTip() and "0,4" in window.target.toolTip()
+
+
+@pytest.mark.parametrize("cancel", [False, True])
+def test_batch_ui_streams_preserves_text_and_does_not_pause(
+    stereo_window, monkeypatch, cancel
+):
+    from voxloom.jobs import Job
+    from voxloom.speech import Region
+
+    window = stereo_window
+    window.channel.setCurrentIndex(2)
+    window.regions = [Region(0.01, 0.03), Region(0.05, 0.09)]
+    window.update_regions()
+    window.select_range(0, 0)
+    window.transcript.setPlainText("Previously edited text")
+    window.transcribe_all.setChecked(True)
+    assert window.transcribe_button.isEnabled()
+    assert "2" in window.transcribe_button.text()
+    monkeypatch.setattr(Job, "start", Mock())
+    window.player.pause = Mock()
+    window.transcribe()
+    window.player.pause.assert_not_called()
+    request, data, noise = Job.start.call_args.args
+    assert request["regions"] == [r.as_dict() for r in window.regions]
+    np.testing.assert_array_equal(data, window.source[:, 1:2])
+    assert window.transcript.isReadOnly()
+    job = window.job
+    record = dict(
+        index=0,
+        start=0.01,
+        end=0.03,
+        completed=1,
+        total=2,
+        ok=True,
+        text="<b>literal words</b>",
+        segments=[dict(start=0.01, end=0.03, text="words")],
+    )
+    job.progress.emit(record)
+    assert window.transcript.toPlainText().startswith("Previously edited text")
+    assert "<b>literal words</b>" in window.transcript.toPlainText()
+    assert window.progress.value() == 1
+    assert window.regions[0].text == record["text"]
+    if cancel:
+        job.cancelled = True
+        job.finished.emit(dict(ok=False, error="Cancelled"), None)
+    else:
+        job.finished.emit(dict(ok=True, regions=[record], errors=0), None)
+    assert window.transcript.toPlainText().count(record["text"]) == 1
+    assert window.transcript_segments[0]["start"] == 0.01
+    assert not window.transcript.isReadOnly()
+    window.select_region(0)
+    assert "Previously edited text" in window.transcript.toPlainText()
+
+
+def test_job_drains_completed_progress_before_cleanup_on_cancel(window):
+    import json
+    import tempfile
+    from pathlib import Path
+
+    from voxloom.jobs import Job
+
+    job = Job(window)
+    job.temp = tempfile.TemporaryDirectory()
+    job.batch_transcription = True
+    progress = Path(job.temp.name) / "progress"
+    progress.mkdir()
+    (progress / "000001.json").write_text(json.dumps(dict(completed=1, text="first")))
+    events = []
+    job.progress.connect(lambda r: events.append(r["text"]))
+    job.finished.connect(lambda *_: events.append("finished"))
+    job._settle(dict(ok=False, error="Cancelled"), None)
+    assert events == ["first", "finished"]
+    assert not progress.exists()
+
+
+@pytest.mark.parametrize("outcome", ["success", "cancel", "failure"])
+def test_pipeline_uses_previous_result_and_preserves_undo(
+    stereo_window, monkeypatch, outcome
+):
+    from voxloom.jobs import Job
+    from voxloom.pipeline import Stage
+
+    window = stereo_window
+    window.channel.setCurrentIndex(1)
+    window.pipeline_stages = [
+        Stage(
+            dict(
+                action="denoise",
+                method="dsp",
+                strength=0.5,
+                hum_frequency=50,
+                hum_harmonics=6,
+                low_cut=70,
+            )
+        ),
+        Stage(dict(action="normalize", mode="peak", target=-3)),
+        Stage(dict(action="denoise", method="rnnoise", strength=0.8), enabled=False),
+    ]
+    start = Mock()
+    monkeypatch.setattr(Job, "start", start)
+    window.error = Mock()
+    source = window.source.copy()
+    window.run_pipeline()
+    assert start.call_count == 1
+    first = window.job
+    first.finished.emit(dict(ok=True), source[:, :1] * 0.5)
+    assert start.call_count == 2
+    np.testing.assert_array_equal(start.call_args.args[1], source[:, :1] * 0.5)
+    assert window.previous is None
+    second = window.job
+    if outcome == "success":
+        second.finished.emit(dict(ok=True), source[:, :1] * 0.25)
+        np.testing.assert_array_equal(window.result[:, :1], source[:, :1] * 0.25)
+    else:
+        second.cancelled = outcome == "cancel"
+        second.finished.emit(dict(ok=False, error="Interrupted"), None)
+        np.testing.assert_array_equal(window.result[:, :1], source[:, :1] * 0.5)
+    assert start.call_count == 2 and window._pipeline_run is None
+    np.testing.assert_array_equal(window.result[:, 1], source[:, 1])
+    window.undo()
+    assert window.result is None
+    np.testing.assert_array_equal(window.source, source)
+
+
+def test_pipeline_stage_is_a_snapshot_and_dialog_can_reorder(stereo_window):
+    from voxloom.pipeline import PipelineDialog
+
+    window = stereo_window
+    window.noise = window.source.copy()
+    window.use_noise.setChecked(True)
+    window.add_pipeline_stage("denoise")
+    window.strength.setValue(10)
+    window.noise[:] = 0
+    assert window.pipeline_stages[0].request["strength"] == 0.8
+    assert np.max(abs(window.pipeline_stages[0].noise)) > 0
+    window.add_pipeline_stage("normalize")
+    dialog = PipelineDialog(window)
+    dialog.list.setCurrentRow(1)
+    dialog.move(-1)
+    assert window.pipeline_stages[0].request["action"] == "normalize"
+    dialog.list.item(0).setCheckState(C.Qt.CheckState.Unchecked)
+    assert not window.pipeline_stages[0].enabled
+    dialog.list.setCurrentRow(1)
+    dialog.remove()
+    assert not dialog.run_button.isEnabled()
+    dialog.close()
+
+
+def test_chain_editor_uses_stage_units_not_current_mode(stereo_window):
+    from voxloom.pipeline import PipelineDialog, Stage
+
+    window = stereo_window
+    window.pipeline_stages = [Stage(dict(action="normalize", mode="peak", target=-3))]
+    window.norm_mode.setCurrentIndex(window.norm_mode.findData("lufs"))
+    dialog = PipelineDialog(window)
+    observed = []
+
+    def change():
+        editor = W.QApplication.activeModalWidget()
+        control = editor.findChild(W.QDoubleSpinBox)
+        observed.append((control.suffix(), control.toolTip()))
+        control.setValue(-8)
+        editor.accept()
+
+    C.QTimer.singleShot(0, change)
+    dialog.edit()
+    assert observed[0][0] == " dBFS" and "dBFS" in observed[0][1]
+    assert window.pipeline_stages[0].request["target"] == -8
+    dialog.close()

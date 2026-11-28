@@ -15,6 +15,7 @@ from .i18n import language, tr
 class Job(C.QObject):
     finished = C.pyqtSignal(dict, object)
     failed = C.pyqtSignal(str)
+    progress = C.pyqtSignal(dict)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -28,11 +29,17 @@ class Job(C.QObject):
         self.model_temp = None
         self.cancelled = False
         self.settled = False
+        self.progress_count = 0
+        self.batch_transcription = False
+        self.progress_timer = C.QTimer(self)
+        self.progress_timer.setInterval(100)
+        self.progress_timer.timeout.connect(self._read_progress)
 
     def start(self, request, data=None, noise=None):
         request = dict(request)
         request["ui_language"] = language()
         self.action = request.get("action")
+        self.batch_transcription = self.action == "transcribe" and "regions" in request
         self.temp = tempfile.TemporaryDirectory(prefix="voxloom-")
         if self.action == "install_models":
             from .processing import writable_models
@@ -58,6 +65,30 @@ class Job(C.QObject):
         self.process.setProgram(sys.executable)
         self.process.setArguments(args)
         self.process.start()
+        if self.batch_transcription:
+            self.progress_timer.start()
+
+    def _read_progress(self):
+        if not self.batch_transcription or self.temp is None:
+            return
+        while True:
+            path = (
+                Path(self.temp.name) / "progress" / f"{self.progress_count + 1:06}.json"
+            )
+            if not path.is_file():
+                break
+            try:
+                record = json.loads(path.read_text(encoding="utf-8"))
+                if (
+                    not isinstance(record, dict)
+                    or record.get("completed") != self.progress_count + 1
+                ):
+                    raise ValueError("Invalid transcription progress record")
+            except (OSError, ValueError):
+                LOG.exception("Could not read transcription progress")
+                break
+            self.progress_count += 1
+            self.progress.emit(record)
 
     def cancel(self):
         self.cancelled = True
@@ -135,5 +166,7 @@ class Job(C.QObject):
         if self.settled:
             return
         self.settled = True
+        self.progress_timer.stop()
+        self._read_progress()
         self.cleanup()
         self.finished.emit(result, output)

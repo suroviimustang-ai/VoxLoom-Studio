@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize(
     "code, expected",
     [
-        ("en", "Select between one and five model packs."),
-        ("ru", "Выберите от одного до пяти пакетов моделей."),
+        ("en", "Select between one and six model packs."),
+        ("ru", "Выберите от одного до шести пакетов моделей."),
     ],
 )
 def test_worker_uses_explicit_interface_language(tmp_path, code, expected):

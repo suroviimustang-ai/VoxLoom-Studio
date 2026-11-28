@@ -20,6 +20,8 @@ time; those assets retain their own licenses.
 | DeepFilterNet / DeepFilterLib | MIT / Apache-2.0; retain upstream notices |
 | RNNoise | BSD-3-Clause; pyrnnoise packaging is Apache-2.0 |
 | noisereduce | MIT |
+| OPUS-MT RU → EN query weights | CC BY 4.0; Helsinki-NLP / OPUS-MT, pinned model card and attribution in `licenses/OPUS-MT/` |
+| SentencePiece / sacremoses | Their upstream Apache-2.0 / MIT notices are collected with the build |
 | PyAV | BSD-3-Clause; bundled FFmpeg and codecs have separate licenses |
 | PyTorch, NumPy, SciPy, audio libraries | Their upstream licenses, copied by the build tool |
 
@@ -39,3 +41,7 @@ corresponding source required for that exact build, including copyleft libraries
 keep build recipes and exact versions accessible alongside the binary. A source
 repository alone does not waive obligations for separately redistributed binaries.
 See [GPLv3 section 6](https://www.gnu.org/licenses/gpl-3.0.html#section6).
+
+Essentia is not bundled. Its AGPLv3 library, separately licensed models and native
+Windows integration require a separate integration review. See the
+[upstream licensing page](https://essentia.upf.edu/licensing_information.html).

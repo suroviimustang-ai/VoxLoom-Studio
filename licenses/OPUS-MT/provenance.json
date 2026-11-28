@@ -1,0 +1,7 @@
+{
+  "repository": "Helsinki-NLP/opus-mt-ru-en",
+  "revision": "fbd6dc73284f95536648512cc21d57f19191961a",
+  "weights_sha256": "535450eb5613f3cc912f9ca3e54cfef6c14d201b319c24a88faf776a65538b5d",
+  "license": "CC-BY-4.0",
+  "purpose": "Russian-to-English sound query translation"
+}

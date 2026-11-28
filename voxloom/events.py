@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gc
 import math
+import re
 
 import numpy as np
 
@@ -17,11 +18,11 @@ COLORS = ("#a98bfa", "#69baff", "#f0a567", "#e58fb6", "#d3cd73", "#77c8a0")
 
 def parse_queries(text: str) -> list[str]:
     queries = list(
-        dict.fromkeys(part.strip() for part in text.split(";") if part.strip())
+        dict.fromkeys(part.strip() for part in re.split(r"[,;]", text) if part.strip())
     )
     if not 1 <= len(queries) <= 6 or any(len(q) > 120 for q in queries):
         raise ValueError(
-            tr("Enter 1–6 events separated by semicolons, up to 120 characters each.")
+            tr("Enter 1–6 events separated by commas, up to 120 characters each.")
         )
     return queries
 
@@ -83,7 +84,7 @@ def score_regions(
 
 
 class FlexSED:
-    def __init__(self, queries):
+    def __init__(self, queries, model_queries=None):
         if not available():
             raise RuntimeError(
                 tr(
@@ -96,7 +97,24 @@ class FlexSED:
         from ._vendor.flexsed.sed_decoder import Decoder, TSED_Wrapper
         from ._vendor.flexsed.transformer import Dasheng_Encoder
 
-        self.queries = parse_queries(";".join(queries))
+        self.queries = parse_queries(",".join(queries))
+        from .query_translation import translate_queries
+
+        self.model_queries = (
+            translate_queries(self.queries) if model_queries is None else model_queries
+        )
+        if (
+            not isinstance(self.model_queries, list)
+            or len(self.model_queries) != len(self.queries)
+            or any(
+                not isinstance(q, str)
+                or not q.strip()
+                or len(q) > 240
+                or re.search(r"[А-Яа-яЁё]", q)
+                for q in self.model_queries
+            )
+        ):
+            raise ValueError(tr("Use a non-empty English description for each sound."))
         torch.set_num_threads(2)
         root = model_directory("flexsed")
         # Match upstream prompts and encode each independently (same padding behavior).
@@ -108,7 +126,7 @@ class FlexSED:
         ).eval()
         with torch.inference_mode():
             embeddings = []
-            for query in self.queries:
+            for query in self.model_queries:
                 prompt = f"The sound of {query.replace('_', ' ').capitalize()}"
                 tokens = tokenizer([prompt], padding=True, return_tensors="pt")
                 embeddings.append(clap(**tokens).text_embeds.unsqueeze(1))
@@ -190,6 +208,7 @@ class FlexSED:
         return dict(
             events=regions,
             queries=self.queries,
+            model_queries=getattr(self, "model_queries", self.queries),
             threshold=threshold,
             duration=duration,
             frame_rate=FRAME_RATE,
@@ -199,5 +218,5 @@ class FlexSED:
         )
 
 
-def detect_events(data, rate, queries, threshold=0.5, channel=0):
-    return FlexSED(queries).predict(data, rate, threshold, channel)
+def detect_events(data, rate, queries, threshold=0.5, channel=0, model_queries=None):
+    return FlexSED(queries, model_queries).predict(data, rate, threshold, channel)

@@ -1,7 +1,5 @@
 # VoxLoom Studio components
 
-**English** | [Русский](THIRD_PARTY_NOTICES.ru.md)
-
 VoxLoom is a separate MatSoftAI project. Its interface was developed independently
 using Keyboard_Lab's workflow principles: transport controls, a timeline,
 selections and an event table. There are no direct runtime dependencies on
@@ -40,3 +38,17 @@ The CLAP text encoder is derived from laion/clap-htsat-unfused; its model card
 is retained in licenses/CLAP/README.md. Transformers is Apache-2.0 and einops MIT;
 installed distribution notices are collected by tools/collect_licenses.py.
 
+
+## OPUS-MT Russian sound queries
+
+The Russian-to-English query translator is Helsinki-NLP/opus-mt-ru-en, by the
+Helsinki-NLP / OPUS-MT authors, distributed under CC BY 4.0 as stated in the
+[pinned model card](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/tree/fbd6dc73284f95536648512cc21d57f19191961a).
+Weights are unmodified. The original card, license text and pinned provenance are
+in `licenses/OPUS-MT/`. VoxLoom adds its own reviewed glossary and a translation
+review dialog; this does not imply endorsement by the model authors.
+SentencePiece and sacremoses distribution notices are included in `licenses/`.
+
+The restoration effects use libavfilter from the existing PyAV binary distribution;
+no standalone FFmpeg executable is downloaded. Essentia and its models are not
+bundled in this release.

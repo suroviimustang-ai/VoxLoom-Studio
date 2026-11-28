@@ -13,6 +13,7 @@
   <a href="docs/DOWNLOADS.md">Download &amp; install</a> ·
   <a href="docs/BUILDING.md">Build the app</a> ·
   <a href="docs/MODULES.md">All modules</a> ·
+  <a href="docs/CLEANUP_GUIDE.md">Cleanup guide</a> ·
   <a href="#features">Features</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
@@ -27,17 +28,17 @@
 
 ## First launch
 
-1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.4.2/VoxLoom-Studio-0.4.2-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.4.2/VoxLoom-Studio-0.4.2-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.4.2/VoxLoom-Studio-0.4.2-macos-arm64.dmg).
+1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-macos-arm64.dmg).
 2. For your first transcript, download [Whisper Small — ZIP, 448 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip). For neural speech cleanup, optionally add [DeepFilterNet3 — ZIP, 8 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip).
 3. Launch VoxLoom and choose **Models → Install pack…**. Select the downloaded ZIP files without unpacking them.
 
 **[Step-by-step installation guide](docs/DOWNLOADS.md) · [All modules: downloads and activation](docs/MODULES.md).**
-No separate Python, Git, API keys or dedicated graphics card are required. In 0.4.2,
+No separate Python, Git, API keys or dedicated graphics card are required. In 0.5.0,
 download model packs manually using the links; the app verifies and installs them.
 
 ![VoxLoom workspace: original and processed tracks, speech regions and transcript](assets/screenshots/workspace.png)
 
-*VoxLoom 0.4.2 with English UI. The synthetic waveform and sample text illustrate
+*VoxLoom with English UI. The synthetic waveform and sample text illustrate
 the interface, not recognition accuracy.*
 
 **Compact apps and separate model packs are distributed through
@@ -75,7 +76,9 @@ passed 47 tests and six simulated display configurations on each operating syste
   checks cover work areas down to 800×600 logical pixels; long text and lists scroll
   within their own panels.
 
-Compact packages include Python, Qt, audio codecs, RNNoise and Silero VAD.
+Compact packages include Python, Qt, audio codecs, RNNoise, Silero VAD and six
+built-in restoration effects. Preview a filter with level-matched A/B, or add
+stages to an editable processing chain. See the [cleanup guide](docs/CLEANUP_GUIDE.md).
 Spectral Gate and DSP also work immediately. Whisper, DeepFilterNet3 and FlexSED
 use optional verified model packs. Once installed, the selected models work without
 internet, API keys, a separate Python installation or CUDA. Audio stays local.
@@ -92,10 +95,11 @@ Documentation is maintained in English.
 2. Choose A/B as the input for playback and subsequent processing.
 3. In **Cleanup**, choose a method and strength. Capture a noise profile
    from a pause without speech when using profile-based reduction.
-4. Use **Speech → Find speech on track**, or enter English event prompts
-   in **Events**, such as `Speech; Conversation; Whispering`. These prompts
-   can also find events in recordings containing Russian speech.
-5. Select a region or drag over the timeline, listen to it, and transcribe it.
+4. Use **Speech → Find speech on track**, or enter comma-separated sound descriptions
+   in **Events**, such as `Speech, Conversation, Whispering`. Russian descriptions
+   use the optional RU → EN pack and an editable translation review.
+5. Select and transcribe a passage, or enable **All found fragments** to transcribe
+   all marked speech chronologically.
 6. Export audio, text or regions. Text edits are saved to TXT; SRT preserves the
    model's original segments with timestamps on the recording's timeline.
 
@@ -127,6 +131,7 @@ py -3.11 -m venv .venv311
 .venv311/Scripts/python tools/doctor.py
 .venv311/Scripts/python tools/prepare_models.py
 .venv311/Scripts/python tools/prepare_flexsed.py
+.venv311/Scripts/python tools/prepare_query_translation.py
 ./run.ps1
 ```
 
@@ -151,7 +156,7 @@ The local Windows installer pipeline (`build.ps1`) requires Inno Setup 6 and an
 English Windows SAPI voice for its speech fixture. It checks mandatory weights,
 DLL imports, the frozen executable, codecs, VAD, denoisers, FlexSED and all three
 Whisper models without downloading models at runtime.
-Full installer output: `release/VoxLoom-Studio-Setup-0.4.2-Offline-win-x64.exe`.
+Full installer output: `release/VoxLoom-Studio-Setup-0.5.0-Offline-win-x64.exe`.
 The same pipeline's portable output is `dist-flexsed/VoxLoom/VoxLoom.exe`;
 keep the entire directory.
 

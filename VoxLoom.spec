@@ -20,6 +20,7 @@ if bundle_models:
         root / "models/flexsed/manifest.json",
         root / "models/flexsed/flexsed_as.pt",
         root / "models/flexsed/clap-text/model.safetensors",
+        root / "models/query-ru-en/pytorch_model.bin",
     ]
 for model in ("base", "small", "large-v3-turbo") if bundle_models else ():
     vocabulary = "vocabulary.json" if model == "large-v3-turbo" else "vocabulary.txt"
@@ -40,6 +41,7 @@ datas = [
     (str(root / "docs/BUILDING.md"), "docs"),
     (str(root / "docs/LICENSES.md"), "docs"),
     (str(root / "docs/MODULES.md"), "docs"),
+    (str(root / "docs/CLEANUP_GUIDE.md"), "docs"),
     (str(root / "docs/DOWNLOADS.md"), "docs"),
     (
         str(
@@ -68,6 +70,12 @@ hiddenimports = [
     "transformers.models.clap.modeling_clap",
     "transformers.models.clap.configuration_clap",
     "transformers.models.roberta.tokenization_roberta_fast",
+    "transformers.models.marian.modeling_marian",
+    "transformers.models.marian.configuration_marian",
+    "transformers.models.marian.tokenization_marian",
+    "av.filter.graph",
+    "sentencepiece",
+    "sacremoses",
 ]
 # Import only the inference graph from df, not training/evaluation entry points.
 datas += collect_data_files("df")

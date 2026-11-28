@@ -137,10 +137,23 @@ def denoise(
     method: str,
     strength: float = 0.8,
     noise: np.ndarray | None = None,
+    hum_frequency: float = 50.0,
+    hum_harmonics: int = 6,
+    low_cut: float = 70.0,
+    effect_options: dict | None = None,
 ) -> np.ndarray:
     data = validate(data, rate)
+    from .effects import catalog, process, validate_options
+
+    effects = catalog()
+    if method not in {"spectral", "dsp", "rnnoise", "deepfilter", *effects}:
+        raise ValueError(tr("Unknown method: {v0}", v0=method))
     if not 0 <= strength <= 1:
         raise ValueError(tr("Cleanup strength must be between 0 and 1."))
+    if method in effects:
+        validate_options(method, effect_options)
+    if strength == 0:
+        return data.copy()
     if method == "spectral":
         import noisereduce as nr
 
@@ -154,14 +167,28 @@ def denoise(
             n_jobs=1,
         ).T
     elif method == "dsp":
-        sos = signal.butter(2, 70, "highpass", fs=rate, output="sos")
-        result = (
-            signal.sosfiltfilt(sos, data, axis=0) if len(data) > 16 else data.copy()
-        )
-        for freq in range(50, 301, 50):
+        if (
+            not np.isfinite(hum_frequency)
+            or not 20 <= hum_frequency <= 1000
+            or isinstance(hum_harmonics, bool)
+            or not isinstance(hum_harmonics, int)
+            or not 1 <= hum_harmonics <= 32
+            or not np.isfinite(low_cut)
+            or not 0 <= low_cut <= 300
+        ):
+            raise ValueError(tr("Invalid hum filter settings."))
+        if len(data) <= 16:
+            raise ValueError(tr("Select more than 16 samples for the hum filter."))
+        result = data.copy()
+        if low_cut > 0:
+            sos = signal.butter(2, low_cut, "highpass", fs=rate, output="sos")
+            result = signal.sosfiltfilt(sos, result, axis=0)
+        for harmonic in range(1, hum_harmonics + 1):
+            freq = hum_frequency * harmonic
+            if freq >= rate / 2:
+                break
             b, a = signal.iirnotch(freq, 30, fs=rate)
-            if len(data) > 12:
-                result = signal.filtfilt(b, a, result, axis=0)
+            result = signal.filtfilt(b, a, result, axis=0)
         result = strength * result + (1 - strength) * data
     elif method == "rnnoise":
         from .rnnoise_native import process
@@ -217,6 +244,10 @@ def denoise(
             y = resample(y, state.sr(), rate)
             channels.append(np.pad(y, (0, max(0, len(data) - len(y))))[: len(data)])
         result = np.column_stack(channels) * strength + data * (1 - strength)
+    elif method in effects:
+        result = process(data, rate, method, effect_options) * strength + data * (
+            1 - strength
+        )
     else:
         raise ValueError(tr("Unknown method: {v0}", v0=method))
     result = validate(result, rate)

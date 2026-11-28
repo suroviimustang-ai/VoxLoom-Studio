@@ -14,6 +14,8 @@ CHECKS = {
     "Whisper / VAD": "import faster_whisper, ctranslate2, onnxruntime",
     "DeepFilterNet": "import torch, torchaudio, libdf; from df.enhance import init_df",
     "CLAP": "from transformers import ClapTextModelWithProjection, RobertaTokenizerFast",
+    "Query translator": "from transformers import MarianMTModel, MarianTokenizer; import sentencepiece, sacremoses",
+    "Restoration filters": "import av; assert {'dynaudnorm', 'equalizer', 'treble', 'adeclick', 'adeclip', 'deesser', 'agate'} <= av.filter.filters_available",
     "RNNoise": "import numpy as np; from voxloom.rnnoise_native import process; process(np.zeros(480, np.float32))",
 }
 
@@ -48,6 +50,7 @@ def main():
         sys.path.insert(0, str(ROOT))
         from voxloom.events import available
         from voxloom.processing import WHISPER_MODELS, model_directory, whisper_ready
+        from voxloom.query_translation import available as translator_available
 
         reports += [
             dict(component="Whisper " + name, ok=whisper_ready(name))
@@ -55,6 +58,7 @@ def main():
         ]
         reports += [
             dict(component="FlexSED files", ok=available()),
+            dict(component="RU → EN query files", ok=translator_available()),
             dict(
                 component="DeepFilterNet3 files",
                 ok=(

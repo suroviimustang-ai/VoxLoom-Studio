@@ -27,6 +27,7 @@ def test_brief_gaps_merge_but_isolated_spike_is_rejected():
 
 
 def test_queries_and_invalid_scores():
+    assert parse_queries(" речь, шёпот, речь, ") == ["речь", "шёпот"]
     assert parse_queries(" Speech; Whispering; Speech; ") == ["Speech", "Whispering"]
     for query in (";", ";".join(map(str, range(7))), "x" * 121):
         with pytest.raises(ValueError):

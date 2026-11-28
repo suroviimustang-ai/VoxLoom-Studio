@@ -14,7 +14,20 @@ PACK_RELEASE = (
 
 
 def catalog():
+    from .effects import catalog as effects
+
     return [
+        *[
+            dict(
+                id=key,
+                name=effect.name,
+                upstream="https://ffmpeg.org/ffmpeg-filters.html",
+                instructions=tr(
+                    "Cleanup → choose the filter → Filter settings → Preview → Clean. Built in; no model download required."
+                ),
+            )
+            for key, effect in effects().items()
+        ],
         dict(
             id="spectral",
             name="Spectral Gate",
@@ -41,10 +54,10 @@ def catalog():
         ),
         dict(
             id="dsp",
-            name="DSP",
+            name=tr("Hum · notch filter"),
             upstream=None,
             instructions=tr(
-                "Cleanup → DSP → Clean. Reduces 50 Hz hum and low frequencies. No neural model is required."
+                "Cleanup → Hum · notch filter → set fundamental, harmonics and optional low cut → Clean. No model download is required."
             ),
         ),
         dict(
@@ -102,7 +115,18 @@ def catalog():
             pack="VoxLoom-Models-flexsed-v1.zip",
             upstream="https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts",
             instructions=tr(
-                "Events → enter English descriptions such as Speech; Conversation; Whispering → choose channels and threshold → Find events. The pack includes the CLAP text encoder. Results are event markers, not cleaned audio or transcripts."
+                "Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts."
+            ),
+        ),
+        dict(
+            id="query-ru-en",
+            name="OPUS-MT · RU → EN queries",
+            size="294 / 311 MB",
+            pack="VoxLoom-Models-query-ru-en-v1.zip",
+            pack_release="https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/",
+            upstream="https://huggingface.co/Helsinki-NLP/opus-mt-ru-en",
+            instructions=tr(
+                "Models → Install pack → Events → enter Russian sound descriptions separated by commas. Translates text locally for CLAP; also requires the FlexSED pack. English descriptions do not need this translator."
             ),
         ),
     ]
@@ -118,6 +142,10 @@ def installed(module):
         return whisper_ready(key.removeprefix("whisper-"))
     if key == "DeepFilterNet3":
         return (model_directory(key) / "config.ini").is_file()
+    if key == "query-ru-en":
+        from .query_translation import available
+
+        return available()
     from .events import available
 
     return available()
@@ -146,7 +174,7 @@ def catalog_html():
         parts.append("<p>" + escape(module["instructions"]) + "</p>")
         links = []
         if "pack" in module:
-            url = PACK_RELEASE + module["pack"]
+            url = module.get("pack_release", PACK_RELEASE) + module["pack"]
             links.append(
                 f'<a href="{url}">{escape(tr("Download ZIP"))}</a> · {escape(module["size"])} ({escape(tr("download / installed"))})'
             )

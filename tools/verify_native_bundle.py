@@ -33,8 +33,8 @@ def main():
         QT_QPA_PLATFORM="offscreen",
     )
     packs = sorted(args.packs.glob("VoxLoom-Models-*.zip"))
-    if len(packs) != 5:
-        raise RuntimeError("Expected all five verified model packs")
+    if len(packs) != 6:
+        raise RuntimeError("Expected all six verified model packs")
     request = folder / "request.json"
     request.write_text(
         json.dumps(
