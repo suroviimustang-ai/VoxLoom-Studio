@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Describe Whisper packs as multilingual throughout installation and module guides,
+  with English examples and Auto-detect for other supported languages.
+- Default speech recognition to English independently of the interface language;
+  update English/Russian parameter help and model instructions accordingly.
+
 ## 0.5.0
 
 - Add non-destructive 10-second A/B filter preview with optional RMS level matching.

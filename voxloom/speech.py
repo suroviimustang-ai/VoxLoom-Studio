@@ -122,7 +122,7 @@ def detect(
 
 
 def transcribe(
-    data: np.ndarray, rate: int, model: str = "small", language: str = "ru"
+    data: np.ndarray, rate: int, model: str = "small", language: str = "en"
 ) -> dict:
     return transcribe_with_engine(create_whisper_engine(model), data, rate, language)
 

@@ -24,6 +24,14 @@ is offline. You do not need Python, CUDA, an API account or separate CLAP downlo
 
 ## Complete catalog
 
+The Whisper Base, Small and Large v3 Turbo packs provide **multilingual speech
+recognition**, including English and all other languages supported by each model.
+Choose **English** for English recordings or **Auto-detect** for another supported
+language. One model pack covers its supported languages; no per-language download
+is required. The interface language is independent of the recording's language.
+See the upstream [Whisper models and languages](https://github.com/openai/whisper#available-models-and-languages).
+Recognition accuracy varies by language, model and recording quality.
+
 | Component | Installation | Activation and use |
 | --- | --- | --- |
 | [Spectral Gate](https://github.com/timsainb/noisereduce) | Included — nothing to download | Cleanup → Spectral Gate → Clean. Optionally select at least 0.1 s of noise, capture the profile, then select the speech to process. Enable Use noise profile. |

@@ -94,13 +94,13 @@ def install_parameter_help(window) -> None:
         (
             window.language,
             tr(
-                "Language spoken in the recording, separate from the interface language.\nFor Russian speech, choose Russian. Auto-detect lets the model guess.\nOn short or noisy fragments, choosing the known language avoids a wrong guess."
+                "Language spoken in the recording, separate from the interface language.\nChoose English for English recordings, or Auto-detect for any language supported by the selected Whisper model.\nLanguage detection can be less reliable on short or noisy fragments."
             ),
         ),
         (
             window.event_queries,
             tr(
-                "Describe sounds in Russian or English, separated by commas.\nExample: speech, whispering, door. Russian queries need the offline RU → EN pack.\nMore queries search for more categories; they do not strengthen noise reduction."
+                "Describe sounds in English, separated by commas.\nExample: speech, whispering, door. Russian queries are also supported with the offline RU → EN pack.\nMore queries search for more categories; they do not strengthen noise reduction."
             ),
         ),
         (

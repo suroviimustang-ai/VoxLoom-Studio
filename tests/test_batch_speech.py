@@ -7,6 +7,19 @@ import pytest
 from voxloom import speech
 
 
+@pytest.mark.parametrize(
+    ("options", "expected_language"),
+    [({}, "en"), ({"language": "auto"}, None), ({"language": "fr"}, "fr")],
+)
+def test_transcription_language_routing(monkeypatch, options, expected_language):
+    engine = Mock()
+    engine.transcribe.return_value = ([], SimpleNamespace(language="fr"))
+    monkeypatch.setattr(speech, "create_whisper_engine", lambda _: engine)
+    result = speech.transcribe(np.zeros((16000, 1)), 16000, **options)
+    assert engine.transcribe.call_args.kwargs["language"] == expected_language
+    assert result["language"] == "fr"
+
+
 def test_batch_reuses_model_orders_regions_and_offsets_segments(monkeypatch):
     data = np.zeros((16000 * 5, 1), np.float32)
     part = SimpleNamespace(

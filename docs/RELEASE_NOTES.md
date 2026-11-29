@@ -8,12 +8,14 @@ Preview release for Windows 10/11 x64, Ubuntu 24.04 x86_64 and macOS 15+ Apple S
 - Editable processing chains with bypass, reordering, parameter snapshots,
   starter presets, cancellation and one-step undo of the complete chain.
 - Batch Whisper transcription of all marked speech, progressive timestamped text
-  and preservation of completed output on cancellation.
+  and preservation of completed output on cancellation. The model packs support
+  English and all other languages available in the selected multilingual Whisper
+  model; choose Auto-detect for languages beyond the explicit language choices.
 - Left/right channel selection for monitoring and processing, separate waveforms
   with display-only Auto scale, and export retaining all channels.
 - Separate Play/Pause/Stop, configurable harmonic notch filter, and directional
   parameter help in English and Russian. Zero strength is now sample-exact bypass.
-- Comma-separated Russian or English sound queries. A sixth optional model pack
+- Comma-separated English or Russian sound queries. A sixth optional model pack
   adds offline Russian-to-English translation, a reviewed audio glossary and an
   editable translation check before FlexSED search. English queries need no translator.
 - English on first launch, live Russian switch, English-only documentation.

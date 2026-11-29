@@ -527,9 +527,9 @@ class MainWindow(W.QMainWindow):
         speech_layout.addWidget(self.asr_model)
         self.language = W.QComboBox()
         for text, key in [
-            (tr("Russian"), "ru"),
-            (tr("Auto-detect"), "auto"),
             (tr("English"), "en"),
+            (tr("Auto-detect"), "auto"),
+            (tr("Russian"), "ru"),
         ]:
             add_item(self.language, text, key)
         speech_layout.addWidget(self.language)
@@ -568,7 +568,7 @@ class MainWindow(W.QMainWindow):
         event_layout.addWidget(label(tr("FLEXSED · SEARCH BY DESCRIPTION"), "section"))
         event_hint = label(
             tr(
-                "Enter sound descriptions separated by commas. Russian queries use the offline RU → EN pack; English queries work directly."
+                "Enter English sound descriptions separated by commas. English queries work directly; Russian queries use the offline RU → EN pack."
             ),
             "muted",
         )

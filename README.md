@@ -29,7 +29,7 @@
 ## First launch
 
 1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-macos-arm64.dmg).
-2. For your first transcript, download [Whisper Small — ZIP, 448 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip). For neural speech cleanup, optionally add [DeepFilterNet3 — ZIP, 8 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip).
+2. For your first transcript in English or any other language supported by the model, download [Whisper Small — ZIP, 448 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip). For neural speech cleanup, optionally add [DeepFilterNet3 — ZIP, 8 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip).
 3. Launch VoxLoom and choose **Models → Install pack…**. Select the downloaded ZIP files without unpacking them.
 
 **[Step-by-step installation guide](docs/DOWNLOADS.md) · [All modules: downloads and activation](docs/MODULES.md).**
@@ -66,8 +66,9 @@ passed 47 tests and six simulated display configurations on each operating syste
 - Restore speech with Spectral Gate, RNNoise and DeepFilterNet3; filter hum and
   normalize loudness using LUFS or sample peaks.
 - Find speech with Silero VAD and sound events with FlexSED + CLAP, with colored regions.
-- Transcribe Russian and other languages with Whisper base, small and large-v3-turbo;
-  export TXT and SRT.
+- Transcribe English and all other languages supported by the selected multilingual
+  Whisper model (base, small or large-v3-turbo); export TXT and SRT. Choose English
+  for English recordings or Auto-detect for other supported languages.
 - Export WAV/FLAC/OGG audio and JSON regions; cancel background processing.
 - Start with a splash screen and fit the window to the current monitor's work area,
   accounting for display scaling.

@@ -30,9 +30,12 @@ def window(tmp_path):
 def test_menu_translation_preserves_clap_queries_and_labels(window):
     expected = ["&File", "&Edit", "&View", "&Process", "&About"]
     assert [a.text() for a in window.menuBar().actions()] == expected
+    assert window.language.currentData() == "en"
+    window.language.setCurrentIndex(window.language.findData("auto"))
     for code in ("ru", "en"):
         window.ui_language.setCurrentIndex(window.ui_language.findData(code))
         assert window.event_queries.text() == "Speech, Conversation, Whispering"
+        assert window.language.currentData() == "auto"
         assert window.menus.actions[code].isChecked()
     assert [a.text() for a in window.menuBar().actions()] == expected
 

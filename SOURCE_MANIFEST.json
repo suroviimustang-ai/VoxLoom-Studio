@@ -46,8 +46,8 @@
   },
   {
     "path": "assets/translations/ru.json",
-    "bytes": 62596,
-    "sha256": "4417b32354b2e695a89ea221b40e1d03bb136ca04c13bf8b15a3525e247e7de5"
+    "bytes": 63200,
+    "sha256": "b34c73488aa6de69ce4bc878aa97cf9bc1d9db7142ef9371c59a5421905d7f4d"
   },
   {
     "path": "assets/voxloom.icns",
@@ -81,8 +81,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 5975,
-    "sha256": "486a71d1a08c6434671de4b517b4fbb74d9cd37685e5a27e39fd74d284a69ada"
+    "bytes": 6310,
+    "sha256": "e4538e65ffb2c71d23109bf7b04b15bf9f64a49c478033f5df7dabb3ee328354"
   },
   {
     "path": "CONTRIBUTING.md",
@@ -91,8 +91,8 @@
   },
   {
     "path": "docs/ARCHITECTURE.md",
-    "bytes": 3259,
-    "sha256": "ffed457841f076aff64ca128c8a0df817b85a4e34f805b680bf412cf83c9afb5"
+    "bytes": 3300,
+    "sha256": "f52e248f0f6e4b49577300541247bc1de9f8c44c580ee8091920839c0c16c26b"
   },
   {
     "path": "docs/BUILDING.md",
@@ -111,8 +111,8 @@
   },
   {
     "path": "docs/DOWNLOADS.md",
-    "bytes": 9446,
-    "sha256": "59c780bd5be63a1be6524b9f1301e559b9e67f610c5467bbee9a3f6221b4bbec"
+    "bytes": 9953,
+    "sha256": "e518c2fd163d7a596a48098e77a8a16df3e0c6afff40ba4aaea110364335f8fb"
   },
   {
     "path": "docs/LICENSES.md",
@@ -121,8 +121,8 @@
   },
   {
     "path": "docs/MODULES.md",
-    "bytes": 9606,
-    "sha256": "2b3069e1e7add989b2d76297aa9bdce7f39139878170f84a35af1a7b207c0c8c"
+    "bytes": 10206,
+    "sha256": "262dae6bae72a351ad4808083f8b3fc6f150428161700fb1e915d86188981892"
   },
   {
     "path": "docs/PUBLISHING.md",
@@ -131,8 +131,8 @@
   },
   {
     "path": "docs/RELEASE_NOTES.md",
-    "bytes": 2692,
-    "sha256": "e765b4328d6625138bf6a995adcb86ddefdbc39d70c4c814be1c92ce9c0a0720"
+    "bytes": 2879,
+    "sha256": "a5842c0a1eb284d7b4bd8a1df189f9d0a272f17cc04fd6d81fe76d5dfcd160a4"
   },
   {
     "path": "docs/RELEASING.md",
@@ -756,8 +756,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 11423,
-    "sha256": "56871d6f0678a1d5ce93ce911183b5255f297132a6a16e05457f478dbfc5cce4"
+    "bytes": 11611,
+    "sha256": "b9cf85f00c9f24e41e747f8fe90b5c951f19453b27205afcd405aae9551fa68f"
   },
   {
     "path": "requirements-dev.txt",
@@ -801,8 +801,8 @@
   },
   {
     "path": "tests/test_batch_speech.py",
-    "bytes": 2461,
-    "sha256": "18a62ed96059b965f295d1cc02cd785e7c4ee52c98111f2b1fde90249c83eb78"
+    "bytes": 3044,
+    "sha256": "195b53b9973e4b783304cb7bfe7b7c13802eacf9b129e4d6a2fadecfd0960fb7"
   },
   {
     "path": "tests/test_compressed.py",
@@ -831,8 +831,8 @@
   },
   {
     "path": "tests/test_menus.py",
-    "bytes": 22000,
-    "sha256": "172dccf9ad00653dfcaf9e245e160d0f0e59de4faa7595a688ea4bc2d53b04f9"
+    "bytes": 22174,
+    "sha256": "c2e230f4e306985dc98e89edcbcf2c3bc55a644ed14a3000c9b6271f124456ca"
   },
   {
     "path": "tests/test_modelpacks.py",
@@ -1096,13 +1096,13 @@
   },
   {
     "path": "voxloom/modules.py",
-    "bytes": 7775,
-    "sha256": "57a524b0b185243849606824a2acba8de2ee937a07c91a9e29529e8686e2d4db"
+    "bytes": 7935,
+    "sha256": "3ad9704c6a095e83711829db081f084cbf365a8e58d727d88853d3ae3f8a9761"
   },
   {
     "path": "voxloom/parameter_help.py",
-    "bytes": 6269,
-    "sha256": "77c56474c3bb85643d5b05a52a0880eecdb853bd1ac7df2ad6f14c5f25f6942f"
+    "bytes": 6309,
+    "sha256": "8d847f27ebec1494785abe9c65bd489a0934f63ce7529f01acaeafc31e330310"
   },
   {
     "path": "voxloom/pipeline.py",
@@ -1142,7 +1142,7 @@
   {
     "path": "voxloom/speech.py",
     "bytes": 7322,
-    "sha256": "dc887e8a5c06caac3e9b0efa106a5082418120e30e83ff75e81137b4ffd89a4c"
+    "sha256": "1e571e54d4c6412ed928a97497fa66bc2a4f55683bf5a243faa97f8ea6779ddb"
   },
   {
     "path": "voxloom/startup.py",
@@ -1161,8 +1161,8 @@
   },
   {
     "path": "voxloom/window.py",
-    "bytes": 78006,
-    "sha256": "ab33272fabe2b80b10dc1f414bd7af4ea20a06f5c0859e49344ef44e3ad8be77"
+    "bytes": 78014,
+    "sha256": "d6c40de39ac6bf9e78ffbf3c6ecd76dfe4251bd9b9cee240f6d6068a24a9073f"
   },
   {
     "path": "voxloom/worker.py",

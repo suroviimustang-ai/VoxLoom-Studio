@@ -75,7 +75,7 @@ def catalog():
             pack="VoxLoom-Models-whisper-base-v1.zip",
             upstream="https://huggingface.co/Systran/faster-whisper-base",
             instructions=tr(
-                "Speech → base → choose the spoken language → select audio → Transcribe selection. A lighter model for quick drafts."
+                "Speech → base → English or Auto-detect → select audio → Transcribe selection. A lighter multilingual model for quick drafts; supports all languages available in Whisper Base."
             ),
         ),
         dict(
@@ -85,7 +85,7 @@ def catalog():
             pack="VoxLoom-Models-whisper-small-v1.zip",
             upstream="https://huggingface.co/Systran/faster-whisper-small",
             instructions=tr(
-                "Speech → small → choose the spoken language → select audio → Transcribe selection. The default transcription choice; its pack must be installed."
+                "Speech → small → English or Auto-detect → select audio → Transcribe selection. The default multilingual model; supports all languages available in Whisper Small. Its pack must be installed."
             ),
         ),
         dict(
@@ -95,7 +95,7 @@ def catalog():
             pack="VoxLoom-Models-whisper-large-v3-turbo-v1.zip",
             upstream="https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo",
             instructions=tr(
-                "Speech → large-v3-turbo → choose the spoken language → select audio → Transcribe selection. Requires more memory than Base or Small."
+                "Speech → large-v3-turbo → English or Auto-detect → select audio → Transcribe selection. Supports all languages available in Whisper Large v3 Turbo. Requires more memory than Base or Small."
             ),
         ),
         dict(

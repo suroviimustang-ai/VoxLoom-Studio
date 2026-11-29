@@ -11,7 +11,8 @@ invalid responses and cancellation settle the job and restore the controls.
 
 Silero VAD finds speech intervals. FlexSED is an optional description-driven
 event detector with its own trained decoder, Dasheng encoder and CLAP text
-encoder. English queries can locate events in Russian audio. Start with
+encoder. English queries describe sound categories independently of the recording's
+spoken language. Start with
 `Speech, Conversation, Whispering`; labels and scores require listening checks.
 FlexSED does not clean audio or transcribe words. It processes channels separately
 at 16 kHz in blocks up to ten seconds, with final padding only to a 40 ms frame.

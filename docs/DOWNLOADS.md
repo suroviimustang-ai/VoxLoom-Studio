@@ -39,9 +39,13 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.5.0-linux-x86_64.AppImage
 
 ## 2. Choose your models
 
-**Whisper Small is enough for your first transcript.** It converts speech, including
-Russian, into text and is already selected by default in the app. Optionally add
-DeepFilterNet3 for neural speech cleanup. Other packs can be installed later.
+**Start with Whisper Small for multilingual speech recognition.** It transcribes
+English and all other languages supported by that model and is already selected
+by default in the app. The Base, Small and Large v3 Turbo packs are multilingual;
+you do not need a separate pack for each spoken language. Language coverage depends
+on the model, and accuracy varies with the language and recording. See Whisper's
+[models and languages](https://github.com/openai/whisper#available-models-and-languages).
+Optionally add DeepFilterNet3 for neural speech cleanup. Other packs can be installed later.
 
 Version 0.5.0 has no built-in model downloader: open a link below in your browser,
 save the ZIP, then import it into the app. The same model packs work on Windows,
@@ -84,7 +88,9 @@ clickable download links. Downloads open in your browser; installation is local.
 2. Keep the original track **A** active. Open **Speech**, then click
    **Find speech on track**. Colored intervals should appear.
 3. Click an interval or select a short passage with the mouse. Choose **small** and
-   **Russian** for Russian or **English** for English, then **Transcribe selection**.
+   **English** for an English recording, or **Auto-detect** for any other language
+   supported by the selected model, then **Transcribe selection**. The interface
+   language does not restrict which spoken languages Whisper can recognize.
 4. Wait for the text, check it by listening, and save it with **TXT**.
 
 Cleanup before transcription is optional. To compare results, open **Cleanup**, choose RNNoise or your installed DeepFilterNet3, then process the audio.
