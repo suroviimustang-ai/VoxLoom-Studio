@@ -70,6 +70,7 @@ DOCS = (
     "DOWNLOADS.md",
     "MODULES.md",
     "CLEANUP_GUIDE.md",
+    "DEMO.md",
     "RELEASE_NOTES.md",
 )
 

@@ -18,8 +18,9 @@ or include the history of a parent repository.
    ```
 
 3. Review `SOURCE_MANIFEST.json`, the directory contents and images. Publish only
-   code, documentation, licenses and original assets. The README screenshot uses
-   a synthetic signal and sample text.
+   code, documentation, licenses and reviewed assets. The README screenshot uses
+   publicly licensed English speech and real model output; its source, CC BY 4.0
+   attribution and deliberately added noise are documented in [DEMO.md](DEMO.md).
 4. Keep recordings, transcripts, models, tokens, diagnostic logs, environments,
    EXE/DLL files and installers out of Git. `.gitignore` is an additional safeguard;
    the primary publication boundary is the allowlist in `tools/export_public.py`.

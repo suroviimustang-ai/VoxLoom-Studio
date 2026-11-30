@@ -52,3 +52,18 @@ SentencePiece and sacremoses distribution notices are included in `licenses/`.
 The restoration effects use libavfilter from the existing PyAV binary distribution;
 no standalone FFmpeg executable is downloaded. Essentia and its models are not
 bundled in this release.
+
+## English demonstration recording
+
+The worked example and screenshots use LibriSpeech dev-clean utterance
+`1272-128104-0004`, prepared by Vassil Panayotov with the assistance of Daniel Povey,
+from the LibriVox audiobook corpus. The [OpenSLR resource](https://www.openslr.org/12)
+identifies the dataset license as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The sample was obtained from the Hugging Face `hf-internal-testing/librispeech_asr_dummy`
+mirror at revision `5be91486e11a2d616f4ec5db8d3fd248585ac07a`, validation row 4.
+
+Screenshots show the original waveform, derived waveforms and unedited recognition
+output. Changes to the audio for the noise/clipping demonstrations are explicitly
+listed in [the worked example](docs/DEMO.md). No private recording is used. The
+source recording and derived audio files are not included in Git. This attribution
+does not imply endorsement by LibriSpeech, LibriVox or the mirror's maintainers.

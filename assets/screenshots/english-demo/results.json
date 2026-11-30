@@ -1,0 +1,1253 @@
+{
+  "capture_date": "2026-11-30",
+  "source": {
+    "dataset": "LibriSpeech dev-clean",
+    "mirror": "hf-internal-testing/librispeech_asr_dummy",
+    "revision": "5be91486e11a2d616f4ec5db8d3fd248585ac07a",
+    "row": 4,
+    "utterance_id": "1272-128104-0004",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://www.openslr.org/12",
+    "mirror_url": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+    "reference": "LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN",
+    "sha256": "07244790e9a8300bfcbf12c28ac5230792e75238d03b2ac167a72bf3943c5404",
+    "sample_rate": 16000,
+    "frames": 470400,
+    "channels": 1
+  },
+  "source_commit": "ab80510e542718bfcc2f863d83691b0cbd820966",
+  "capture": "Actual Qt widgets at 1600 x 1000 logical pixels; real application workers; no invented transcripts or event markers.",
+  "derivatives": {
+    "noise": {
+      "seed": 20261129,
+      "padding_seconds_each_end": 1,
+      "white_noise_snr_db": 12,
+      "hum_fundamental_hz": 60,
+      "harmonics": 3,
+      "hum_amplitude": "0.007 / harmonic index",
+      "clicks_seconds": [
+        0.5,
+        5.5,
+        11.5,
+        21.5,
+        30.8
+      ],
+      "click_amplitude": 0.25,
+      "click_length_samples": 16
+    },
+    "clipping": {
+      "threshold": 0.19674774169921783,
+      "fraction": 0.03
+    }
+  },
+  "modules": [
+    {
+      "id": "leveler",
+      "installed": true
+    },
+    {
+      "id": "speech_eq",
+      "installed": true
+    },
+    {
+      "id": "declick",
+      "installed": true
+    },
+    {
+      "id": "deesser",
+      "installed": true
+    },
+    {
+      "id": "softgate",
+      "installed": true
+    },
+    {
+      "id": "declip",
+      "installed": true
+    },
+    {
+      "id": "spectral",
+      "installed": true
+    },
+    {
+      "id": "rnnoise",
+      "installed": true
+    },
+    {
+      "id": "silero",
+      "installed": true
+    },
+    {
+      "id": "dsp",
+      "installed": true
+    },
+    {
+      "id": "normalization",
+      "installed": true
+    },
+    {
+      "id": "whisper-base",
+      "installed": true
+    },
+    {
+      "id": "whisper-small",
+      "installed": true
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "installed": true
+    },
+    {
+      "id": "DeepFilterNet3",
+      "installed": true
+    },
+    {
+      "id": "flexsed",
+      "installed": true
+    },
+    {
+      "id": "query-ru-en",
+      "installed": true
+    }
+  ],
+  "transcription_cases": [
+    {
+      "case": "Original · Base",
+      "text": "Linnell's pictures are a sort of upgards and atom paintings, and Mason's exquisite ittles are as national as a jingo poem. Mr. Birk at Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back. he says, like a shampoo and a Turkish bath. Next man!",
+      "reference_words": 68,
+      "word_edits": 10,
+      "wer_percent": 14.71,
+      "screenshot": "whisper-base.png",
+      "segments": [
+        {
+          "start": 0.18,
+          "end": 6.74,
+          "text": "Linnell's pictures are a sort of upgards and atom paintings, and Mason's exquisite",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.31184520139250643,
+          "no_speech_prob": 0.004225504118949175
+        },
+        {
+          "start": 6.74,
+          "end": 11.72,
+          "text": "ittles are as national as a jingo poem.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.31184520139250643,
+          "no_speech_prob": 0.004225504118949175
+        },
+        {
+          "start": 11.72,
+          "end": 17.32,
+          "text": "Mr. Birk at Foster's landscapes smile at one much in the same way that Mr. Carker used",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.31184520139250643,
+          "no_speech_prob": 0.004225504118949175
+        },
+        {
+          "start": 17.32,
+          "end": 19.9,
+          "text": "to flash his teeth.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.31184520139250643,
+          "no_speech_prob": 0.004225504118949175
+        },
+        {
+          "start": 19.9,
+          "end": 24.82,
+          "text": "And Mr. John Collier gives his sitter a cheerful slap on the back.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.31184520139250643,
+          "no_speech_prob": 0.004225504118949175
+        },
+        {
+          "start": 24.82,
+          "end": 28.82,
+          "text": "he says, like a shampoo and a Turkish bath. Next man!",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.5210459653068992,
+          "no_speech_prob": 0.047500673681497574
+        }
+      ],
+      "worker_errors": 0
+    },
+    {
+      "case": "Original · Small",
+      "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idylls are as national as a jingle poem. Mr. Birkut Foster's landscapes smile at one much in the same way that Mr. Karker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap in the back before he says, like a shampoo, and a Turkish bath. Next man!",
+      "reference_words": 68,
+      "word_edits": 8,
+      "wer_percent": 11.76,
+      "screenshot": "whisper-small.png",
+      "segments": [
+        {
+          "start": 0.18,
+          "end": 7.24,
+          "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idylls",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.26785084201643866,
+          "no_speech_prob": 0.001062996219843626
+        },
+        {
+          "start": 7.24,
+          "end": 11.66,
+          "text": "are as national as a jingle poem.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.26785084201643866,
+          "no_speech_prob": 0.001062996219843626
+        },
+        {
+          "start": 11.66,
+          "end": 17.3,
+          "text": "Mr. Birkut Foster's landscapes smile at one much in the same way that Mr. Karker used",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.26785084201643866,
+          "no_speech_prob": 0.001062996219843626
+        },
+        {
+          "start": 17.3,
+          "end": 19.86,
+          "text": "to flash his teeth.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.26785084201643866,
+          "no_speech_prob": 0.001062996219843626
+        },
+        {
+          "start": 19.86,
+          "end": 25.86,
+          "text": "And Mr. John Collier gives his sitter a cheerful slap in the back before he says, like a",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.26785084201643866,
+          "no_speech_prob": 0.001062996219843626
+        },
+        {
+          "start": 25.86,
+          "end": 28.54,
+          "text": "shampoo, and a Turkish bath.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.6217835903167724,
+          "no_speech_prob": 0.04176059737801552
+        },
+        {
+          "start": 28.54,
+          "end": 28.98,
+          "text": "Next man!",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.6217835903167724,
+          "no_speech_prob": 0.04176059737801552
+        }
+      ],
+      "worker_errors": 0
+    },
+    {
+      "case": "Original · Large v3 Turbo",
+      "text": "linnell's pictures are a sort of up guards and adam paintings and mason's exquisite idylls are as national as a jingo poem mr birkett foster's landscapes smile at one much in the same way that mr carker used to flash his teeth and mr john collier gives his sitter a cheerful slap on the back before he says like a shampooer in a turkish bath next man",
+      "reference_words": 68,
+      "word_edits": 3,
+      "wer_percent": 4.41,
+      "screenshot": "whisper-large-v3-turbo.png",
+      "segments": [
+        {
+          "start": 0.18,
+          "end": 10.68,
+          "text": "linnell's pictures are a sort of up guards and adam paintings and mason's exquisite idylls are as national as a jingo poem",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.09007334411144256,
+          "no_speech_prob": 5.008823217300673e-13
+        },
+        {
+          "start": 10.68,
+          "end": 29.4,
+          "text": "mr birkett foster's landscapes smile at one much in the same way that mr carker used to flash his teeth and mr john collier gives his sitter a cheerful slap on the back before he says like a shampooer in a turkish bath next man",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.09007334411144256,
+          "no_speech_prob": 5.008823217300673e-13
+        }
+      ],
+      "worker_errors": 0
+    },
+    {
+      "case": "Original · Small, four VAD fragments",
+      "text": "Linnell's pictures are a sort of Up Guards and Adam paintings, and Mason's exquisite idols are as national as a Jingo poem. Mr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. and Mr. John Collier gives his sitter a cheerful slap on the back. Before he says, like a shampoo or a Turkish bath, next man!",
+      "reference_words": 68,
+      "word_edits": 6,
+      "wer_percent": 8.82,
+      "screenshot": "speech-batch.png",
+      "segments": [
+        {
+          "start": 0.476,
+          "end": 6.716,
+          "text": "Linnell's pictures are a sort of Up Guards and Adam paintings, and Mason's exquisite",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3806008662496294,
+          "no_speech_prob": 0.0018429169431328773
+        },
+        {
+          "start": 6.716,
+          "end": 9.876000000000001,
+          "text": "idols are as national as a Jingo poem.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3806008662496294,
+          "no_speech_prob": 0.0018429169431328773
+        },
+        {
+          "start": 11.42,
+          "end": 18.7,
+          "text": "Mr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3542533914248149,
+          "no_speech_prob": 0.002496384782716632
+        },
+        {
+          "start": 19.676,
+          "end": 24.156,
+          "text": "and Mr. John Collier gives his sitter a cheerful slap on the back.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.26592264363640233,
+          "no_speech_prob": 0.0012099009472876787
+        },
+        {
+          "start": 24.476,
+          "end": 28.936,
+          "text": "Before he says, like a shampoo or a Turkish bath, next man!",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.4112405048476325,
+          "no_speech_prob": 0.003338960465043783
+        }
+      ],
+      "worker_errors": 0
+    },
+    {
+      "case": "Added noise · Small",
+      "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idles are as national as a djingo poem. Mr. Birkitt Foster's landscapes smile at one much in the same way as at Mr. Cracow's Mr. Flash's teeth, and Mr. John Collier gives his sitter a cheerful slap in the back before he says, like a shampoo and a Turkish bath. Next man.",
+      "reference_words": 68,
+      "word_edits": 15,
+      "wer_percent": 22.06,
+      "screenshot": "speech-added-noise.png",
+      "segments": [
+        {
+          "start": 1.17,
+          "end": 8.45,
+          "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idles are",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.35387090929261933,
+          "no_speech_prob": 0.051103625446558
+        },
+        {
+          "start": 8.45,
+          "end": 12.65,
+          "text": "as national as a djingo poem.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.35387090929261933,
+          "no_speech_prob": 0.051103625446558
+        },
+        {
+          "start": 12.65,
+          "end": 18.25,
+          "text": "Mr. Birkitt Foster's landscapes smile at one much in the same way as at Mr. Cracow's",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.35387090929261933,
+          "no_speech_prob": 0.051103625446558
+        },
+        {
+          "start": 18.25,
+          "end": 25.53,
+          "text": "Mr. Flash's teeth, and Mr. John Collier gives his sitter a cheerful slap in the back",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.35387090929261933,
+          "no_speech_prob": 0.051103625446558
+        },
+        {
+          "start": 25.53,
+          "end": 29.25,
+          "text": "before he says, like a shampoo and a Turkish bath.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.45388294458389283,
+          "no_speech_prob": 0.04413660615682602
+        },
+        {
+          "start": 29.25,
+          "end": 30.09,
+          "text": "Next man.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.45388294458389283,
+          "no_speech_prob": 0.04413660615682602
+        }
+      ],
+      "worker_errors": 0
+    },
+    {
+      "case": "Added noise → DeepFilterNet3 · Small",
+      "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idylls are as national as a jingle poem. Mr. Birkitt Foster's landscapes smile at one much in the same way as at Mr. Carcoe's Mr. Flash's teeth, and Mr. John Collier gives his sitter a cheerful slap on the back, before he saves, like a shampoo and a Turkish bath. Next man.",
+      "reference_words": 68,
+      "word_edits": 14,
+      "wer_percent": 20.59,
+      "screenshot": "speech-cleaned.png",
+      "segments": [
+        {
+          "start": 1.17,
+          "end": 8.45,
+          "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idylls are",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.333425373166472,
+          "no_speech_prob": 0.02487153187394142
+        },
+        {
+          "start": 8.45,
+          "end": 12.65,
+          "text": "as national as a jingle poem.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.333425373166472,
+          "no_speech_prob": 0.02487153187394142
+        },
+        {
+          "start": 12.65,
+          "end": 18.25,
+          "text": "Mr. Birkitt Foster's landscapes smile at one much in the same way as at Mr. Carcoe's",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.333425373166472,
+          "no_speech_prob": 0.02487153187394142
+        },
+        {
+          "start": 18.25,
+          "end": 25.65,
+          "text": "Mr. Flash's teeth, and Mr. John Collier gives his sitter a cheerful slap on the back,",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.333425373166472,
+          "no_speech_prob": 0.02487153187394142
+        },
+        {
+          "start": 25.65,
+          "end": 29.25,
+          "text": "before he saves, like a shampoo and a Turkish bath.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.4861909657716751,
+          "no_speech_prob": 0.07005788385868073
+        },
+        {
+          "start": 29.25,
+          "end": 30.17,
+          "text": "Next man.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.4861909657716751,
+          "no_speech_prob": 0.07005788385868073
+        }
+      ],
+      "worker_errors": 0
+    },
+    {
+      "case": "Added noise → three-stage chain · Small",
+      "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idylls are as national as a jingle poem. Mr. Birkitt Foster's landscapes smile at one much in the same way as at Mr. Carco, Mr. Flash's teeth. And Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo and a Turkish bath. Next man!",
+      "reference_words": 68,
+      "word_edits": 13,
+      "wer_percent": 19.12,
+      "screenshot": "chain-transcript.png",
+      "segments": [
+        {
+          "start": 1.17,
+          "end": 8.45,
+          "text": "Linnell's pictures are a sort of up-guards-and-atom paintings, and Mason's exquisite idylls are",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3373865442177684,
+          "no_speech_prob": 0.028212914243340492
+        },
+        {
+          "start": 8.45,
+          "end": 12.65,
+          "text": "as national as a jingle poem.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3373865442177684,
+          "no_speech_prob": 0.028212914243340492
+        },
+        {
+          "start": 12.65,
+          "end": 18.53,
+          "text": "Mr. Birkitt Foster's landscapes smile at one much in the same way as at Mr. Carco, Mr.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3373865442177684,
+          "no_speech_prob": 0.028212914243340492
+        },
+        {
+          "start": 18.53,
+          "end": 20.89,
+          "text": "Flash's teeth.",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3373865442177684,
+          "no_speech_prob": 0.028212914243340492
+        },
+        {
+          "start": 20.89,
+          "end": 26.61,
+          "text": "And Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.3373865442177684,
+          "no_speech_prob": 0.028212914243340492
+        },
+        {
+          "start": 26.61,
+          "end": 31.4,
+          "text": "a shampoo and a Turkish bath. Next man!",
+          "candidate_text": "",
+          "needs_review": false,
+          "review_reasons": [],
+          "avg_logprob": -0.5573214934422419,
+          "no_speech_prob": 0.06490083783864975
+        }
+      ],
+      "worker_errors": 0
+    }
+  ],
+  "wer_normalization": "Lowercase; curly apostrophes to straight; Mr/mr. to mister; tokenize [a-z]+(?:'[a-z]+)? (hyphens separate words, internal apostrophes retained); unit-cost Levenshtein distance / 68 reference words. No model-specific spelling fixes.",
+  "silero": {
+    "original": [
+      {
+        "start": 0.476,
+        "end": 10.084,
+        "text": ""
+      },
+      {
+        "start": 11.42,
+        "end": 18.756,
+        "text": ""
+      },
+      {
+        "start": 19.676,
+        "end": 24.228,
+        "text": ""
+      },
+      {
+        "start": 24.476,
+        "end": 29.4,
+        "text": ""
+      }
+    ],
+    "added_noise": [
+      {
+        "start": 1.468,
+        "end": 6.148,
+        "text": ""
+      },
+      {
+        "start": 6.332,
+        "end": 11.044,
+        "text": ""
+      },
+      {
+        "start": 12.444,
+        "end": 19.78,
+        "text": ""
+      },
+      {
+        "start": 20.668,
+        "end": 25.22,
+        "text": ""
+      },
+      {
+        "start": 25.468,
+        "end": 30.18,
+        "text": ""
+      }
+    ]
+  },
+  "flexsed": {
+    "queries": [
+      "Speech",
+      "Music",
+      "Dog barking"
+    ],
+    "threshold_050_events": [],
+    "threshold_020_events": [],
+    "threshold_005_events": [
+      {
+        "start": 1.76,
+        "end": 2.08,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.06133934482932091,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 4.56,
+        "end": 4.76,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.054645247757434845,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 6.32,
+        "end": 6.8,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.06708668917417526,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 7.2,
+        "end": 7.44,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.07119537889957428,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 7.6,
+        "end": 8.12,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.06938107311725616,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 8.52,
+        "end": 8.64,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.07079342752695084,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 9.6,
+        "end": 10.0,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.08371564000844955,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 11.56,
+        "end": 12.28,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.08936604857444763,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 12.48,
+        "end": 12.64,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.0675087422132492,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 13.32,
+        "end": 13.44,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.07493207603693008,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 13.84,
+        "end": 17.04,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.16253015398979187,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 16.08,
+        "end": 16.76,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.08247501403093338,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 17.2,
+        "end": 17.44,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.05290055647492409,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 17.2,
+        "end": 17.32,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.06136787682771683,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 17.64,
+        "end": 17.96,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.06982650607824326,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 17.68,
+        "end": 18.04,
+        "label": "Speech",
+        "channel": 1,
+        "score": 0.06279035657644272,
+        "color": "#a98bfa",
+        "track": "original"
+      },
+      {
+        "start": 19.52,
+        "end": 19.8,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.059098538011312485,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 21.0,
+        "end": 21.44,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.06517262011766434,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 22.0,
+        "end": 22.24,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.06923021376132965,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 22.44,
+        "end": 22.84,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.05449633672833443,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 23.48,
+        "end": 23.68,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.059208665043115616,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 24.52,
+        "end": 25.08,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.05954955890774727,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 26.24,
+        "end": 26.48,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.06069919094443321,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 26.8,
+        "end": 26.92,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.06325417757034302,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 27.2,
+        "end": 27.4,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.06524702906608582,
+        "color": "#69baff",
+        "track": "original"
+      },
+      {
+        "start": 29.16,
+        "end": 29.28,
+        "label": "Music",
+        "channel": 1,
+        "score": 0.07384993135929108,
+        "color": "#69baff",
+        "track": "original"
+      }
+    ],
+    "maximum_frame_scores": {
+      "Speech": 0.08371564000844955,
+      "Music": 0.16253015398979187,
+      "Dog barking": 0.005872452165931463
+    }
+  },
+  "query_translation": {
+    "queries": [
+      "речь",
+      "человек читает книгу вслух"
+    ],
+    "model_queries": [
+      "speech",
+      "Man reads the book out loud"
+    ],
+    "ok": true
+  },
+  "processing": [
+    {
+      "step": "filter:spectral",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "spectral",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.6135269403457642,
+      "rms": 0.054200218682702285
+    },
+    {
+      "step": "filter:rnnoise",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "rnnoise",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.5870203971862793,
+      "rms": 0.05686886333903914
+    },
+    {
+      "step": "filter:deepfilter",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "deepfilter",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.6555531024932861,
+      "rms": 0.06859406256959566
+    },
+    {
+      "step": "filter:dsp",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "dsp",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.7110668420791626,
+      "rms": 0.07017370839655958
+    },
+    {
+      "step": "filter:leveler",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "leveler",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.4480550289154053,
+      "rms": 0.05593412604018969
+    },
+    {
+      "step": "filter:speech_eq",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "speech_eq",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.6776614189147949,
+      "rms": 0.06965474726418124
+    },
+    {
+      "step": "filter:declick",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "declick",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.6947622299194336,
+      "rms": 0.07386740287342675
+    },
+    {
+      "step": "filter:deesser",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "deesser",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.6827309727668762,
+      "rms": 0.07264022423944079
+    },
+    {
+      "step": "filter:softgate",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "softgate",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.7041075229644775,
+      "rms": 0.0740927805259781
+    },
+    {
+      "step": "normalize:lufs",
+      "requests": [
+        {
+          "action": "normalize",
+          "mode": "lufs",
+          "target": -16.0,
+          "rate": 16000
+        }
+      ],
+      "peak": 0.8912509679794312,
+      "rms": 0.15045819006401295
+    },
+    {
+      "step": "normalize:peak",
+      "requests": [
+        {
+          "action": "normalize",
+          "mode": "peak",
+          "target": -1.0,
+          "rate": 16000
+        }
+      ],
+      "peak": 0.8912509083747864,
+      "rms": 0.093785771310823
+    },
+    {
+      "step": "chain:hum-deepfilter-level",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "dsp",
+          "strength": 1.0,
+          "hum_frequency": 60,
+          "hum_harmonics": 3,
+          "low_cut": 70,
+          "rate": 16000
+        },
+        {
+          "action": "denoise",
+          "method": "deepfilter",
+          "strength": 0.8,
+          "rate": 16000
+        },
+        {
+          "action": "normalize",
+          "mode": "lufs",
+          "target": -16,
+          "rate": 16000
+        }
+      ],
+      "peak": 0.8912509679794312,
+      "rms": 0.13629561683002278
+    },
+    {
+      "step": "filter:declip",
+      "requests": [
+        {
+          "action": "denoise",
+          "method": "declip",
+          "strength": 0.8,
+          "hum_frequency": 60.0,
+          "hum_harmonics": 3,
+          "low_cut": 70.0,
+          "effect_options": {},
+          "rate": 16000
+        }
+      ],
+      "peak": 0.4212932288646698,
+      "rms": 0.0681415387865602
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "chain-result.png",
+      "sha256": "6cdfc9111b26ba9e711f1d8c72914669318cac6aa43a95b32d7dd8f39a51aa0d"
+    },
+    {
+      "name": "chain-transcript.png",
+      "sha256": "d6eabec19b2d9ef10dfa865cc7f93093d6afdaa09821ee7b22e61673aa0cbd29"
+    },
+    {
+      "name": "cleanup-declick.png",
+      "sha256": "32ea9c8419a12ea763daa5e682cb012a3040b9c7f02049ed725ec6875dd05344"
+    },
+    {
+      "name": "cleanup-declip.png",
+      "sha256": "0c7b4a1f7157616a2920ad8512194af6a5203e523e6570c1cab00b9f1ef43ab5"
+    },
+    {
+      "name": "cleanup-deepfilter.png",
+      "sha256": "df502c226c0f3034792a0d3daef2a86d1aa8dcbdea40355f3af5a99f864542fb"
+    },
+    {
+      "name": "cleanup-deesser.png",
+      "sha256": "cf923e5a833aa75d3983aa6adeee803e60866460623b8f9edfd0a760fe73825a"
+    },
+    {
+      "name": "cleanup-dsp.png",
+      "sha256": "f470e797956acc0ad9e4880b121f3e6d2f65872690711136843256c02b6ca55e"
+    },
+    {
+      "name": "cleanup-leveler.png",
+      "sha256": "8bc23d2affde7680da747456dfe988bc000e47b87e9649e22d7ff8d61f596928"
+    },
+    {
+      "name": "cleanup-rnnoise.png",
+      "sha256": "3158fc8655f5ef381d69c4bf48f68afc5a8d9ab290f8796bf48d9ef6102b1794"
+    },
+    {
+      "name": "cleanup-softgate.png",
+      "sha256": "a421d728782cce39b6df54654612b8acd9bdaa28784393e6f9004f2ff9680365"
+    },
+    {
+      "name": "cleanup-spectral.png",
+      "sha256": "a601f80d9d9aeb1f0fe04d108ff2d05449242b933b83fcfa13800f8442abe979"
+    },
+    {
+      "name": "cleanup-speech_eq.png",
+      "sha256": "611b518299e7b316b9b9e3fe71c98bf736bc663a7d67120e2652dcd3444438df"
+    },
+    {
+      "name": "filter-preview.png",
+      "sha256": "7d493deaa936c2e73d8c0217f53f690c6588c7a833ef4a28eb90105bd49803a5"
+    },
+    {
+      "name": "model-catalog.png",
+      "sha256": "93bef0299dec290217178528c9dae896794e38a967c8812b48f0651074182f84"
+    },
+    {
+      "name": "normalize-lufs.png",
+      "sha256": "3d28949170017ae9f873667fcd20fbd6e7731010af82280c91901c97a2d404b3"
+    },
+    {
+      "name": "normalize-peak.png",
+      "sha256": "2ecd70f858cfb9f48ab9845000a9a893559b742bf62db910a5b4d7b83003a508"
+    },
+    {
+      "name": "processing-chain.png",
+      "sha256": "542fc35b1ca879a2bfd55196bc368ffebc65f34d8eae39542885fd743d97af39"
+    },
+    {
+      "name": "query-translation.png",
+      "sha256": "3cbc9e05ecd1ee9a04f7cbcb8d84b616140bdc8647dd63bc87322404e2a2bbf4"
+    },
+    {
+      "name": "settings-declick.png",
+      "sha256": "0d5ccf2b248158a4ff5dd686a74b2bd9e1e19f73fe31366f2a77ea546607f441"
+    },
+    {
+      "name": "settings-declip.png",
+      "sha256": "2a612ec0414fba92463ef7ae5bc38581e9be9167193071c27036c241b98167b8"
+    },
+    {
+      "name": "settings-deesser.png",
+      "sha256": "4aec809f7dbb57c39673dfa124733b8e95b59fcc117f6bc9455d4ada0b5ea9ef"
+    },
+    {
+      "name": "settings-leveler.png",
+      "sha256": "374a695157cb2b5924cb88549ba927878a061d5a85c9c59cde2d81335982ac8e"
+    },
+    {
+      "name": "settings-softgate.png",
+      "sha256": "239743e7e1c7b0f4e2f6e57d95f3205b37f268e700d9b11717e4260056b23b26"
+    },
+    {
+      "name": "settings-speech_eq.png",
+      "sha256": "0e9edc5a6a3bb1af4069d52bfe9c6ac8ff530677696cb4b0bb2ac3faa1893e0f"
+    },
+    {
+      "name": "sound-events-threshold-005.png",
+      "sha256": "c95d038dba08e6c1a8405da86280732aac249f77414c11ec566dd0a70ec950b7"
+    },
+    {
+      "name": "sound-events-threshold-020.png",
+      "sha256": "431269604c0beb54014ec18f86a0609d629be033360df63ba4632caa68cf7506"
+    },
+    {
+      "name": "sound-events.png",
+      "sha256": "d220256bd27ec2e2d5b2b0bccdefb45b4737983c18651bd43b0ef00dce0b5e0f"
+    },
+    {
+      "name": "speech-added-noise.png",
+      "sha256": "a402f0d5e6353f655d611d894947f9d03cace951ab0b06d54558a4088f0c5329"
+    },
+    {
+      "name": "speech-batch.png",
+      "sha256": "0d8710be18fd96c3f8ff1ceac1cab61ae5f97cc9588a542d8f08369172923527"
+    },
+    {
+      "name": "speech-cleaned.png",
+      "sha256": "2ce8be4d4c213cc0dbd9ad50af2019a7f5c897dc560776e2862e241332914069"
+    },
+    {
+      "name": "speech-detection.png",
+      "sha256": "91b7defc55beab1471be70744535eb6785d83804f822270bb30b378c70b8a5d2"
+    },
+    {
+      "name": "splash.png",
+      "sha256": "774db387d835f317f84e4ba91d5b59dfa0ec7e6637e0e5949a7d02ba642d6fcf"
+    },
+    {
+      "name": "whisper-base.png",
+      "sha256": "963d83ae9d698fc93bff642c7f6f310b28574947131b958a0bbf0e861b3cd3ae"
+    },
+    {
+      "name": "whisper-large-v3-turbo.png",
+      "sha256": "558962f31c67ee841acc0a67034b5032354f9087c875b72029cdd002219fbcb1"
+    },
+    {
+      "name": "whisper-small.png",
+      "sha256": "66700e022cbc39b013fec995910097096c1af7a817de163255ddb834b0c1ecb0"
+    }
+  ]
+}

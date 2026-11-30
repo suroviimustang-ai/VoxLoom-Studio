@@ -13,6 +13,7 @@
   <a href="docs/DOWNLOADS.md">Download &amp; install</a> ·
   <a href="docs/BUILDING.md">Build the app</a> ·
   <a href="docs/MODULES.md">All modules</a> ·
+  <a href="docs/DEMO.md">Screenshots &amp; worked example</a> ·
   <a href="docs/CLEANUP_GUIDE.md">Cleanup guide</a> ·
   <a href="#features">Features</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
@@ -38,8 +39,11 @@ download model packs manually using the links; the app verifies and installs the
 
 ![VoxLoom workspace: original and processed tracks, speech regions and transcript](assets/screenshots/workspace.png)
 
-*VoxLoom with English UI. The synthetic waveform and sample text illustrate
-the interface, not recognition accuracy.*
+*Real English speech from LibriSpeech, shown with deliberately added noise (A),
+a processed copy (B), and unedited Whisper output. See the
+[worked example and module gallery](docs/DEMO.md) for the source, processing
+settings, recognition errors, and unsuccessful detections. This is one example,
+not a general quality benchmark.*
 
 **Compact apps and separate model packs are distributed through
 [GitHub Releases](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases).**

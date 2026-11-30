@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Replace the illustrative README image with a real English recording workflow.
+  Add a module screenshot gallery, source attribution, exact processing settings,
+  unedited transcripts and documented recognition/detection failures.
 - Describe Whisper packs as multilingual throughout installation and module guides,
   with English examples and Auto-detect for other supported languages.
 - Default speech recognition to English independently of the interface language;
