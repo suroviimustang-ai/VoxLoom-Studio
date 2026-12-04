@@ -33,6 +33,13 @@ operations. Run all commands from the root of the downloaded or cloned project.
 
 ## Windows
 
+Development source adds the Vosk recognizer. Requirements select the official
+`vosk==0.3.45` wheel on Windows/Linux and `vosk==0.3.42` Universal2 on macOS;
+0.3.45 has no macOS wheel on PyPI. Vosk models are separate extracted folders:
+see [model setup](MODULES.md#vosk-development-source-not-included-in-the-published-050-installers).
+The PyInstaller spec collects Vosk's native library. Native Vosk release checks
+are still required on macOS and Ubuntu before distributing new installers.
+
 Install Python 3.11 x64 from python.org, Git and the current
 [Microsoft Visual C++ x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 The packager selects one complete x64 runtime and uses it for every bundled copy,

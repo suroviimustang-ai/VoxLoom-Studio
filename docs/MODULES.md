@@ -47,6 +47,37 @@ Recognition accuracy varies by language, model and recording quality.
 | [FlexSED + CLAP](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-flexsed-v1.zip) · 862 / 937 MB download / installed | Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts. |
 | [OPUS-MT RU → EN queries](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Models-query-ru-en-v1.zip) · approximately 294 / 311 MB download / installed | Models → Install pack → Events → enter Russian descriptions → review/edit English translations → Find events. Also install FlexSED. English descriptions bypass translation. |
 
+## Vosk (development source; not included in the published 0.5.0 installers)
+
+Vosk is an additional offline recognizer, alongside Whisper. It uses a separate
+model per language and does not automatically detect the language. Select
+**Speech → Vosk → Model folder…**. Both a selected passage and **All found fragments**
+use this engine, with timestamps, TXT/SRT export and cancellation through the worker.
+The folder choice is saved. Switching engines does not replace existing text.
+
+1. Download an official model: [English small 0.15, about 40 MB](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip)
+   or [Russian small 0.22, about 45 MB](https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip).
+   Both are listed as Apache-2.0 in the [official model catalogue](https://alphacephei.com/vosk/models).
+   The same catalogue links larger models and other languages; their licences vary.
+2. Unzip the archive into a permanent directory. Select the inner folder containing
+   `am`, `conf` and `graph`. Keep that directory available; the app does not copy it.
+3. Select audio on the desired A/B track and channel, or detect speech and enable
+   **All found fragments**, then transcribe. Vosk's language follows the selected
+   model, independently of the interface language. Whisper language controls are
+   hidden while Vosk is selected.
+
+These are upstream ZIPs, **not VoxLoom model packs**: do not pass them to
+**Models → Install pack**. No automatic downloads, account or GPU are required.
+The adapter converts only the recognition input to mono PCM16 at 16 kHz; the source
+audio and export format are preserved. Word confidence is a review hint, not a
+calibrated accuracy percentage. Small models can be useful on modest CPUs, but
+they are not promised to outperform Whisper on noisy recordings or proper names.
+
+Build dependencies include the Vosk runtime and the PyInstaller spec collects its
+native library. Model directories remain separately chosen by the user. This
+integration still needs native release validation on all three platforms before
+shipping new installers; the published 0.5.0 assets remain unchanged.
+
 ## Listen, compare and export
 
 Cleanup and normalization use the active **A/B** track and the selected passage

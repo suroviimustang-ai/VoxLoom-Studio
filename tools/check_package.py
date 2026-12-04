@@ -109,6 +109,32 @@ def main():
             or "speech" not in transcript.get("text", "").lower()
         ):
             raise RuntimeError(transcript)
+        request.write_text(
+            json.dumps(
+                dict(
+                    action="transcribe",
+                    input=str(folder / "output.npy"),
+                    rate=result["rate"],
+                    model="unused",
+                    language="en",
+                    backend="vosk",
+                    model_path=str(ROOT / "artifacts/vosk-fixture"),
+                )
+            ),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [str(executable), "--worker", str(request)],
+            env=environment,
+            check=True,
+            timeout=300,
+        )
+        vosk_result = json.loads((folder / "result.json").read_text("utf-8"))
+        if (
+            not vosk_result.get("ok")
+            or "speech" not in vosk_result.get("text", "").lower()
+        ):
+            raise RuntimeError(vosk_result)
         (folder / "report.json").write_text(
             json.dumps(
                 {
@@ -116,6 +142,7 @@ def main():
                     "checks": [
                         "distribution-decode",
                         "distribution-whisper-base-offline",
+                        "distribution-vosk-offline",
                     ],
                 },
                 indent=2,

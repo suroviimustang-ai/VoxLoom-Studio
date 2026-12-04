@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 import time
 from pathlib import Path
 
@@ -156,6 +157,22 @@ def run(app, window, fixture, destination):
         transcript = window.transcript.toPlainText()
         window.transcribe_all.setChecked(False)
         checks.append("batch-speech-transcription")
+        vosk_fixture = os.environ.get("VOXLOOM_VOSK_FIXTURE")
+        if vosk_fixture:
+            window.vosk_model_path = vosk_fixture
+            window.asr_backend.setCurrentIndex(window.asr_backend.findData("vosk"))
+            window.select_range(window.regions[0].start, window.regions[-1].end)
+            window.transcribe()
+            wait()
+            assert "speech" in window.transcript.toPlainText().lower()
+            window.transcribe_all.setChecked(True)
+            window.transcribe()
+            wait()
+            assert window.transcript_segments
+            window.transcribe_all.setChecked(False)
+            window.asr_backend.setCurrentIndex(0)
+            transcript = window.transcript.toPlainText()
+            checks.append("vosk-offline-selection-and-batch")
         selection = window.selection
         for code, expected in (("ru", "Открыть аудио"), ("en", "Open audio")):
             window.ui_language.setCurrentIndex(window.ui_language.findData(code))

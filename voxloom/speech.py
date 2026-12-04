@@ -122,9 +122,27 @@ def detect(
 
 
 def transcribe(
-    data: np.ndarray, rate: int, model: str = "small", language: str = "en"
+    data: np.ndarray,
+    rate: int,
+    model: str = "small",
+    language: str = "en",
+    *,
+    backend: str = "whisper",
+    model_path: str | None = None,
 ) -> dict:
-    return transcribe_with_engine(create_whisper_engine(model), data, rate, language)
+    engine, recognize = create_transcriber(model, backend, model_path)
+    return recognize(engine, data, rate, language)
+
+
+def create_transcriber(model, backend="whisper", model_path=None):
+    if backend == "whisper":
+        return create_whisper_engine(model), transcribe_with_engine
+    if backend == "vosk":
+        from .vosk_speech import create_engine
+        from .vosk_speech import transcribe_with_engine as recognize
+
+        return create_engine(model_path), recognize
+    raise ValueError(tr("Unknown speech recognition engine."))
 
 
 def create_whisper_engine(model: str):
@@ -173,7 +191,17 @@ def transcribe_with_engine(engine, data: np.ndarray, rate: int, language: str) -
     }
 
 
-def transcribe_regions(data, rate, model, language, regions, on_progress) -> dict:
+def transcribe_regions(
+    data,
+    rate,
+    model,
+    language,
+    regions,
+    on_progress,
+    *,
+    backend="whisper",
+    model_path=None,
+) -> dict:
     """Recognize time-ordered regions, reporting each completed result durably."""
     if not isinstance(regions, list) or not 1 <= len(regions) <= 10000:
         raise ValueError(tr("Select between one and 10000 speech fragments."))
@@ -185,7 +213,7 @@ def transcribe_regions(data, rate, model, language, regions, on_progress) -> dic
             raise ValueError(tr("Speech fragment is outside the recording."))
         prepared.append((a, b, index))
     prepared.sort()
-    engine = create_whisper_engine(model)
+    engine, recognize = create_transcriber(model, backend, model_path)
     results, segments = [], []
     for number, (a, b, index) in enumerate(prepared, 1):
         record = dict(
@@ -196,12 +224,22 @@ def transcribe_regions(data, rate, model, language, regions, on_progress) -> dic
             total=len(prepared),
         )
         try:
-            response = transcribe_with_engine(engine, data[a:b], rate, language)
+            response = recognize(engine, data[a:b], rate, language)
             record.update(response, ok=True)
             record["segments"] = [
                 dict(s, start=s["start"] + a / rate, end=s["end"] + a / rate)
                 for s in response["segments"]
             ]
+            for segment in record["segments"]:
+                if "words" in segment:
+                    segment["words"] = [
+                        dict(
+                            word,
+                            start=word["start"] + a / rate,
+                            end=word["end"] + a / rate,
+                        )
+                        for word in segment["words"]
+                    ]
             segments.extend(record["segments"])
         except Exception as exc:
             record.update(ok=False, error=str(exc), text="", segments=[])

@@ -1,0 +1,7222 @@
+{
+  "date": "2026-12-03",
+  "model": "Vosk small English 0.15",
+  "runtime": "0.3.45",
+  "source": {
+    "repository": "Migueldrm/vosk-model-small-en-us-0.15",
+    "revision": "5d7ac4d8c5fe12d637d0bba3358ba808b7f6fe6a",
+    "note": "Community mirror used because the publisher server was unreachable. Hashes match this pinned mirror; publisher equivalence was not independently verified. Models are not included in the report ZIP.",
+    "files": [
+      {
+        "path": "README",
+        "bytes": 199,
+        "sha256": "c0cf286e4f7783306c5f6469b37db69228fb16803b03cae661edb2d7bba64ebb"
+      },
+      {
+        "path": "am/final.mdl",
+        "bytes": 15962575,
+        "sha256": "75370a0137f9daf8f469dedd7daa4513ae7a621f03240c6e512e2b50b656a7b6"
+      },
+      {
+        "path": "conf/mfcc.conf",
+        "bytes": 131,
+        "sha256": "1e2228006d01d805ad1c267fee9f79709ca87ac51bd82b0e3f5c69ba543f0fc4"
+      },
+      {
+        "path": "conf/model.conf",
+        "bytes": 290,
+        "sha256": "8f14cb1eeb07c762c371db648c6be688d347236155ca0f64fb13b6567a8ce81f"
+      },
+      {
+        "path": "graph/Gr.fst",
+        "bytes": 24013795,
+        "sha256": "023c8b7e30704a9e37765c635c252e608a02f361235bf94abdcf2a5225d85b20"
+      },
+      {
+        "path": "graph/HCLr.fst",
+        "bytes": 22416994,
+        "sha256": "5caafba3081e1646545ac6bff0dd7a318e53dcbdc86f237909ce1d2ac1293d34"
+      },
+      {
+        "path": "graph/disambig_tid.int",
+        "bytes": 102,
+        "sha256": "9ad87cc166d0998f08f758f47a6223a120dfffcbee805c4849c3aa5e6bb3c0fc"
+      },
+      {
+        "path": "graph/phones/word_boundary.int",
+        "bytes": 1761,
+        "sha256": "da199d9c991e0e84681ddbb34627b915b26302d50a8fdaa23c51e2bc3a50b5c3"
+      },
+      {
+        "path": "ivector/final.dubm",
+        "bytes": 168048,
+        "sha256": "8c5d7dd69d2122313baaf19f61f35dd3fa18b70c62ac0687e311e1c46e6daca7"
+      },
+      {
+        "path": "ivector/final.ie",
+        "bytes": 8288887,
+        "sha256": "3f37faf90c375b9e4740b569398b5829ed9cc07d19be6d441f72c3b71d7efcc6"
+      },
+      {
+        "path": "ivector/final.mat",
+        "bytes": 44975,
+        "sha256": "ddd83586dc5f928cda8738b922c85ffe38fc789cb5f9151a712ca12f37265382"
+      },
+      {
+        "path": "ivector/global_cmvn.stats",
+        "bytes": 1080,
+        "sha256": "33be09afcc80059847a275c3d043b51f1ab954c7c2438ddbbf4745e8ba144ff9"
+      },
+      {
+        "path": "ivector/online_cmvn.conf",
+        "bytes": 95,
+        "sha256": "a2f3571754b64297cb7efb2e7ca3df61995c5a45fcbb97188f90613552bb2dfe"
+      },
+      {
+        "path": "ivector/splice.conf",
+        "bytes": 35,
+        "sha256": "9f0c5f7c82d18eaf25d8bce470efa9f7741f88411fe428774bc0a9bb69a24756"
+      }
+    ]
+  },
+  "note": "Same float32 inputs and word-error normalization as Whisper. Vosk uses its own endpointing; there is no external VAD cut or reference prompt. One clip and one mirror checkpoint, not a broad benchmark.",
+  "cases": [
+    {
+      "key": "00-clean",
+      "seconds": 6.344000000040978,
+      "raw_text": "the nils pictures are sort of up guards and adam paintings and masons exquisite it'll of or national as a jingle poem mr burke and fosters landscapes smile at one much in the same way that mr kercher used to flashes teeth and mr john collier gives a sitter a cheerful slap on the back before he says like a shampoo in a turkish bath next man",
+      "application_response": {
+        "text": "the nils pictures are sort of up guards and adam paintings and masons exquisite it'll of or national as a jingle poem mr burke and fosters landscapes smile at one much in the same way that mr kercher used to flashes teeth and mr john collier gives a sitter a cheerful slap on the back before he says like a shampoo in a turkish bath next man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.53,
+            "end": 10.95,
+            "text": "the nils pictures are sort of up guards and adam paintings and masons exquisite it'll of or national as a jingle poem",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 1.74,
+                "start": 1.53,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 2.16,
+                "start": 1.74,
+                "word": "nils"
+              },
+              {
+                "conf": 1.0,
+                "end": 2.7,
+                "start": 2.16,
+                "word": "pictures"
+              },
+              {
+                "conf": 0.671525,
+                "end": 3.15,
+                "start": 2.79,
+                "word": "are"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.42,
+                "start": 3.15,
+                "word": "sort"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.54,
+                "start": 3.42,
+                "word": "of"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.2,
+                "start": 3.99,
+                "word": "up"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.65,
+                "start": 4.2,
+                "word": "guards"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.74,
+                "start": 4.65,
+                "word": "and"
+              },
+              {
+                "conf": 1.0,
+                "end": 5.16,
+                "start": 4.74,
+                "word": "adam"
+              },
+              {
+                "conf": 1.0,
+                "end": 5.97,
+                "start": 5.34,
+                "word": "paintings"
+              },
+              {
+                "conf": 1.0,
+                "end": 6.57,
+                "start": 6.39,
+                "word": "and"
+              },
+              {
+                "conf": 0.562766,
+                "end": 7.08,
+                "start": 6.57,
+                "word": "masons"
+              },
+              {
+                "conf": 1.0,
+                "end": 7.77,
+                "start": 7.08,
+                "word": "exquisite"
+              },
+              {
+                "conf": 0.861244,
+                "end": 8.101163,
+                "start": 7.8,
+                "word": "it'll"
+              },
+              {
+                "conf": 0.414239,
+                "end": 8.22,
+                "start": 8.101163,
+                "word": "of"
+              },
+              {
+                "conf": 0.44001,
+                "end": 8.58,
+                "start": 8.28,
+                "word": "or"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.57,
+                "start": 8.94,
+                "word": "national"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.78,
+                "start": 9.57,
+                "word": "as"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.84,
+                "start": 9.78,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 10.38,
+                "start": 9.84,
+                "word": "jingle"
+              },
+              {
+                "conf": 1.0,
+                "end": 10.95,
+                "start": 10.41,
+                "word": "poem"
+              }
+            ]
+          },
+          {
+            "start": 12.48,
+            "end": 19.65,
+            "text": "mr burke and fosters landscapes smile at one much in the same way that mr kercher used to flashes teeth",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.784798,
+                "end": 12.78,
+                "start": 12.48,
+                "word": "mr"
+              },
+              {
+                "conf": 0.859074,
+                "end": 13.05,
+                "start": 12.78,
+                "word": "burke"
+              },
+              {
+                "conf": 0.418406,
+                "end": 13.138951,
+                "start": 13.05,
+                "word": "and"
+              },
+              {
+                "conf": 0.719884,
+                "end": 13.68,
+                "start": 13.138951,
+                "word": "fosters"
+              },
+              {
+                "conf": 1.0,
+                "end": 14.4,
+                "start": 13.68,
+                "word": "landscapes"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.15,
+                "start": 14.49,
+                "word": "smile"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.27,
+                "start": 15.15,
+                "word": "at"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.63,
+                "start": 15.3,
+                "word": "one"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.96,
+                "start": 15.63,
+                "word": "much"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.05,
+                "start": 15.96,
+                "word": "in"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.17,
+                "start": 16.05,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.5,
+                "start": 16.17,
+                "word": "same"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.74,
+                "start": 16.5,
+                "word": "way"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.92,
+                "start": 16.74,
+                "word": "that"
+              },
+              {
+                "conf": 0.567087,
+                "end": 17.22,
+                "start": 16.92,
+                "word": "mr"
+              },
+              {
+                "conf": 0.831329,
+                "end": 17.82,
+                "start": 17.22,
+                "word": "kercher"
+              },
+              {
+                "conf": 0.65219,
+                "end": 18.36,
+                "start": 18.12,
+                "word": "used"
+              },
+              {
+                "conf": 0.65219,
+                "end": 18.45,
+                "start": 18.36,
+                "word": "to"
+              },
+              {
+                "conf": 0.879548,
+                "end": 19.048198,
+                "start": 18.45,
+                "word": "flashes"
+              },
+              {
+                "conf": 1.0,
+                "end": 19.65,
+                "start": 19.048198,
+                "word": "teeth"
+              }
+            ]
+          },
+          {
+            "start": 20.73,
+            "end": 29.94,
+            "text": "and mr john collier gives a sitter a cheerful slap on the back before he says like a shampoo in a turkish bath next man",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 20.91,
+                "start": 20.73,
+                "word": "and"
+              },
+              {
+                "conf": 0.720975,
+                "end": 21.18,
+                "start": 20.91,
+                "word": "mr"
+              },
+              {
+                "conf": 0.55298,
+                "end": 21.48,
+                "start": 21.18,
+                "word": "john"
+              },
+              {
+                "conf": 0.818675,
+                "end": 22.08,
+                "start": 21.493411,
+                "word": "collier"
+              },
+              {
+                "conf": 1.0,
+                "end": 22.63899,
+                "start": 22.29,
+                "word": "gives"
+              },
+              {
+                "conf": 0.633013,
+                "end": 22.74,
+                "start": 22.65,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 23.16,
+                "start": 22.762018,
+                "word": "sitter"
+              },
+              {
+                "conf": 1.0,
+                "end": 23.34,
+                "start": 23.22,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 24.0,
+                "start": 23.34,
+                "word": "cheerful"
+              },
+              {
+                "conf": 1.0,
+                "end": 24.54,
+                "start": 24.0,
+                "word": "slap"
+              },
+              {
+                "conf": 0.81434,
+                "end": 24.63,
+                "start": 24.54,
+                "word": "on"
+              },
+              {
+                "conf": 1.0,
+                "end": 24.75,
+                "start": 24.63,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 25.29,
+                "start": 24.75,
+                "word": "back"
+              },
+              {
+                "conf": 1.0,
+                "end": 25.86,
+                "start": 25.47,
+                "word": "before"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.01,
+                "start": 25.86,
+                "word": "he"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.46,
+                "start": 26.01,
+                "word": "says"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.7,
+                "start": 26.49,
+                "word": "like"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.88,
+                "start": 26.7,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 27.534349,
+                "start": 26.91,
+                "word": "shampoo"
+              },
+              {
+                "conf": 0.499248,
+                "end": 27.84,
+                "start": 27.72,
+                "word": "in"
+              },
+              {
+                "conf": 1.0,
+                "end": 27.9,
+                "start": 27.84,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 28.32,
+                "start": 27.9,
+                "word": "turkish"
+              },
+              {
+                "conf": 1.0,
+                "end": 28.74,
+                "start": 28.32,
+                "word": "bath"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.55,
+                "start": 29.13,
+                "word": "next"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.94,
+                "start": 29.55,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 3,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 67,
+        "edits": 18,
+        "wer_percent": 26.470588235294116,
+        "substitute": 13,
+        "delete": 3,
+        "insert": 2,
+        "alignment": [
+          {
+            "op": "insert",
+            "reference": "",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "linnell's",
+            "hypothesis": "nils"
+          },
+          {
+            "op": "equal",
+            "reference": "pictures",
+            "hypothesis": "pictures"
+          },
+          {
+            "op": "equal",
+            "reference": "are",
+            "hypothesis": "are"
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "equal",
+            "reference": "sort",
+            "hypothesis": "sort"
+          },
+          {
+            "op": "equal",
+            "reference": "of",
+            "hypothesis": "of"
+          },
+          {
+            "op": "equal",
+            "reference": "up",
+            "hypothesis": "up"
+          },
+          {
+            "op": "equal",
+            "reference": "guards",
+            "hypothesis": "guards"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "em",
+            "hypothesis": "adam"
+          },
+          {
+            "op": "equal",
+            "reference": "paintings",
+            "hypothesis": "paintings"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "substitute",
+            "reference": "mason's",
+            "hypothesis": "masons"
+          },
+          {
+            "op": "equal",
+            "reference": "exquisite",
+            "hypothesis": "exquisite"
+          },
+          {
+            "op": "substitute",
+            "reference": "idylls",
+            "hypothesis": "it'll"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "of"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "or"
+          },
+          {
+            "op": "equal",
+            "reference": "national",
+            "hypothesis": "national"
+          },
+          {
+            "op": "equal",
+            "reference": "as",
+            "hypothesis": "as"
+          },
+          {
+            "op": "equal",
+            "reference": "a",
+            "hypothesis": "a"
+          },
+          {
+            "op": "substitute",
+            "reference": "jingo",
+            "hypothesis": "jingle"
+          },
+          {
+            "op": "equal",
+            "reference": "poem",
+            "hypothesis": "poem"
+          },
+          {
+            "op": "equal",
+            "reference": "mister",
+            "hypothesis": "mister"
+          },
+          {
+            "op": "insert",
+            "reference": "",
+            "hypothesis": "burke"
+          },
+          {
+            "op": "substitute",
+            "reference": "birket",
+            "hypothesis": "and"
+          },
+          {
+            "op": "substitute",
+            "reference": "foster's",
+            "hypothesis": "fosters"
+          },
+          {
+            "op": "equal",
+            "reference": "landscapes",
+            "hypothesis": "landscapes"
+          },
+          {
+            "op": "equal",
+            "reference": "smile",
+            "hypothesis": "smile"
+          },
+          {
+            "op": "equal",
+            "reference": "at",
+            "hypothesis": "at"
+          },
+          {
+            "op": "equal",
+            "reference": "one",
+            "hypothesis": "one"
+          },
+          {
+            "op": "equal",
+            "reference": "much",
+            "hypothesis": "much"
+          },
+          {
+            "op": "equal",
+            "reference": "in",
+            "hypothesis": "in"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "equal",
+            "reference": "same",
+            "hypothesis": "same"
+          },
+          {
+            "op": "equal",
+            "reference": "way",
+            "hypothesis": "way"
+          },
+          {
+            "op": "equal",
+            "reference": "that",
+            "hypothesis": "that"
+          },
+          {
+            "op": "equal",
+            "reference": "mister",
+            "hypothesis": "mister"
+          },
+          {
+            "op": "substitute",
+            "reference": "carker",
+            "hypothesis": "kercher"
+          },
+          {
+            "op": "equal",
+            "reference": "used",
+            "hypothesis": "used"
+          },
+          {
+            "op": "equal",
+            "reference": "to",
+            "hypothesis": "to"
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "flashes"
+          },
+          {
+            "op": "equal",
+            "reference": "teeth",
+            "hypothesis": "teeth"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "equal",
+            "reference": "mister",
+            "hypothesis": "mister"
+          },
+          {
+            "op": "equal",
+            "reference": "john",
+            "hypothesis": "john"
+          },
+          {
+            "op": "equal",
+            "reference": "collier",
+            "hypothesis": "collier"
+          },
+          {
+            "op": "equal",
+            "reference": "gives",
+            "hypothesis": "gives"
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "a"
+          },
+          {
+            "op": "equal",
+            "reference": "sitter",
+            "hypothesis": "sitter"
+          },
+          {
+            "op": "equal",
+            "reference": "a",
+            "hypothesis": "a"
+          },
+          {
+            "op": "equal",
+            "reference": "cheerful",
+            "hypothesis": "cheerful"
+          },
+          {
+            "op": "equal",
+            "reference": "slap",
+            "hypothesis": "slap"
+          },
+          {
+            "op": "equal",
+            "reference": "on",
+            "hypothesis": "on"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "equal",
+            "reference": "back",
+            "hypothesis": "back"
+          },
+          {
+            "op": "equal",
+            "reference": "before",
+            "hypothesis": "before"
+          },
+          {
+            "op": "equal",
+            "reference": "he",
+            "hypothesis": "he"
+          },
+          {
+            "op": "equal",
+            "reference": "says",
+            "hypothesis": "says"
+          },
+          {
+            "op": "equal",
+            "reference": "like",
+            "hypothesis": "like"
+          },
+          {
+            "op": "equal",
+            "reference": "a",
+            "hypothesis": "a"
+          },
+          {
+            "op": "substitute",
+            "reference": "shampooer",
+            "hypothesis": "shampoo"
+          },
+          {
+            "op": "equal",
+            "reference": "in",
+            "hypothesis": "in"
+          },
+          {
+            "op": "equal",
+            "reference": "a",
+            "hypothesis": "a"
+          },
+          {
+            "op": "equal",
+            "reference": "turkish",
+            "hypothesis": "turkish"
+          },
+          {
+            "op": "equal",
+            "reference": "bath",
+            "hypothesis": "bath"
+          },
+          {
+            "op": "equal",
+            "reference": "next",
+            "hypothesis": "next"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    },
+    {
+      "key": "01-noisy",
+      "seconds": 5.640999999945052,
+      "raw_text": "those visit the monkeys let's move",
+      "application_response": {
+        "text": "those visit the monkeys let's move",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.13,
+            "text": "those",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.828451,
+                "end": 2.13,
+                "start": 0.0,
+                "word": "those"
+              }
+            ]
+          },
+          {
+            "start": 7.41,
+            "end": 7.71,
+            "text": "visit",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.141041,
+                "end": 7.71,
+                "start": 7.41,
+                "word": "visit"
+              }
+            ]
+          },
+          {
+            "start": 12.69,
+            "end": 12.96,
+            "text": "the",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.807938,
+                "end": 12.96,
+                "start": 12.69,
+                "word": "the"
+              }
+            ]
+          },
+          {
+            "start": 15.69,
+            "end": 16.26,
+            "text": "monkeys",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.658938,
+                "end": 16.26,
+                "start": 15.69,
+                "word": "monkeys"
+              }
+            ]
+          },
+          {
+            "start": 29.25,
+            "end": 29.91,
+            "text": "let's move",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.649831,
+                "end": 29.52,
+                "start": 29.25,
+                "word": "let's"
+              },
+              {
+                "conf": 0.741589,
+                "end": 29.91,
+                "start": 29.52,
+                "word": "move"
+              }
+            ]
+          }
+        ],
+        "review_count": 1,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 6,
+        "edits": 67,
+        "wer_percent": 98.52941176470588,
+        "substitute": 5,
+        "delete": 62,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "delete",
+            "reference": "linnell's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "pictures",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sort",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "of",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "up",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "guards",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "em",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "paintings",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mason's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "exquisite",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "idylls",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "national",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "jingo",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "poem",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "birket",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "foster's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "landscapes",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "smile",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "one",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "much",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "the",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "same",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "way",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "that",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "carker",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "used",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "to",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "teeth",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "gives",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sitter",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "cheerful",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "those"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "visit"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "back",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "before",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "he",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "shampooer",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "turkish",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "monkeys"
+          },
+          {
+            "op": "substitute",
+            "reference": "next",
+            "hypothesis": "let's"
+          },
+          {
+            "op": "substitute",
+            "reference": "man",
+            "hypothesis": "move"
+          }
+        ]
+      }
+    },
+    {
+      "key": "02-notch",
+      "seconds": 5.484000000054948,
+      "raw_text": "rules user the let's move",
+      "application_response": {
+        "text": "rules user the let's move",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.680167,
+            "end": 2.13,
+            "text": "rules",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.196856,
+                "end": 2.13,
+                "start": 1.680167,
+                "word": "rules"
+              }
+            ]
+          },
+          {
+            "start": 7.41,
+            "end": 7.74,
+            "text": "user",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.428715,
+                "end": 7.74,
+                "start": 7.41,
+                "word": "user"
+              }
+            ]
+          },
+          {
+            "start": 12.69,
+            "end": 12.96,
+            "text": "the",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.377709,
+                "end": 12.96,
+                "start": 12.69,
+                "word": "the"
+              }
+            ]
+          },
+          {
+            "start": 29.25,
+            "end": 29.88,
+            "text": "let's move",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.319924,
+                "end": 29.52,
+                "start": 29.25,
+                "word": "let's"
+              },
+              {
+                "conf": 0.407916,
+                "end": 29.88,
+                "start": 29.52,
+                "word": "move"
+              }
+            ]
+          }
+        ],
+        "review_count": 4,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 5,
+        "edits": 67,
+        "wer_percent": 98.52941176470588,
+        "substitute": 4,
+        "delete": 63,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "delete",
+            "reference": "linnell's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "pictures",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sort",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "of",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "up",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "guards",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "em",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "paintings",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mason's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "exquisite",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "idylls",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "national",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "jingo",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "poem",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "birket",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "foster's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "landscapes",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "smile",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "one",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "much",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "the",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "same",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "way",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "that",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "carker",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "used",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "to",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "teeth",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "gives",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sitter",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "cheerful",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "rules"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "user"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "back",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "before",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "he",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "shampooer",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "turkish",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "bath",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "next",
+            "hypothesis": "let's"
+          },
+          {
+            "op": "substitute",
+            "reference": "man",
+            "hypothesis": "move"
+          }
+        ]
+      }
+    },
+    {
+      "key": "03-speech-eq",
+      "seconds": 5.625,
+      "raw_text": "those user the in the city next move",
+      "application_response": {
+        "text": "those user the in the city next move",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.13,
+            "text": "those",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.546726,
+                "end": 2.13,
+                "start": 0.0,
+                "word": "those"
+              }
+            ]
+          },
+          {
+            "start": 7.41,
+            "end": 7.74,
+            "text": "user",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.266719,
+                "end": 7.74,
+                "start": 7.41,
+                "word": "user"
+              }
+            ]
+          },
+          {
+            "start": 12.69,
+            "end": 12.96,
+            "text": "the",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.744834,
+                "end": 12.96,
+                "start": 12.69,
+                "word": "the"
+              }
+            ]
+          },
+          {
+            "start": 20.79,
+            "end": 21.42,
+            "text": "in the city",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.682968,
+                "end": 20.902874,
+                "start": 20.79,
+                "word": "in"
+              },
+              {
+                "conf": 0.7728,
+                "end": 21.008703,
+                "start": 20.902874,
+                "word": "the"
+              },
+              {
+                "conf": 0.490933,
+                "end": 21.42,
+                "start": 21.008703,
+                "word": "city"
+              }
+            ]
+          },
+          {
+            "start": 29.25,
+            "end": 29.91,
+            "text": "next move",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.298956,
+                "end": 29.52,
+                "start": 29.25,
+                "word": "next"
+              },
+              {
+                "conf": 0.382323,
+                "end": 29.91,
+                "start": 29.52,
+                "word": "move"
+              }
+            ]
+          }
+        ],
+        "review_count": 4,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 8,
+        "edits": 65,
+        "wer_percent": 95.58823529411765,
+        "substitute": 5,
+        "delete": 60,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "delete",
+            "reference": "linnell's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "pictures",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sort",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "of",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "up",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "guards",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "em",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "paintings",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mason's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "exquisite",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "idylls",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "national",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "jingo",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "poem",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "birket",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "foster's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "landscapes",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "smile",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "one",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "much",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "the",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "same",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "way",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "that",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "carker",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "used",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "to",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "teeth",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "gives",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sitter",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "cheerful",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "those"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "user"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "back",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "before",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "he",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "shampooer",
+            "hypothesis": ""
+          },
+          {
+            "op": "equal",
+            "reference": "in",
+            "hypothesis": "in"
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "city"
+          },
+          {
+            "op": "equal",
+            "reference": "next",
+            "hypothesis": "next"
+          },
+          {
+            "op": "substitute",
+            "reference": "man",
+            "hypothesis": "move"
+          }
+        ]
+      }
+    },
+    {
+      "key": "04-spectral-adaptive",
+      "seconds": 9.21799999999348,
+      "raw_text": "mills is sort of garden heaven nice and smooth was more he's the with of his newspaper monkeys oh yeah said it oh the series you this man",
+      "application_response": {
+        "text": "mills is sort of garden heaven nice and smooth was more he's the with of his newspaper monkeys oh yeah said it oh the series you this man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.56,
+            "end": 5.07,
+            "text": "mills is sort of garden heaven",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.438682,
+                "end": 2.16,
+                "start": 1.56,
+                "word": "mills"
+              },
+              {
+                "conf": 0.674833,
+                "end": 2.7,
+                "start": 2.43,
+                "word": "is"
+              },
+              {
+                "conf": 0.986757,
+                "end": 3.42,
+                "start": 3.09441,
+                "word": "sort"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.200867,
+                "start": 3.99,
+                "word": "of"
+              },
+              {
+                "conf": 0.709369,
+                "end": 4.74,
+                "start": 4.200867,
+                "word": "garden"
+              },
+              {
+                "conf": 0.250412,
+                "end": 5.07,
+                "start": 4.74,
+                "word": "heaven"
+              }
+            ]
+          },
+          {
+            "start": 6.51,
+            "end": 7.65,
+            "text": "nice and smooth",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.531057,
+                "end": 6.84,
+                "start": 6.51,
+                "word": "nice"
+              },
+              {
+                "conf": 0.398748,
+                "end": 6.93,
+                "start": 6.84,
+                "word": "and"
+              },
+              {
+                "conf": 0.531057,
+                "end": 7.65,
+                "start": 7.17,
+                "word": "smooth"
+              }
+            ]
+          },
+          {
+            "start": 8.404894,
+            "end": 9.75,
+            "text": "was more",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.523099,
+                "end": 8.76,
+                "start": 8.404894,
+                "word": "was"
+              },
+              {
+                "conf": 0.957187,
+                "end": 9.75,
+                "start": 9.3,
+                "word": "more"
+              }
+            ]
+          },
+          {
+            "start": 10.56,
+            "end": 14.28,
+            "text": "he's the with of his newspaper",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.776929,
+                "end": 12.66,
+                "start": 10.56,
+                "word": "he's"
+              },
+              {
+                "conf": 0.422875,
+                "end": 12.78,
+                "start": 12.66,
+                "word": "the"
+              },
+              {
+                "conf": 0.543216,
+                "end": 13.05,
+                "start": 12.822243,
+                "word": "with"
+              },
+              {
+                "conf": 0.818888,
+                "end": 13.44286,
+                "start": 13.2,
+                "word": "of"
+              },
+              {
+                "conf": 0.459893,
+                "end": 13.68,
+                "start": 13.5,
+                "word": "his"
+              },
+              {
+                "conf": 0.537578,
+                "end": 14.28,
+                "start": 13.68,
+                "word": "newspaper"
+              }
+            ]
+          },
+          {
+            "start": 15.66,
+            "end": 16.26,
+            "text": "monkeys",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 16.26,
+                "start": 15.66,
+                "word": "monkeys"
+              }
+            ]
+          },
+          {
+            "start": 21.6,
+            "end": 21.99,
+            "text": "oh yeah",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.620741,
+                "end": 21.81,
+                "start": 21.6,
+                "word": "oh"
+              },
+              {
+                "conf": 0.620741,
+                "end": 21.99,
+                "start": 21.81,
+                "word": "yeah"
+              }
+            ]
+          },
+          {
+            "start": 22.728378,
+            "end": 23.16,
+            "text": "said it",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.304129,
+                "end": 23.01,
+                "start": 22.728378,
+                "word": "said"
+              },
+              {
+                "conf": 0.304129,
+                "end": 23.16,
+                "start": 23.01,
+                "word": "it"
+              }
+            ]
+          },
+          {
+            "start": 25.74,
+            "end": 26.43,
+            "text": "oh the series",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.372664,
+                "end": 25.86,
+                "start": 25.74,
+                "word": "oh"
+              },
+              {
+                "conf": 0.563625,
+                "end": 25.98,
+                "start": 25.863069,
+                "word": "the"
+              },
+              {
+                "conf": 0.563625,
+                "end": 26.43,
+                "start": 25.98,
+                "word": "series"
+              }
+            ]
+          },
+          {
+            "start": 27.36,
+            "end": 27.66,
+            "text": "you",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.361887,
+                "end": 27.66,
+                "start": 27.36,
+                "word": "you"
+              }
+            ]
+          },
+          {
+            "start": 29.25,
+            "end": 29.91,
+            "text": "this man",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.755156,
+                "end": 29.52,
+                "start": 29.25,
+                "word": "this"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.91,
+                "start": 29.52,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 7,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 28,
+        "edits": 61,
+        "wer_percent": 89.70588235294117,
+        "substitute": 21,
+        "delete": 40,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "delete",
+            "reference": "linnell's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "pictures",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "mills"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "is"
+          },
+          {
+            "op": "equal",
+            "reference": "sort",
+            "hypothesis": "sort"
+          },
+          {
+            "op": "equal",
+            "reference": "of",
+            "hypothesis": "of"
+          },
+          {
+            "op": "delete",
+            "reference": "up",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "guards",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "garden"
+          },
+          {
+            "op": "substitute",
+            "reference": "em",
+            "hypothesis": "heaven"
+          },
+          {
+            "op": "substitute",
+            "reference": "paintings",
+            "hypothesis": "nice"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "delete",
+            "reference": "mason's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "exquisite",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "idylls",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "are",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "national",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "jingo",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "poem",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "birket",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "foster's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "landscapes",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "smile",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "smooth"
+          },
+          {
+            "op": "substitute",
+            "reference": "one",
+            "hypothesis": "was"
+          },
+          {
+            "op": "substitute",
+            "reference": "much",
+            "hypothesis": "more"
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "he's"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "same",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "way",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "that",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "carker",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "used",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "to",
+            "hypothesis": "with"
+          },
+          {
+            "op": "substitute",
+            "reference": "flash",
+            "hypothesis": "of"
+          },
+          {
+            "op": "equal",
+            "reference": "his",
+            "hypothesis": "his"
+          },
+          {
+            "op": "delete",
+            "reference": "teeth",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "gives",
+            "hypothesis": "newspaper"
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "monkeys"
+          },
+          {
+            "op": "substitute",
+            "reference": "sitter",
+            "hypothesis": "oh"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "yeah"
+          },
+          {
+            "op": "substitute",
+            "reference": "cheerful",
+            "hypothesis": "said"
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "oh"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "back",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "before",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "he",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "shampooer",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "series"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "you"
+          },
+          {
+            "op": "substitute",
+            "reference": "next",
+            "hypothesis": "this"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    },
+    {
+      "key": "05-spectral-profile",
+      "seconds": 12.515999999945052,
+      "raw_text": "what else is sort of uprising added uses of national average it could live off his landscape we're much nice in the future and polio is history that he days ago that next man",
+      "application_response": {
+        "text": "what else is sort of uprising added uses of national average it could live off his landscape we're much nice in the future and polio is history that he days ago that next man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 5.07,
+            "text": "what else is sort of uprising added",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.414201,
+                "end": 1.76634,
+                "start": 0.0,
+                "word": "what"
+              },
+              {
+                "conf": 0.748354,
+                "end": 2.16,
+                "start": 1.76634,
+                "word": "else"
+              },
+              {
+                "conf": 0.798706,
+                "end": 2.7,
+                "start": 2.43,
+                "word": "is"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.42,
+                "start": 3.103899,
+                "word": "sort"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.664943,
+                "start": 3.547996,
+                "word": "of"
+              },
+              {
+                "conf": 0.708221,
+                "end": 4.74,
+                "start": 3.99,
+                "word": "uprising"
+              },
+              {
+                "conf": 0.46913,
+                "end": 5.07,
+                "start": 4.746122,
+                "word": "added"
+              }
+            ]
+          },
+          {
+            "start": 6.505799,
+            "end": 8.19,
+            "text": "uses of",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.287863,
+                "end": 7.05,
+                "start": 6.505799,
+                "word": "uses"
+              },
+              {
+                "conf": 0.325802,
+                "end": 8.19,
+                "start": 8.07,
+                "word": "of"
+              }
+            ]
+          },
+          {
+            "start": 9.0,
+            "end": 9.84,
+            "text": "national average",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 9.57,
+                "start": 9.0,
+                "word": "national"
+              },
+              {
+                "conf": 0.772093,
+                "end": 9.84,
+                "start": 9.57,
+                "word": "average"
+              }
+            ]
+          },
+          {
+            "start": 12.54,
+            "end": 16.26,
+            "text": "it could live off his landscape we're much nice",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.235425,
+                "end": 12.655312,
+                "start": 12.54,
+                "word": "it"
+              },
+              {
+                "conf": 0.727033,
+                "end": 12.837065,
+                "start": 12.655312,
+                "word": "could"
+              },
+              {
+                "conf": 0.608912,
+                "end": 13.05,
+                "start": 12.84,
+                "word": "live"
+              },
+              {
+                "conf": 0.654287,
+                "end": 13.44,
+                "start": 13.17,
+                "word": "off"
+              },
+              {
+                "conf": 0.612734,
+                "end": 13.68,
+                "start": 13.5,
+                "word": "his"
+              },
+              {
+                "conf": 0.999297,
+                "end": 14.31,
+                "start": 13.68,
+                "word": "landscape"
+              },
+              {
+                "conf": 0.421982,
+                "end": 15.24,
+                "start": 15.03,
+                "word": "we're"
+              },
+              {
+                "conf": 0.958528,
+                "end": 15.961981,
+                "start": 15.658237,
+                "word": "much"
+              },
+              {
+                "conf": 0.424156,
+                "end": 16.26,
+                "start": 15.961981,
+                "word": "nice"
+              }
+            ]
+          },
+          {
+            "start": 20.76,
+            "end": 23.1,
+            "text": "in the future and polio is history",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.642651,
+                "end": 20.910031,
+                "start": 20.76,
+                "word": "in"
+              },
+              {
+                "conf": 0.629581,
+                "end": 21.03,
+                "start": 20.912291,
+                "word": "the"
+              },
+              {
+                "conf": 0.629581,
+                "end": 21.383225,
+                "start": 21.03,
+                "word": "future"
+              },
+              {
+                "conf": 0.756476,
+                "end": 21.487365,
+                "start": 21.383225,
+                "word": "and"
+              },
+              {
+                "conf": 0.727289,
+                "end": 22.08,
+                "start": 21.51,
+                "word": "polio"
+              },
+              {
+                "conf": 0.590656,
+                "end": 22.596064,
+                "start": 22.38,
+                "word": "is"
+              },
+              {
+                "conf": 0.59635,
+                "end": 23.1,
+                "start": 22.596293,
+                "word": "history"
+              }
+            ]
+          },
+          {
+            "start": 24.146984,
+            "end": 26.85,
+            "text": "that he days ago",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.605246,
+                "end": 24.48,
+                "start": 24.146984,
+                "word": "that"
+              },
+              {
+                "conf": 0.720286,
+                "end": 25.413517,
+                "start": 25.308298,
+                "word": "he"
+              },
+              {
+                "conf": 0.388342,
+                "end": 26.43,
+                "start": 26.1,
+                "word": "days"
+              },
+              {
+                "conf": 0.732562,
+                "end": 26.85,
+                "start": 26.55,
+                "word": "ago"
+              }
+            ]
+          },
+          {
+            "start": 28.38,
+            "end": 29.94,
+            "text": "that next man",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.876782,
+                "end": 28.71,
+                "start": 28.38,
+                "word": "that"
+              },
+              {
+                "conf": 0.773525,
+                "end": 29.52,
+                "start": 29.22,
+                "word": "next"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.94,
+                "start": 29.520736,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 4,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 34,
+        "edits": 59,
+        "wer_percent": 86.76470588235294,
+        "substitute": 25,
+        "delete": 34,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "delete",
+            "reference": "linnell's",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "pictures",
+            "hypothesis": "what"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "else"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "is"
+          },
+          {
+            "op": "equal",
+            "reference": "sort",
+            "hypothesis": "sort"
+          },
+          {
+            "op": "equal",
+            "reference": "of",
+            "hypothesis": "of"
+          },
+          {
+            "op": "delete",
+            "reference": "up",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "guards",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "em",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "paintings",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mason's",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "exquisite",
+            "hypothesis": "uprising"
+          },
+          {
+            "op": "substitute",
+            "reference": "idylls",
+            "hypothesis": "added"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "uses"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "of"
+          },
+          {
+            "op": "equal",
+            "reference": "national",
+            "hypothesis": "national"
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "jingo",
+            "hypothesis": "average"
+          },
+          {
+            "op": "substitute",
+            "reference": "poem",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "could"
+          },
+          {
+            "op": "substitute",
+            "reference": "birket",
+            "hypothesis": "live"
+          },
+          {
+            "op": "substitute",
+            "reference": "foster's",
+            "hypothesis": "off"
+          },
+          {
+            "op": "substitute",
+            "reference": "landscapes",
+            "hypothesis": "his"
+          },
+          {
+            "op": "substitute",
+            "reference": "smile",
+            "hypothesis": "landscape"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "we're"
+          },
+          {
+            "op": "substitute",
+            "reference": "one",
+            "hypothesis": "much"
+          },
+          {
+            "op": "substitute",
+            "reference": "much",
+            "hypothesis": "nice"
+          },
+          {
+            "op": "equal",
+            "reference": "in",
+            "hypothesis": "in"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "same",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "way",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "that",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "carker",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "used",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "to",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "teeth",
+            "hypothesis": "future"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "gives",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sitter",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "cheerful",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "slap",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "polio"
+          },
+          {
+            "op": "substitute",
+            "reference": "the",
+            "hypothesis": "is"
+          },
+          {
+            "op": "substitute",
+            "reference": "back",
+            "hypothesis": "history"
+          },
+          {
+            "op": "substitute",
+            "reference": "before",
+            "hypothesis": "that"
+          },
+          {
+            "op": "equal",
+            "reference": "he",
+            "hypothesis": "he"
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "shampooer",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "days"
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "ago"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "that"
+          },
+          {
+            "op": "equal",
+            "reference": "next",
+            "hypothesis": "next"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    },
+    {
+      "key": "06-rnnoise",
+      "seconds": 9.75,
+      "raw_text": "he knows transparent was sort of up to and adam it's unicyclists views of was balanced national it's the book fought for these known speak the language of much needs usually something conference differences and used to foleo insisted would choose from start back and forty servants fab much man",
+      "application_response": {
+        "text": "he knows transparent was sort of up to and adam it's unicyclists views of was balanced national it's the book fought for these known speak the language of much needs usually something conference differences and used to foleo insisted would choose from start back and forty servants fab much man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.56,
+            "end": 5.13,
+            "text": "he knows transparent was sort of up to and adam",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 1.74,
+                "start": 1.56,
+                "word": "he"
+              },
+              {
+                "conf": 0.942215,
+                "end": 2.22,
+                "start": 1.74,
+                "word": "knows"
+              },
+              {
+                "conf": 0.429188,
+                "end": 3.090173,
+                "start": 2.36079,
+                "word": "transparent"
+              },
+              {
+                "conf": 0.215327,
+                "end": 3.199646,
+                "start": 3.090173,
+                "word": "was"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.42,
+                "start": 3.199646,
+                "word": "sort"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.66,
+                "start": 3.42,
+                "word": "of"
+              },
+              {
+                "conf": 0.340601,
+                "end": 4.2,
+                "start": 3.99,
+                "word": "up"
+              },
+              {
+                "conf": 0.318293,
+                "end": 4.671715,
+                "start": 4.53,
+                "word": "to"
+              },
+              {
+                "conf": 0.603385,
+                "end": 4.74,
+                "start": 4.671715,
+                "word": "and"
+              },
+              {
+                "conf": 0.34763,
+                "end": 5.13,
+                "start": 4.74,
+                "word": "adam"
+              }
+            ]
+          },
+          {
+            "start": 5.76,
+            "end": 9.57,
+            "text": "it's unicyclists views of was balanced national",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.650998,
+                "end": 6.0,
+                "start": 5.76,
+                "word": "it's"
+              },
+              {
+                "conf": 0.601967,
+                "end": 7.35,
+                "start": 6.45,
+                "word": "unicyclists"
+              },
+              {
+                "conf": 0.534277,
+                "end": 7.65,
+                "start": 7.35,
+                "word": "views"
+              },
+              {
+                "conf": 0.534277,
+                "end": 7.74,
+                "start": 7.65,
+                "word": "of"
+              },
+              {
+                "conf": 1.0,
+                "end": 8.25,
+                "start": 8.041578,
+                "word": "was"
+              },
+              {
+                "conf": 0.697492,
+                "end": 8.88,
+                "start": 8.25,
+                "word": "balanced"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.57,
+                "start": 9.0,
+                "word": "national"
+              }
+            ]
+          },
+          {
+            "start": 12.54,
+            "end": 19.11,
+            "text": "it's the book fought for these known speak the language of much needs usually something conference differences",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.56449,
+                "end": 12.69,
+                "start": 12.54,
+                "word": "it's"
+              },
+              {
+                "conf": 0.935775,
+                "end": 12.780174,
+                "start": 12.69,
+                "word": "the"
+              },
+              {
+                "conf": 0.653376,
+                "end": 13.02,
+                "start": 12.780174,
+                "word": "book"
+              },
+              {
+                "conf": 0.508371,
+                "end": 13.44,
+                "start": 13.028971,
+                "word": "fought"
+              },
+              {
+                "conf": 0.603045,
+                "end": 13.56,
+                "start": 13.44,
+                "word": "for"
+              },
+              {
+                "conf": 0.339468,
+                "end": 13.709918,
+                "start": 13.56,
+                "word": "these"
+              },
+              {
+                "conf": 1.0,
+                "end": 14.01,
+                "start": 13.709918,
+                "word": "known"
+              },
+              {
+                "conf": 1.0,
+                "end": 14.34,
+                "start": 14.01,
+                "word": "speak"
+              },
+              {
+                "conf": 1.0,
+                "end": 14.4,
+                "start": 14.34,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.27,
+                "start": 14.85,
+                "word": "language"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.54,
+                "start": 15.42,
+                "word": "of"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.99,
+                "start": 15.54,
+                "word": "much"
+              },
+              {
+                "conf": 0.509452,
+                "end": 16.301272,
+                "start": 15.99,
+                "word": "needs"
+              },
+              {
+                "conf": 0.488114,
+                "end": 16.95,
+                "start": 16.59,
+                "word": "usually"
+              },
+              {
+                "conf": 0.425058,
+                "end": 17.575074,
+                "start": 17.28,
+                "word": "something"
+              },
+              {
+                "conf": 0.326562,
+                "end": 17.94,
+                "start": 17.575074,
+                "word": "conference"
+              },
+              {
+                "conf": 0.74693,
+                "end": 19.11,
+                "start": 18.326979,
+                "word": "differences"
+              }
+            ]
+          },
+          {
+            "start": 20.76,
+            "end": 26.46,
+            "text": "and used to foleo insisted would choose from start back and forty servants",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.935731,
+                "end": 20.936265,
+                "start": 20.76,
+                "word": "and"
+              },
+              {
+                "conf": 0.505484,
+                "end": 21.12,
+                "start": 20.936265,
+                "word": "used"
+              },
+              {
+                "conf": 0.505484,
+                "end": 21.21,
+                "start": 21.12,
+                "word": "to"
+              },
+              {
+                "conf": 0.65821,
+                "end": 22.11,
+                "start": 21.51,
+                "word": "foleo"
+              },
+              {
+                "conf": 0.660144,
+                "end": 23.029568,
+                "start": 22.41,
+                "word": "insisted"
+              },
+              {
+                "conf": 0.738015,
+                "end": 23.16,
+                "start": 23.029568,
+                "word": "would"
+              },
+              {
+                "conf": 0.918482,
+                "end": 23.76,
+                "start": 23.43,
+                "word": "choose"
+              },
+              {
+                "conf": 0.918482,
+                "end": 24.03,
+                "start": 23.79,
+                "word": "from"
+              },
+              {
+                "conf": 0.404901,
+                "end": 24.515076,
+                "start": 24.03,
+                "word": "start"
+              },
+              {
+                "conf": 0.468471,
+                "end": 25.14,
+                "start": 24.795344,
+                "word": "back"
+              },
+              {
+                "conf": 0.6283,
+                "end": 25.676179,
+                "start": 25.59,
+                "word": "and"
+              },
+              {
+                "conf": 0.756047,
+                "end": 26.01,
+                "start": 25.676179,
+                "word": "forty"
+              },
+              {
+                "conf": 0.664212,
+                "end": 26.46,
+                "start": 26.01,
+                "word": "servants"
+              }
+            ]
+          },
+          {
+            "start": 28.32,
+            "end": 29.97,
+            "text": "fab much man",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.260441,
+                "end": 28.74,
+                "start": 28.32,
+                "word": "fab"
+              },
+              {
+                "conf": 0.982001,
+                "end": 29.55,
+                "start": 29.22,
+                "word": "much"
+              },
+              {
+                "conf": 0.996744,
+                "end": 29.97,
+                "start": 29.58,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 5,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 50,
+        "edits": 58,
+        "wer_percent": 85.29411764705883,
+        "substitute": 40,
+        "delete": 18,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "substitute",
+            "reference": "linnell's",
+            "hypothesis": "he"
+          },
+          {
+            "op": "substitute",
+            "reference": "pictures",
+            "hypothesis": "knows"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "transparent"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "was"
+          },
+          {
+            "op": "equal",
+            "reference": "sort",
+            "hypothesis": "sort"
+          },
+          {
+            "op": "equal",
+            "reference": "of",
+            "hypothesis": "of"
+          },
+          {
+            "op": "equal",
+            "reference": "up",
+            "hypothesis": "up"
+          },
+          {
+            "op": "substitute",
+            "reference": "guards",
+            "hypothesis": "to"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "em",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "paintings",
+            "hypothesis": "adam"
+          },
+          {
+            "op": "substitute",
+            "reference": "and",
+            "hypothesis": "it's"
+          },
+          {
+            "op": "substitute",
+            "reference": "mason's",
+            "hypothesis": "unicyclists"
+          },
+          {
+            "op": "substitute",
+            "reference": "exquisite",
+            "hypothesis": "views"
+          },
+          {
+            "op": "substitute",
+            "reference": "idylls",
+            "hypothesis": "of"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "was"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "balanced"
+          },
+          {
+            "op": "equal",
+            "reference": "national",
+            "hypothesis": "national"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "it's"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "jingo",
+            "hypothesis": "book"
+          },
+          {
+            "op": "substitute",
+            "reference": "poem",
+            "hypothesis": "fought"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "for"
+          },
+          {
+            "op": "substitute",
+            "reference": "birket",
+            "hypothesis": "these"
+          },
+          {
+            "op": "substitute",
+            "reference": "foster's",
+            "hypothesis": "known"
+          },
+          {
+            "op": "substitute",
+            "reference": "landscapes",
+            "hypothesis": "speak"
+          },
+          {
+            "op": "substitute",
+            "reference": "smile",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "language"
+          },
+          {
+            "op": "substitute",
+            "reference": "one",
+            "hypothesis": "of"
+          },
+          {
+            "op": "equal",
+            "reference": "much",
+            "hypothesis": "much"
+          },
+          {
+            "op": "delete",
+            "reference": "in",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "the",
+            "hypothesis": "needs"
+          },
+          {
+            "op": "substitute",
+            "reference": "same",
+            "hypothesis": "usually"
+          },
+          {
+            "op": "substitute",
+            "reference": "way",
+            "hypothesis": "something"
+          },
+          {
+            "op": "substitute",
+            "reference": "that",
+            "hypothesis": "conference"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "differences"
+          },
+          {
+            "op": "substitute",
+            "reference": "carker",
+            "hypothesis": "and"
+          },
+          {
+            "op": "equal",
+            "reference": "used",
+            "hypothesis": "used"
+          },
+          {
+            "op": "equal",
+            "reference": "to",
+            "hypothesis": "to"
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "teeth",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "gives",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "sitter",
+            "hypothesis": "foleo"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "insisted"
+          },
+          {
+            "op": "substitute",
+            "reference": "cheerful",
+            "hypothesis": "would"
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "choose"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "from"
+          },
+          {
+            "op": "substitute",
+            "reference": "the",
+            "hypothesis": "start"
+          },
+          {
+            "op": "equal",
+            "reference": "back",
+            "hypothesis": "back"
+          },
+          {
+            "op": "delete",
+            "reference": "before",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "he",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "shampooer",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "and"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "forty"
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "servants"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "fab"
+          },
+          {
+            "op": "substitute",
+            "reference": "next",
+            "hypothesis": "much"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    },
+    {
+      "key": "07-deepfilter-80",
+      "seconds": 11.827999999979511,
+      "raw_text": "what else is sort of uprising adamant a nuisance visit to do this national and even though he's good with asked his landscape one of these monkeys an invasion he can use to to call you insisted it goes on before these years ago you the next man",
+      "application_response": {
+        "text": "what else is sort of uprising adamant a nuisance visit to do this national and even though he's good with asked his landscape one of these monkeys an invasion he can use to to call you insisted it goes on before these years ago you the next man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 5.16,
+            "text": "what else is sort of uprising adamant",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.378753,
+                "end": 1.77,
+                "start": 0.0,
+                "word": "what"
+              },
+              {
+                "conf": 0.982763,
+                "end": 2.16,
+                "start": 1.77,
+                "word": "else"
+              },
+              {
+                "conf": 0.992518,
+                "end": 2.705013,
+                "start": 2.436487,
+                "word": "is"
+              },
+              {
+                "conf": 0.738754,
+                "end": 3.42,
+                "start": 3.12,
+                "word": "sort"
+              },
+              {
+                "conf": 0.782772,
+                "end": 3.66689,
+                "start": 3.549605,
+                "word": "of"
+              },
+              {
+                "conf": 0.533562,
+                "end": 4.74,
+                "start": 3.99,
+                "word": "uprising"
+              },
+              {
+                "conf": 0.274841,
+                "end": 5.16,
+                "start": 4.744018,
+                "word": "adamant"
+              }
+            ]
+          },
+          {
+            "start": 6.45,
+            "end": 8.22,
+            "text": "a nuisance visit to do this",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 6.51,
+                "start": 6.45,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 7.05,
+                "start": 6.51,
+                "word": "nuisance"
+              },
+              {
+                "conf": 1.0,
+                "end": 7.74,
+                "start": 7.41,
+                "word": "visit"
+              },
+              {
+                "conf": 0.874787,
+                "end": 7.92,
+                "start": 7.77,
+                "word": "to"
+              },
+              {
+                "conf": 0.742288,
+                "end": 8.04,
+                "start": 7.92,
+                "word": "do"
+              },
+              {
+                "conf": 0.742288,
+                "end": 8.22,
+                "start": 8.04,
+                "word": "this"
+              }
+            ]
+          },
+          {
+            "start": 9.03,
+            "end": 10.35,
+            "text": "national and even though",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.794255,
+                "end": 9.57,
+                "start": 9.03,
+                "word": "national"
+              },
+              {
+                "conf": 0.38086,
+                "end": 9.75,
+                "start": 9.57,
+                "word": "and"
+              },
+              {
+                "conf": 0.415005,
+                "end": 10.172094,
+                "start": 9.9,
+                "word": "even"
+              },
+              {
+                "conf": 0.341727,
+                "end": 10.35,
+                "start": 10.172094,
+                "word": "though"
+              }
+            ]
+          },
+          {
+            "start": 10.56,
+            "end": 14.28,
+            "text": "he's good with asked his landscape",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.283608,
+                "end": 12.66,
+                "start": 10.56,
+                "word": "he's"
+              },
+              {
+                "conf": 0.466995,
+                "end": 12.804794,
+                "start": 12.66,
+                "word": "good"
+              },
+              {
+                "conf": 0.939637,
+                "end": 13.05,
+                "start": 12.804794,
+                "word": "with"
+              },
+              {
+                "conf": 0.543665,
+                "end": 13.5,
+                "start": 13.2,
+                "word": "asked"
+              },
+              {
+                "conf": 0.663807,
+                "end": 13.68,
+                "start": 13.5,
+                "word": "his"
+              },
+              {
+                "conf": 0.494726,
+                "end": 14.28,
+                "start": 13.68164,
+                "word": "landscape"
+              }
+            ]
+          },
+          {
+            "start": 15.12,
+            "end": 16.92,
+            "text": "one of these monkeys an invasion",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.432799,
+                "end": 15.24,
+                "start": 15.12,
+                "word": "one"
+              },
+              {
+                "conf": 0.472098,
+                "end": 15.504064,
+                "start": 15.42,
+                "word": "of"
+              },
+              {
+                "conf": 0.546668,
+                "end": 15.658608,
+                "start": 15.504064,
+                "word": "these"
+              },
+              {
+                "conf": 0.720925,
+                "end": 16.26,
+                "start": 15.658608,
+                "word": "monkeys"
+              },
+              {
+                "conf": 0.649576,
+                "end": 16.38,
+                "start": 16.26,
+                "word": "an"
+              },
+              {
+                "conf": 0.784403,
+                "end": 16.92,
+                "start": 16.385156,
+                "word": "invasion"
+              }
+            ]
+          },
+          {
+            "start": 19.23,
+            "end": 24.48,
+            "text": "he can use to to call you insisted it goes on",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.679707,
+                "end": 19.38,
+                "start": 19.23,
+                "word": "he"
+              },
+              {
+                "conf": 0.97188,
+                "end": 20.91,
+                "start": 20.73,
+                "word": "can"
+              },
+              {
+                "conf": 0.818492,
+                "end": 21.090198,
+                "start": 20.91,
+                "word": "use"
+              },
+              {
+                "conf": 0.553135,
+                "end": 21.205203,
+                "start": 21.090198,
+                "word": "to"
+              },
+              {
+                "conf": 0.494817,
+                "end": 21.454741,
+                "start": 21.205203,
+                "word": "to"
+              },
+              {
+                "conf": 0.727321,
+                "end": 21.81,
+                "start": 21.496384,
+                "word": "call"
+              },
+              {
+                "conf": 0.985297,
+                "end": 22.05,
+                "start": 21.811271,
+                "word": "you"
+              },
+              {
+                "conf": 1.0,
+                "end": 23.01379,
+                "start": 22.41,
+                "word": "insisted"
+              },
+              {
+                "conf": 0.870418,
+                "end": 23.16,
+                "start": 23.01379,
+                "word": "it"
+              },
+              {
+                "conf": 0.787417,
+                "end": 24.15,
+                "start": 23.82,
+                "word": "goes"
+              },
+              {
+                "conf": 1.0,
+                "end": 24.48,
+                "start": 24.18,
+                "word": "on"
+              }
+            ]
+          },
+          {
+            "start": 25.59,
+            "end": 26.85,
+            "text": "before these years ago",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 0.64069,
+                "end": 25.86,
+                "start": 25.59,
+                "word": "before"
+              },
+              {
+                "conf": 0.714485,
+                "end": 26.1,
+                "start": 25.86,
+                "word": "these"
+              },
+              {
+                "conf": 0.637292,
+                "end": 26.43,
+                "start": 26.1,
+                "word": "years"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.85,
+                "start": 26.55,
+                "word": "ago"
+              }
+            ]
+          },
+          {
+            "start": 27.36,
+            "end": 27.66,
+            "text": "you",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.30666,
+                "end": 27.66,
+                "start": 27.36,
+                "word": "you"
+              }
+            ]
+          },
+          {
+            "start": 28.56,
+            "end": 29.94,
+            "text": "the next man",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.537289,
+                "end": 28.65,
+                "start": 28.56,
+                "word": "the"
+              },
+              {
+                "conf": 0.919089,
+                "end": 29.54889,
+                "start": 29.22,
+                "word": "next"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.94,
+                "start": 29.54889,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 7,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 48,
+        "edits": 59,
+        "wer_percent": 86.76470588235294,
+        "substitute": 39,
+        "delete": 20,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "delete",
+            "reference": "linnell's",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "pictures",
+            "hypothesis": "what"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "else"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "is"
+          },
+          {
+            "op": "equal",
+            "reference": "sort",
+            "hypothesis": "sort"
+          },
+          {
+            "op": "equal",
+            "reference": "of",
+            "hypothesis": "of"
+          },
+          {
+            "op": "delete",
+            "reference": "up",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "guards",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "at",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "em",
+            "hypothesis": "uprising"
+          },
+          {
+            "op": "substitute",
+            "reference": "paintings",
+            "hypothesis": "adamant"
+          },
+          {
+            "op": "substitute",
+            "reference": "and",
+            "hypothesis": "a"
+          },
+          {
+            "op": "substitute",
+            "reference": "mason's",
+            "hypothesis": "nuisance"
+          },
+          {
+            "op": "substitute",
+            "reference": "exquisite",
+            "hypothesis": "visit"
+          },
+          {
+            "op": "substitute",
+            "reference": "idylls",
+            "hypothesis": "to"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "do"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "this"
+          },
+          {
+            "op": "equal",
+            "reference": "national",
+            "hypothesis": "national"
+          },
+          {
+            "op": "delete",
+            "reference": "as",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "and"
+          },
+          {
+            "op": "substitute",
+            "reference": "jingo",
+            "hypothesis": "even"
+          },
+          {
+            "op": "substitute",
+            "reference": "poem",
+            "hypothesis": "though"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "he's"
+          },
+          {
+            "op": "substitute",
+            "reference": "birket",
+            "hypothesis": "good"
+          },
+          {
+            "op": "substitute",
+            "reference": "foster's",
+            "hypothesis": "with"
+          },
+          {
+            "op": "substitute",
+            "reference": "landscapes",
+            "hypothesis": "asked"
+          },
+          {
+            "op": "substitute",
+            "reference": "smile",
+            "hypothesis": "his"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "landscape"
+          },
+          {
+            "op": "equal",
+            "reference": "one",
+            "hypothesis": "one"
+          },
+          {
+            "op": "delete",
+            "reference": "much",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "of"
+          },
+          {
+            "op": "substitute",
+            "reference": "the",
+            "hypothesis": "these"
+          },
+          {
+            "op": "substitute",
+            "reference": "same",
+            "hypothesis": "monkeys"
+          },
+          {
+            "op": "substitute",
+            "reference": "way",
+            "hypothesis": "an"
+          },
+          {
+            "op": "substitute",
+            "reference": "that",
+            "hypothesis": "invasion"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "he"
+          },
+          {
+            "op": "substitute",
+            "reference": "carker",
+            "hypothesis": "can"
+          },
+          {
+            "op": "substitute",
+            "reference": "used",
+            "hypothesis": "use"
+          },
+          {
+            "op": "equal",
+            "reference": "to",
+            "hypothesis": "to"
+          },
+          {
+            "op": "delete",
+            "reference": "flash",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "teeth",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "and",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "gives",
+            "hypothesis": "to"
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "call"
+          },
+          {
+            "op": "substitute",
+            "reference": "sitter",
+            "hypothesis": "you"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "insisted"
+          },
+          {
+            "op": "substitute",
+            "reference": "cheerful",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "goes"
+          },
+          {
+            "op": "equal",
+            "reference": "on",
+            "hypothesis": "on"
+          },
+          {
+            "op": "delete",
+            "reference": "the",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "back",
+            "hypothesis": ""
+          },
+          {
+            "op": "equal",
+            "reference": "before",
+            "hypothesis": "before"
+          },
+          {
+            "op": "delete",
+            "reference": "he",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "says",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "like",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "shampooer",
+            "hypothesis": "these"
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "years"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "ago"
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "you"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "the"
+          },
+          {
+            "op": "equal",
+            "reference": "next",
+            "hypothesis": "next"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    },
+    {
+      "key": "08-deepfilter-100",
+      "seconds": 10.5,
+      "raw_text": "he knows thing as far as snorted up garden adamant intense emotions schools have begun it's allies much know have been on on it mr bush fosters lanes to spend a lot of the much insulin vision the floods and mr june fabio insisted it to treat nice it bobby series of them into believing that next man",
+      "application_response": {
+        "text": "he knows thing as far as snorted up garden adamant intense emotions schools have begun it's allies much know have been on on it mr bush fosters lanes to spend a lot of the much insulin vision the floods and mr june fabio insisted it to treat nice it bobby series of them into believing that next man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.56,
+            "end": 10.86,
+            "text": "he knows thing as far as snorted up garden adamant intense emotions schools have begun it's allies much know have been on on it",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 1.71,
+                "start": 1.56,
+                "word": "he"
+              },
+              {
+                "conf": 1.0,
+                "end": 2.19,
+                "start": 1.71,
+                "word": "knows"
+              },
+              {
+                "conf": 0.423392,
+                "end": 2.55,
+                "start": 2.34,
+                "word": "thing"
+              },
+              {
+                "conf": 0.535159,
+                "end": 2.73,
+                "start": 2.55,
+                "word": "as"
+              },
+              {
+                "conf": 0.535159,
+                "end": 3.06,
+                "start": 2.79,
+                "word": "far"
+              },
+              {
+                "conf": 0.535159,
+                "end": 3.186232,
+                "start": 3.06,
+                "word": "as"
+              },
+              {
+                "conf": 0.642054,
+                "end": 3.51,
+                "start": 3.186232,
+                "word": "snorted"
+              },
+              {
+                "conf": 0.797708,
+                "end": 4.2,
+                "start": 3.99,
+                "word": "up"
+              },
+              {
+                "conf": 0.685057,
+                "end": 4.74,
+                "start": 4.200478,
+                "word": "garden"
+              },
+              {
+                "conf": 0.529146,
+                "end": 5.19,
+                "start": 4.74,
+                "word": "adamant"
+              },
+              {
+                "conf": 1.0,
+                "end": 5.97,
+                "start": 5.43,
+                "word": "intense"
+              },
+              {
+                "conf": 1.0,
+                "end": 7.088909,
+                "start": 6.45,
+                "word": "emotions"
+              },
+              {
+                "conf": 0.50886,
+                "end": 7.62,
+                "start": 7.186582,
+                "word": "schools"
+              },
+              {
+                "conf": 0.50886,
+                "end": 7.74,
+                "start": 7.62,
+                "word": "have"
+              },
+              {
+                "conf": 0.50886,
+                "end": 8.066505,
+                "start": 7.74,
+                "word": "begun"
+              },
+              {
+                "conf": 0.927623,
+                "end": 8.242587,
+                "start": 8.07,
+                "word": "it's"
+              },
+              {
+                "conf": 0.658833,
+                "end": 8.85,
+                "start": 8.31,
+                "word": "allies"
+              },
+              {
+                "conf": 0.718326,
+                "end": 9.293557,
+                "start": 9.0,
+                "word": "much"
+              },
+              {
+                "conf": 0.356204,
+                "end": 9.57,
+                "start": 9.3,
+                "word": "know"
+              },
+              {
+                "conf": 0.548135,
+                "end": 9.81,
+                "start": 9.576443,
+                "word": "have"
+              },
+              {
+                "conf": 0.557597,
+                "end": 10.127437,
+                "start": 9.87,
+                "word": "been"
+              },
+              {
+                "conf": 0.437817,
+                "end": 10.41,
+                "start": 10.2,
+                "word": "on"
+              },
+              {
+                "conf": 1.0,
+                "end": 10.65,
+                "start": 10.47,
+                "word": "on"
+              },
+              {
+                "conf": 1.0,
+                "end": 10.86,
+                "start": 10.65,
+                "word": "it"
+              }
+            ]
+          },
+          {
+            "start": 12.51,
+            "end": 16.92,
+            "text": "mr bush fosters lanes to spend a lot of the much insulin vision",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.880338,
+                "end": 12.78,
+                "start": 12.51,
+                "word": "mr"
+              },
+              {
+                "conf": 0.853718,
+                "end": 13.02,
+                "start": 12.78,
+                "word": "bush"
+              },
+              {
+                "conf": 0.636995,
+                "end": 13.68,
+                "start": 13.036825,
+                "word": "fosters"
+              },
+              {
+                "conf": 0.314521,
+                "end": 14.07,
+                "start": 13.688113,
+                "word": "lanes"
+              },
+              {
+                "conf": 0.757945,
+                "end": 14.31,
+                "start": 14.07,
+                "word": "to"
+              },
+              {
+                "conf": 0.893841,
+                "end": 14.97,
+                "start": 14.49,
+                "word": "spend"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.03,
+                "start": 14.97,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.27,
+                "start": 15.03,
+                "word": "lot"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.51286,
+                "start": 15.39,
+                "word": "of"
+              },
+              {
+                "conf": 0.770199,
+                "end": 15.6,
+                "start": 15.51286,
+                "word": "the"
+              },
+              {
+                "conf": 0.869509,
+                "end": 15.96,
+                "start": 15.606854,
+                "word": "much"
+              },
+              {
+                "conf": 0.415195,
+                "end": 16.493771,
+                "start": 15.96,
+                "word": "insulin"
+              },
+              {
+                "conf": 0.622279,
+                "end": 16.92,
+                "start": 16.55207,
+                "word": "vision"
+              }
+            ]
+          },
+          {
+            "start": 18.33,
+            "end": 18.87,
+            "text": "the floods",
+            "candidate_text": "",
+            "needs_review": false,
+            "review_reasons": [],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 18.45,
+                "start": 18.33,
+                "word": "the"
+              },
+              {
+                "conf": 0.947089,
+                "end": 18.87,
+                "start": 18.45,
+                "word": "floods"
+              }
+            ]
+          },
+          {
+            "start": 20.76,
+            "end": 24.51,
+            "text": "and mr june fabio insisted it to treat nice it",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 20.91,
+                "start": 20.76,
+                "word": "and"
+              },
+              {
+                "conf": 0.622084,
+                "end": 21.18,
+                "start": 20.91,
+                "word": "mr"
+              },
+              {
+                "conf": 0.929016,
+                "end": 21.51,
+                "start": 21.18,
+                "word": "june"
+              },
+              {
+                "conf": 0.474979,
+                "end": 22.08,
+                "start": 21.51,
+                "word": "fabio"
+              },
+              {
+                "conf": 0.426396,
+                "end": 23.006744,
+                "start": 22.41,
+                "word": "insisted"
+              },
+              {
+                "conf": 0.242056,
+                "end": 23.200988,
+                "start": 23.01,
+                "word": "it"
+              },
+              {
+                "conf": 0.31352,
+                "end": 23.466793,
+                "start": 23.324253,
+                "word": "to"
+              },
+              {
+                "conf": 0.468496,
+                "end": 23.82,
+                "start": 23.466793,
+                "word": "treat"
+              },
+              {
+                "conf": 0.829331,
+                "end": 24.150238,
+                "start": 23.820344,
+                "word": "nice"
+              },
+              {
+                "conf": 0.351926,
+                "end": 24.51,
+                "start": 24.39,
+                "word": "it"
+              }
+            ]
+          },
+          {
+            "start": 25.59,
+            "end": 29.94,
+            "text": "bobby series of them into believing that next man",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 26.01,
+                "start": 25.59,
+                "word": "bobby"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.46,
+                "start": 26.01,
+                "word": "series"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.67,
+                "start": 26.55,
+                "word": "of"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.91,
+                "start": 26.67,
+                "word": "them"
+              },
+              {
+                "conf": 0.302903,
+                "end": 27.3,
+                "start": 27.03,
+                "word": "into"
+              },
+              {
+                "conf": 0.302903,
+                "end": 27.87,
+                "start": 27.3,
+                "word": "believing"
+              },
+              {
+                "conf": 0.51249,
+                "end": 28.74,
+                "start": 28.35,
+                "word": "that"
+              },
+              {
+                "conf": 0.918561,
+                "end": 29.55,
+                "start": 29.190932,
+                "word": "next"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.94,
+                "start": 29.55,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 4,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 58,
+        "edits": 62,
+        "wer_percent": 91.17647058823529,
+        "substitute": 50,
+        "delete": 11,
+        "insert": 1,
+        "alignment": [
+          {
+            "op": "insert",
+            "reference": "",
+            "hypothesis": "he"
+          },
+          {
+            "op": "substitute",
+            "reference": "linnell's",
+            "hypothesis": "knows"
+          },
+          {
+            "op": "substitute",
+            "reference": "pictures",
+            "hypothesis": "thing"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "as"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "far"
+          },
+          {
+            "op": "substitute",
+            "reference": "sort",
+            "hypothesis": "as"
+          },
+          {
+            "op": "substitute",
+            "reference": "of",
+            "hypothesis": "snorted"
+          },
+          {
+            "op": "equal",
+            "reference": "up",
+            "hypothesis": "up"
+          },
+          {
+            "op": "substitute",
+            "reference": "guards",
+            "hypothesis": "garden"
+          },
+          {
+            "op": "substitute",
+            "reference": "and",
+            "hypothesis": "adamant"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "intense"
+          },
+          {
+            "op": "substitute",
+            "reference": "em",
+            "hypothesis": "emotions"
+          },
+          {
+            "op": "substitute",
+            "reference": "paintings",
+            "hypothesis": "schools"
+          },
+          {
+            "op": "substitute",
+            "reference": "and",
+            "hypothesis": "have"
+          },
+          {
+            "op": "substitute",
+            "reference": "mason's",
+            "hypothesis": "begun"
+          },
+          {
+            "op": "substitute",
+            "reference": "exquisite",
+            "hypothesis": "it's"
+          },
+          {
+            "op": "substitute",
+            "reference": "idylls",
+            "hypothesis": "allies"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "much"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "know"
+          },
+          {
+            "op": "substitute",
+            "reference": "national",
+            "hypothesis": "have"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "been"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "on"
+          },
+          {
+            "op": "substitute",
+            "reference": "jingo",
+            "hypothesis": "on"
+          },
+          {
+            "op": "substitute",
+            "reference": "poem",
+            "hypothesis": "it"
+          },
+          {
+            "op": "equal",
+            "reference": "mister",
+            "hypothesis": "mister"
+          },
+          {
+            "op": "substitute",
+            "reference": "birket",
+            "hypothesis": "bush"
+          },
+          {
+            "op": "substitute",
+            "reference": "foster's",
+            "hypothesis": "fosters"
+          },
+          {
+            "op": "substitute",
+            "reference": "landscapes",
+            "hypothesis": "lanes"
+          },
+          {
+            "op": "substitute",
+            "reference": "smile",
+            "hypothesis": "to"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "spend"
+          },
+          {
+            "op": "substitute",
+            "reference": "one",
+            "hypothesis": "a"
+          },
+          {
+            "op": "substitute",
+            "reference": "much",
+            "hypothesis": "lot"
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "of"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "delete",
+            "reference": "same",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "way",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "that",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "mister",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "carker",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "used",
+            "hypothesis": "much"
+          },
+          {
+            "op": "substitute",
+            "reference": "to",
+            "hypothesis": "insulin"
+          },
+          {
+            "op": "substitute",
+            "reference": "flash",
+            "hypothesis": "vision"
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "teeth",
+            "hypothesis": "floods"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "equal",
+            "reference": "mister",
+            "hypothesis": "mister"
+          },
+          {
+            "op": "delete",
+            "reference": "john",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "collier",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "gives",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "his",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "sitter",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "a",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "cheerful",
+            "hypothesis": "june"
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "fabio"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "insisted"
+          },
+          {
+            "op": "substitute",
+            "reference": "the",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "back",
+            "hypothesis": "to"
+          },
+          {
+            "op": "substitute",
+            "reference": "before",
+            "hypothesis": "treat"
+          },
+          {
+            "op": "substitute",
+            "reference": "he",
+            "hypothesis": "nice"
+          },
+          {
+            "op": "substitute",
+            "reference": "says",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "like",
+            "hypothesis": "bobby"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "series"
+          },
+          {
+            "op": "substitute",
+            "reference": "shampooer",
+            "hypothesis": "of"
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "them"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "into"
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "believing"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "that"
+          },
+          {
+            "op": "equal",
+            "reference": "next",
+            "hypothesis": "next"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    },
+    {
+      "key": "09-chain",
+      "seconds": 10.094000000040978,
+      "raw_text": "he knows if thing is not was snorted up garden adamant infants and munitions schism between it's always nice know ever been long on it mr bush fosters name's the snow know what i mean much to it's who smoke in the fives it's and usually june already have insisted it and three points or it he probably series of them be the next man",
+      "application_response": {
+        "text": "he knows if thing is not was snorted up garden adamant infants and munitions schism between it's always nice know ever been long on it mr bush fosters name's the snow know what i mean much to it's who smoke in the fives it's and usually june already have insisted it and three points or it he probably series of them be the next man",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.56,
+            "end": 5.97,
+            "text": "he knows if thing is not was snorted up garden adamant infants",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 1.71,
+                "start": 1.56,
+                "word": "he"
+              },
+              {
+                "conf": 1.0,
+                "end": 2.19,
+                "start": 1.71,
+                "word": "knows"
+              },
+              {
+                "conf": 0.410777,
+                "end": 2.378382,
+                "start": 2.25,
+                "word": "if"
+              },
+              {
+                "conf": 0.329326,
+                "end": 2.55,
+                "start": 2.378382,
+                "word": "thing"
+              },
+              {
+                "conf": 0.464703,
+                "end": 2.73,
+                "start": 2.55,
+                "word": "is"
+              },
+              {
+                "conf": 0.796053,
+                "end": 3.062496,
+                "start": 2.801605,
+                "word": "not"
+              },
+              {
+                "conf": 0.497843,
+                "end": 3.189291,
+                "start": 3.062496,
+                "word": "was"
+              },
+              {
+                "conf": 0.379563,
+                "end": 3.51,
+                "start": 3.189291,
+                "word": "snorted"
+              },
+              {
+                "conf": 0.971292,
+                "end": 4.2,
+                "start": 3.99,
+                "word": "up"
+              },
+              {
+                "conf": 0.971292,
+                "end": 4.74,
+                "start": 4.2,
+                "word": "garden"
+              },
+              {
+                "conf": 0.473122,
+                "end": 5.19,
+                "start": 4.74,
+                "word": "adamant"
+              },
+              {
+                "conf": 0.410546,
+                "end": 5.97,
+                "start": 5.43,
+                "word": "infants"
+              }
+            ]
+          },
+          {
+            "start": 6.48,
+            "end": 10.77,
+            "text": "and munitions schism between it's always nice know ever been long on it",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.501368,
+                "end": 6.567517,
+                "start": 6.48,
+                "word": "and"
+              },
+              {
+                "conf": 0.714085,
+                "end": 7.11,
+                "start": 6.567517,
+                "word": "munitions"
+              },
+              {
+                "conf": 1.0,
+                "end": 7.74,
+                "start": 7.17,
+                "word": "schism"
+              },
+              {
+                "conf": 1.0,
+                "end": 8.07,
+                "start": 7.77,
+                "word": "between"
+              },
+              {
+                "conf": 1.0,
+                "end": 8.25,
+                "start": 8.07,
+                "word": "it's"
+              },
+              {
+                "conf": 1.0,
+                "end": 8.85,
+                "start": 8.31,
+                "word": "always"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.3,
+                "start": 9.0,
+                "word": "nice"
+              },
+              {
+                "conf": 0.532776,
+                "end": 9.57,
+                "start": 9.3,
+                "word": "know"
+              },
+              {
+                "conf": 0.992194,
+                "end": 9.84,
+                "start": 9.6,
+                "word": "ever"
+              },
+              {
+                "conf": 0.992194,
+                "end": 10.114117,
+                "start": 9.84,
+                "word": "been"
+              },
+              {
+                "conf": 0.750935,
+                "end": 10.41,
+                "start": 10.114117,
+                "word": "long"
+              },
+              {
+                "conf": 0.553653,
+                "end": 10.65,
+                "start": 10.5,
+                "word": "on"
+              },
+              {
+                "conf": 0.553653,
+                "end": 10.77,
+                "start": 10.65,
+                "word": "it"
+              }
+            ]
+          },
+          {
+            "start": 12.51,
+            "end": 19.74,
+            "text": "mr bush fosters name's the snow know what i mean much to it's who smoke in the fives it's",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.85811,
+                "end": 12.78,
+                "start": 12.51,
+                "word": "mr"
+              },
+              {
+                "conf": 0.754467,
+                "end": 13.02,
+                "start": 12.78,
+                "word": "bush"
+              },
+              {
+                "conf": 0.449693,
+                "end": 13.68,
+                "start": 13.132634,
+                "word": "fosters"
+              },
+              {
+                "conf": 0.45012,
+                "end": 14.07,
+                "start": 13.68,
+                "word": "name's"
+              },
+              {
+                "conf": 0.425843,
+                "end": 14.28,
+                "start": 14.07,
+                "word": "the"
+              },
+              {
+                "conf": 0.636061,
+                "end": 14.949138,
+                "start": 14.49,
+                "word": "snow"
+              },
+              {
+                "conf": 0.649812,
+                "end": 15.06,
+                "start": 14.949138,
+                "word": "know"
+              },
+              {
+                "conf": 0.948926,
+                "end": 15.27,
+                "start": 15.06,
+                "word": "what"
+              },
+              {
+                "conf": 0.744697,
+                "end": 15.48,
+                "start": 15.39,
+                "word": "i"
+              },
+              {
+                "conf": 0.744697,
+                "end": 15.683906,
+                "start": 15.48,
+                "word": "mean"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.96,
+                "start": 15.683906,
+                "word": "much"
+              },
+              {
+                "conf": 0.462645,
+                "end": 16.05316,
+                "start": 15.96,
+                "word": "to"
+              },
+              {
+                "conf": 0.26037,
+                "end": 16.36693,
+                "start": 16.13792,
+                "word": "it's"
+              },
+              {
+                "conf": 0.314961,
+                "end": 17.07,
+                "start": 16.938842,
+                "word": "who"
+              },
+              {
+                "conf": 0.407144,
+                "end": 17.58,
+                "start": 17.28,
+                "word": "smoke"
+              },
+              {
+                "conf": 0.553002,
+                "end": 17.759209,
+                "start": 17.581132,
+                "word": "in"
+              },
+              {
+                "conf": 0.780095,
+                "end": 18.45,
+                "start": 18.33,
+                "word": "the"
+              },
+              {
+                "conf": 0.447009,
+                "end": 18.87,
+                "start": 18.45,
+                "word": "fives"
+              },
+              {
+                "conf": 0.44845,
+                "end": 19.74,
+                "start": 19.36782,
+                "word": "it's"
+              }
+            ]
+          },
+          {
+            "start": 20.76,
+            "end": 24.51,
+            "text": "and usually june already have insisted it and three points or it",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.93076,
+                "end": 20.94,
+                "start": 20.76,
+                "word": "and"
+              },
+              {
+                "conf": 0.93076,
+                "end": 21.21,
+                "start": 20.94,
+                "word": "usually"
+              },
+              {
+                "conf": 0.507793,
+                "end": 21.51,
+                "start": 21.21,
+                "word": "june"
+              },
+              {
+                "conf": 1.0,
+                "end": 21.931725,
+                "start": 21.57,
+                "word": "already"
+              },
+              {
+                "conf": 0.81166,
+                "end": 22.02,
+                "start": 21.931725,
+                "word": "have"
+              },
+              {
+                "conf": 0.724696,
+                "end": 23.015717,
+                "start": 22.41,
+                "word": "insisted"
+              },
+              {
+                "conf": 0.337788,
+                "end": 23.13,
+                "start": 23.015717,
+                "word": "it"
+              },
+              {
+                "conf": 1.0,
+                "end": 23.37,
+                "start": 23.22,
+                "word": "and"
+              },
+              {
+                "conf": 0.680866,
+                "end": 23.776736,
+                "start": 23.37,
+                "word": "three"
+              },
+              {
+                "conf": 0.360896,
+                "end": 24.15,
+                "start": 23.79,
+                "word": "points"
+              },
+              {
+                "conf": 0.34395,
+                "end": 24.391974,
+                "start": 24.21,
+                "word": "or"
+              },
+              {
+                "conf": 0.343683,
+                "end": 24.51,
+                "start": 24.391974,
+                "word": "it"
+              }
+            ]
+          },
+          {
+            "start": 25.56,
+            "end": 29.94,
+            "text": "he probably series of them be the next man",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.481907,
+                "end": 25.650743,
+                "start": 25.56,
+                "word": "he"
+              },
+              {
+                "conf": 0.466942,
+                "end": 26.01,
+                "start": 25.650743,
+                "word": "probably"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.46,
+                "start": 26.01,
+                "word": "series"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.67,
+                "start": 26.55,
+                "word": "of"
+              },
+              {
+                "conf": 1.0,
+                "end": 26.91,
+                "start": 26.67,
+                "word": "them"
+              },
+              {
+                "conf": 0.326613,
+                "end": 27.51,
+                "start": 27.33,
+                "word": "be"
+              },
+              {
+                "conf": 0.737427,
+                "end": 28.68,
+                "start": 28.35,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.55,
+                "start": 29.19,
+                "word": "next"
+              },
+              {
+                "conf": 1.0,
+                "end": 29.94,
+                "start": 29.55,
+                "word": "man"
+              }
+            ]
+          }
+        ],
+        "review_count": 5,
+        "backend": "vosk"
+      },
+      "score": {
+        "reference_words": 68,
+        "hypothesis_words": 65,
+        "edits": 63,
+        "wer_percent": 92.6470588235294,
+        "substitute": 60,
+        "delete": 3,
+        "insert": 0,
+        "alignment": [
+          {
+            "op": "substitute",
+            "reference": "linnell's",
+            "hypothesis": "he"
+          },
+          {
+            "op": "substitute",
+            "reference": "pictures",
+            "hypothesis": "knows"
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "if"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "thing"
+          },
+          {
+            "op": "substitute",
+            "reference": "sort",
+            "hypothesis": "is"
+          },
+          {
+            "op": "substitute",
+            "reference": "of",
+            "hypothesis": "not"
+          },
+          {
+            "op": "substitute",
+            "reference": "up",
+            "hypothesis": "was"
+          },
+          {
+            "op": "substitute",
+            "reference": "guards",
+            "hypothesis": "snorted"
+          },
+          {
+            "op": "substitute",
+            "reference": "and",
+            "hypothesis": "up"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "garden"
+          },
+          {
+            "op": "substitute",
+            "reference": "em",
+            "hypothesis": "adamant"
+          },
+          {
+            "op": "substitute",
+            "reference": "paintings",
+            "hypothesis": "infants"
+          },
+          {
+            "op": "equal",
+            "reference": "and",
+            "hypothesis": "and"
+          },
+          {
+            "op": "delete",
+            "reference": "mason's",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "exquisite",
+            "hypothesis": ""
+          },
+          {
+            "op": "delete",
+            "reference": "idylls",
+            "hypothesis": ""
+          },
+          {
+            "op": "substitute",
+            "reference": "are",
+            "hypothesis": "munitions"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "schism"
+          },
+          {
+            "op": "substitute",
+            "reference": "national",
+            "hypothesis": "between"
+          },
+          {
+            "op": "substitute",
+            "reference": "as",
+            "hypothesis": "it's"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "always"
+          },
+          {
+            "op": "substitute",
+            "reference": "jingo",
+            "hypothesis": "nice"
+          },
+          {
+            "op": "substitute",
+            "reference": "poem",
+            "hypothesis": "know"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "ever"
+          },
+          {
+            "op": "substitute",
+            "reference": "birket",
+            "hypothesis": "been"
+          },
+          {
+            "op": "substitute",
+            "reference": "foster's",
+            "hypothesis": "long"
+          },
+          {
+            "op": "substitute",
+            "reference": "landscapes",
+            "hypothesis": "on"
+          },
+          {
+            "op": "substitute",
+            "reference": "smile",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "at",
+            "hypothesis": "mister"
+          },
+          {
+            "op": "substitute",
+            "reference": "one",
+            "hypothesis": "bush"
+          },
+          {
+            "op": "substitute",
+            "reference": "much",
+            "hypothesis": "fosters"
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "name's"
+          },
+          {
+            "op": "equal",
+            "reference": "the",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "same",
+            "hypothesis": "snow"
+          },
+          {
+            "op": "substitute",
+            "reference": "way",
+            "hypothesis": "know"
+          },
+          {
+            "op": "substitute",
+            "reference": "that",
+            "hypothesis": "what"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "i"
+          },
+          {
+            "op": "substitute",
+            "reference": "carker",
+            "hypothesis": "mean"
+          },
+          {
+            "op": "substitute",
+            "reference": "used",
+            "hypothesis": "much"
+          },
+          {
+            "op": "equal",
+            "reference": "to",
+            "hypothesis": "to"
+          },
+          {
+            "op": "substitute",
+            "reference": "flash",
+            "hypothesis": "it's"
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "who"
+          },
+          {
+            "op": "substitute",
+            "reference": "teeth",
+            "hypothesis": "smoke"
+          },
+          {
+            "op": "substitute",
+            "reference": "and",
+            "hypothesis": "in"
+          },
+          {
+            "op": "substitute",
+            "reference": "mister",
+            "hypothesis": "the"
+          },
+          {
+            "op": "substitute",
+            "reference": "john",
+            "hypothesis": "fives"
+          },
+          {
+            "op": "substitute",
+            "reference": "collier",
+            "hypothesis": "it's"
+          },
+          {
+            "op": "substitute",
+            "reference": "gives",
+            "hypothesis": "and"
+          },
+          {
+            "op": "substitute",
+            "reference": "his",
+            "hypothesis": "usually"
+          },
+          {
+            "op": "substitute",
+            "reference": "sitter",
+            "hypothesis": "june"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "already"
+          },
+          {
+            "op": "substitute",
+            "reference": "cheerful",
+            "hypothesis": "have"
+          },
+          {
+            "op": "substitute",
+            "reference": "slap",
+            "hypothesis": "insisted"
+          },
+          {
+            "op": "substitute",
+            "reference": "on",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "the",
+            "hypothesis": "and"
+          },
+          {
+            "op": "substitute",
+            "reference": "back",
+            "hypothesis": "three"
+          },
+          {
+            "op": "substitute",
+            "reference": "before",
+            "hypothesis": "points"
+          },
+          {
+            "op": "substitute",
+            "reference": "he",
+            "hypothesis": "or"
+          },
+          {
+            "op": "substitute",
+            "reference": "says",
+            "hypothesis": "it"
+          },
+          {
+            "op": "substitute",
+            "reference": "like",
+            "hypothesis": "he"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "probably"
+          },
+          {
+            "op": "substitute",
+            "reference": "shampooer",
+            "hypothesis": "series"
+          },
+          {
+            "op": "substitute",
+            "reference": "in",
+            "hypothesis": "of"
+          },
+          {
+            "op": "substitute",
+            "reference": "a",
+            "hypothesis": "them"
+          },
+          {
+            "op": "substitute",
+            "reference": "turkish",
+            "hypothesis": "be"
+          },
+          {
+            "op": "substitute",
+            "reference": "bath",
+            "hypothesis": "the"
+          },
+          {
+            "op": "equal",
+            "reference": "next",
+            "hypothesis": "next"
+          },
+          {
+            "op": "equal",
+            "reference": "man",
+            "hypothesis": "man"
+          }
+        ]
+      }
+    }
+  ],
+  "batch_smoke": {
+    "regions": [
+      {
+        "index": 0,
+        "start": 1.0,
+        "end": 11.0,
+        "completed": 1,
+        "total": 2,
+        "text": "the nils pictures are sort of up guards and adam paintings and masons exquisite it'll of or us national as a jingle poem",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 1.54,
+            "end": 10.9,
+            "text": "the nils pictures are sort of up guards and adam paintings and masons exquisite it'll of or us national as a jingle poem",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 1.0,
+                "end": 1.72,
+                "start": 1.54,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 2.17,
+                "start": 1.72,
+                "word": "nils"
+              },
+              {
+                "conf": 1.0,
+                "end": 2.71,
+                "start": 2.17,
+                "word": "pictures"
+              },
+              {
+                "conf": 0.671475,
+                "end": 3.13,
+                "start": 2.8,
+                "word": "are"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.4,
+                "start": 3.13,
+                "word": "sort"
+              },
+              {
+                "conf": 1.0,
+                "end": 3.55,
+                "start": 3.4,
+                "word": "of"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.21,
+                "start": 4.0,
+                "word": "up"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.63,
+                "start": 4.21,
+                "word": "guards"
+              },
+              {
+                "conf": 1.0,
+                "end": 4.75,
+                "start": 4.63,
+                "word": "and"
+              },
+              {
+                "conf": 1.0,
+                "end": 5.17,
+                "start": 4.75,
+                "word": "adam"
+              },
+              {
+                "conf": 1.0,
+                "end": 5.98,
+                "start": 5.35,
+                "word": "paintings"
+              },
+              {
+                "conf": 1.0,
+                "end": 6.55,
+                "start": 6.4,
+                "word": "and"
+              },
+              {
+                "conf": 0.562767,
+                "end": 7.06,
+                "start": 6.55,
+                "word": "masons"
+              },
+              {
+                "conf": 1.0,
+                "end": 7.75,
+                "start": 7.06,
+                "word": "exquisite"
+              },
+              {
+                "conf": 0.884437,
+                "end": 8.081219,
+                "start": 7.78,
+                "word": "it'll"
+              },
+              {
+                "conf": 0.43521,
+                "end": 8.23,
+                "start": 8.081219,
+                "word": "of"
+              },
+              {
+                "conf": 0.461223,
+                "end": 8.559999999999999,
+                "start": 8.29,
+                "word": "or"
+              },
+              {
+                "conf": 0.366969,
+                "end": 8.8,
+                "start": 8.559999999999999,
+                "word": "us"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.58,
+                "start": 8.95,
+                "word": "national"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.76,
+                "start": 9.58,
+                "word": "as"
+              },
+              {
+                "conf": 1.0,
+                "end": 9.82,
+                "start": 9.76,
+                "word": "a"
+              },
+              {
+                "conf": 1.0,
+                "end": 10.36,
+                "start": 9.82,
+                "word": "jingle"
+              },
+              {
+                "conf": 1.0,
+                "end": 10.9,
+                "start": 10.39,
+                "word": "poem"
+              }
+            ]
+          }
+        ],
+        "review_count": 1,
+        "backend": "vosk",
+        "ok": true
+      },
+      {
+        "index": 1,
+        "start": 12.0,
+        "end": 20.0,
+        "completed": 2,
+        "total": 2,
+        "text": "mr burke and fosters landscapes smile at one much in the same way that mr kercher used to flashes teeth",
+        "language": "model-defined",
+        "segments": [
+          {
+            "start": 12.48,
+            "end": 19.65,
+            "text": "mr burke and fosters landscapes smile at one much in the same way that mr kercher used to flashes teeth",
+            "candidate_text": "",
+            "needs_review": true,
+            "review_reasons": [
+              "low_word_confidence"
+            ],
+            "words": [
+              {
+                "conf": 0.808313,
+                "end": 12.78,
+                "start": 12.48,
+                "word": "mr"
+              },
+              {
+                "conf": 0.7652,
+                "end": 13.05,
+                "start": 12.78,
+                "word": "burke"
+              },
+              {
+                "conf": 0.381075,
+                "end": 13.137336,
+                "start": 13.05,
+                "word": "and"
+              },
+              {
+                "conf": 0.69876,
+                "end": 13.68,
+                "start": 13.137336,
+                "word": "fosters"
+              },
+              {
+                "conf": 1.0,
+                "end": 14.4,
+                "start": 13.68,
+                "word": "landscapes"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.15,
+                "start": 14.49,
+                "word": "smile"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.27,
+                "start": 15.15,
+                "word": "at"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.629999999999999,
+                "start": 15.3,
+                "word": "one"
+              },
+              {
+                "conf": 1.0,
+                "end": 15.96,
+                "start": 15.66,
+                "word": "much"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.05,
+                "start": 15.96,
+                "word": "in"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.17,
+                "start": 16.05,
+                "word": "the"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.5,
+                "start": 16.17,
+                "word": "same"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.740000000000002,
+                "start": 16.5,
+                "word": "way"
+              },
+              {
+                "conf": 1.0,
+                "end": 16.92,
+                "start": 16.740000000000002,
+                "word": "that"
+              },
+              {
+                "conf": 0.581154,
+                "end": 17.22,
+                "start": 16.92,
+                "word": "mr"
+              },
+              {
+                "conf": 0.713743,
+                "end": 17.82,
+                "start": 17.22,
+                "word": "kercher"
+              },
+              {
+                "conf": 0.665172,
+                "end": 18.36,
+                "start": 18.12,
+                "word": "used"
+              },
+              {
+                "conf": 0.665172,
+                "end": 18.45,
+                "start": 18.36,
+                "word": "to"
+              },
+              {
+                "conf": 0.872642,
+                "end": 19.048096,
+                "start": 18.45,
+                "word": "flashes"
+              },
+              {
+                "conf": 1.0,
+                "end": 19.65,
+                "start": 19.048096,
+                "word": "teeth"
+              }
+            ]
+          }
+        ],
+        "review_count": 1,
+        "backend": "vosk",
+        "ok": true
+      }
+    ],
+    "segments": [
+      {
+        "start": 1.54,
+        "end": 10.9,
+        "text": "the nils pictures are sort of up guards and adam paintings and masons exquisite it'll of or us national as a jingle poem",
+        "candidate_text": "",
+        "needs_review": true,
+        "review_reasons": [
+          "low_word_confidence"
+        ],
+        "words": [
+          {
+            "conf": 1.0,
+            "end": 1.72,
+            "start": 1.54,
+            "word": "the"
+          },
+          {
+            "conf": 1.0,
+            "end": 2.17,
+            "start": 1.72,
+            "word": "nils"
+          },
+          {
+            "conf": 1.0,
+            "end": 2.71,
+            "start": 2.17,
+            "word": "pictures"
+          },
+          {
+            "conf": 0.671475,
+            "end": 3.13,
+            "start": 2.8,
+            "word": "are"
+          },
+          {
+            "conf": 1.0,
+            "end": 3.4,
+            "start": 3.13,
+            "word": "sort"
+          },
+          {
+            "conf": 1.0,
+            "end": 3.55,
+            "start": 3.4,
+            "word": "of"
+          },
+          {
+            "conf": 1.0,
+            "end": 4.21,
+            "start": 4.0,
+            "word": "up"
+          },
+          {
+            "conf": 1.0,
+            "end": 4.63,
+            "start": 4.21,
+            "word": "guards"
+          },
+          {
+            "conf": 1.0,
+            "end": 4.75,
+            "start": 4.63,
+            "word": "and"
+          },
+          {
+            "conf": 1.0,
+            "end": 5.17,
+            "start": 4.75,
+            "word": "adam"
+          },
+          {
+            "conf": 1.0,
+            "end": 5.98,
+            "start": 5.35,
+            "word": "paintings"
+          },
+          {
+            "conf": 1.0,
+            "end": 6.55,
+            "start": 6.4,
+            "word": "and"
+          },
+          {
+            "conf": 0.562767,
+            "end": 7.06,
+            "start": 6.55,
+            "word": "masons"
+          },
+          {
+            "conf": 1.0,
+            "end": 7.75,
+            "start": 7.06,
+            "word": "exquisite"
+          },
+          {
+            "conf": 0.884437,
+            "end": 8.081219,
+            "start": 7.78,
+            "word": "it'll"
+          },
+          {
+            "conf": 0.43521,
+            "end": 8.23,
+            "start": 8.081219,
+            "word": "of"
+          },
+          {
+            "conf": 0.461223,
+            "end": 8.559999999999999,
+            "start": 8.29,
+            "word": "or"
+          },
+          {
+            "conf": 0.366969,
+            "end": 8.8,
+            "start": 8.559999999999999,
+            "word": "us"
+          },
+          {
+            "conf": 1.0,
+            "end": 9.58,
+            "start": 8.95,
+            "word": "national"
+          },
+          {
+            "conf": 1.0,
+            "end": 9.76,
+            "start": 9.58,
+            "word": "as"
+          },
+          {
+            "conf": 1.0,
+            "end": 9.82,
+            "start": 9.76,
+            "word": "a"
+          },
+          {
+            "conf": 1.0,
+            "end": 10.36,
+            "start": 9.82,
+            "word": "jingle"
+          },
+          {
+            "conf": 1.0,
+            "end": 10.9,
+            "start": 10.39,
+            "word": "poem"
+          }
+        ]
+      },
+      {
+        "start": 12.48,
+        "end": 19.65,
+        "text": "mr burke and fosters landscapes smile at one much in the same way that mr kercher used to flashes teeth",
+        "candidate_text": "",
+        "needs_review": true,
+        "review_reasons": [
+          "low_word_confidence"
+        ],
+        "words": [
+          {
+            "conf": 0.808313,
+            "end": 12.78,
+            "start": 12.48,
+            "word": "mr"
+          },
+          {
+            "conf": 0.7652,
+            "end": 13.05,
+            "start": 12.78,
+            "word": "burke"
+          },
+          {
+            "conf": 0.381075,
+            "end": 13.137336,
+            "start": 13.05,
+            "word": "and"
+          },
+          {
+            "conf": 0.69876,
+            "end": 13.68,
+            "start": 13.137336,
+            "word": "fosters"
+          },
+          {
+            "conf": 1.0,
+            "end": 14.4,
+            "start": 13.68,
+            "word": "landscapes"
+          },
+          {
+            "conf": 1.0,
+            "end": 15.15,
+            "start": 14.49,
+            "word": "smile"
+          },
+          {
+            "conf": 1.0,
+            "end": 15.27,
+            "start": 15.15,
+            "word": "at"
+          },
+          {
+            "conf": 1.0,
+            "end": 15.629999999999999,
+            "start": 15.3,
+            "word": "one"
+          },
+          {
+            "conf": 1.0,
+            "end": 15.96,
+            "start": 15.66,
+            "word": "much"
+          },
+          {
+            "conf": 1.0,
+            "end": 16.05,
+            "start": 15.96,
+            "word": "in"
+          },
+          {
+            "conf": 1.0,
+            "end": 16.17,
+            "start": 16.05,
+            "word": "the"
+          },
+          {
+            "conf": 1.0,
+            "end": 16.5,
+            "start": 16.17,
+            "word": "same"
+          },
+          {
+            "conf": 1.0,
+            "end": 16.740000000000002,
+            "start": 16.5,
+            "word": "way"
+          },
+          {
+            "conf": 1.0,
+            "end": 16.92,
+            "start": 16.740000000000002,
+            "word": "that"
+          },
+          {
+            "conf": 0.581154,
+            "end": 17.22,
+            "start": 16.92,
+            "word": "mr"
+          },
+          {
+            "conf": 0.713743,
+            "end": 17.82,
+            "start": 17.22,
+            "word": "kercher"
+          },
+          {
+            "conf": 0.665172,
+            "end": 18.36,
+            "start": 18.12,
+            "word": "used"
+          },
+          {
+            "conf": 0.665172,
+            "end": 18.45,
+            "start": 18.36,
+            "word": "to"
+          },
+          {
+            "conf": 0.872642,
+            "end": 19.048096,
+            "start": 18.45,
+            "word": "flashes"
+          },
+          {
+            "conf": 1.0,
+            "end": 19.65,
+            "start": 19.048096,
+            "word": "teeth"
+          }
+        ]
+      }
+    ],
+    "errors": 0
+  },
+  "complete": true
+}

@@ -25,6 +25,13 @@ or include the history of a parent repository.
    EXE/DLL files and installers out of Git. `.gitignore` is an additional safeguard;
    the primary publication boundary is the allowlist in `tools/export_public.py`.
 
+The sole audio exception is the reviewed CC BY 4.0 LibriSpeech demonstration in
+`assets/benchmarks/strong-noise/audio/`. The exporter accepts only its ten exact
+paths and SHA256 values. Attribution, derivative processing and unedited model
+output are documented in [STRONG_NOISE_DEMO.md](STRONG_NOISE_DEMO.md). An extra
+recording or modified audio hash still fails export. Never replace this exception
+with a general allowance for WAV files or personal transcripts.
+
 ## Create the repository
 
 Create a public `VoxLoom-Studio` repository in your GitHub account. The export already

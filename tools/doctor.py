@@ -12,6 +12,7 @@ CHECKS = {
     "Qt": "from PyQt6 import QtCore, QtGui, QtWidgets",
     "Audio codecs": "import av, soundfile, sounddevice",
     "Whisper / VAD": "import faster_whisper, ctranslate2, onnxruntime",
+    "Vosk": "from vosk import Model, KaldiRecognizer",
     "DeepFilterNet": "import torch, torchaudio, libdf; from df.enhance import init_df",
     "CLAP": "from transformers import ClapTextModelWithProjection, RobertaTokenizerFast",
     "Query translator": "from transformers import MarianMTModel, MarianTokenizer; import sentencepiece, sacremoses",

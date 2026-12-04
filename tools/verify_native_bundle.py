@@ -31,6 +31,7 @@ def main():
         HF_HUB_OFFLINE="1",
         TRANSFORMERS_OFFLINE="1",
         QT_QPA_PLATFORM="offscreen",
+        VOXLOOM_VOSK_FIXTURE=str(ROOT / "artifacts/vosk-fixture"),
     )
     packs = sorted(args.packs.glob("VoxLoom-Models-*.zip"))
     if len(packs) != 6:
@@ -67,6 +68,7 @@ def main():
         smoke.returncode != 0
         or not report.get("ok")
         or "flexsed-offline-events" not in report["checks"]
+        or "vosk-offline-selection-and-batch" not in report["checks"]
     ):
         raise RuntimeError(report)
     subprocess.run(

@@ -79,11 +79,17 @@ hiddenimports = [
 ]
 # Import only the inference graph from df, not training/evaluation entry points.
 datas += collect_data_files("df")
-for package in ("faster_whisper", "ctranslate2", "noisereduce"):
+for package in ("faster_whisper", "ctranslate2", "noisereduce", "vosk"):
     d, b, h = collect_all(package)
     datas += d
     binaries += b
     hiddenimports += h
+if sys.platform == "darwin":
+    # Vosk uses a nonstandard .dyld suffix; collect it as a Mach-O binary so
+    # PyInstaller resolves its dependencies and can sign it inside the app.
+    vosk_library = distribution("vosk").locate_file("vosk/libvosk.dyld")
+    datas = [item for item in datas if Path(item[0]) != Path(vosk_library)]
+    binaries.append((str(vosk_library), "vosk"))
 for name in (
     "deepfilternet",
     "faster-whisper",
@@ -91,6 +97,7 @@ for name in (
     "pyrnnoise",
     "transformers",
     "einops",
+    "vosk",
 ):
     datas += copy_metadata(name)
 for path in (root / "models").rglob("*") if bundle_models else ():

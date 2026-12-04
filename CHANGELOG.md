@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+No changes yet.
+
+## 0.6.0 — 2026-12-04
+
+- Publish a controlled −5 dB speech/noise experiment, all ten audio variants,
+  thirty uncorrected Whisper/Vosk transcripts, WER scores and real UI screenshots.
+- Validate Vosk selection and batch recognition in frozen native builds and
+  installed/mounted packages before publishing new EXE, AppImage and DMG files.
+
+- Add a Vosk backend with explicit local model folders, selection/batch recognition,
+  word timestamps, EN/RU controls, model links and native-library collection.
+
 - Replace the illustrative README image with a real English recording workflow.
   Add a module screenshot gallery, source attribution, exact processing settings,
   unedited transcripts and documented recognition/detection failures.

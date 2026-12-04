@@ -115,10 +115,17 @@ def execute(request_path: str) -> int:
                         request["language"],
                         request["regions"],
                         report,
+                        backend=request.get("backend", "whisper"),
+                        model_path=request.get("model_path"),
                     )
                 else:
                     result = transcribe(
-                        data, rate, request["model"], request["language"]
+                        data,
+                        rate,
+                        request["model"],
+                        request["language"],
+                        backend=request.get("backend", "whisper"),
+                        model_path=request.get("model_path"),
                     )
             elif action == "export":
                 save_audio(request["path"], data, rate)

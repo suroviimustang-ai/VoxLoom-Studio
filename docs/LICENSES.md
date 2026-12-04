@@ -16,6 +16,7 @@ time; those assets retain their own licenses.
 | FlexSED inference and published checkpoint | MIT; pinned JHU-LCAP/Higobeatz revisions |
 | CLAP published model | Apache-2.0 according to the retained model card; upstream LAION code has its own CC0 license |
 | Whisper / faster-whisper | MIT |
+| Vosk API | Apache-2.0; model licences are listed separately in the [upstream catalogue](https://alphacephei.com/vosk/models) |
 | Silero VAD | MIT |
 | DeepFilterNet / DeepFilterLib | MIT / Apache-2.0; retain upstream notices |
 | RNNoise | BSD-3-Clause; pyrnnoise packaging is Apache-2.0 |

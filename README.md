@@ -14,9 +14,11 @@
   <a href="docs/BUILDING.md">Build the app</a> ·
   <a href="docs/MODULES.md">All modules</a> ·
   <a href="docs/DEMO.md">Screenshots &amp; worked example</a> ·
+  <a href="docs/STRONG_NOISE_DEMO.md">Strong-noise comparison</a> ·
   <a href="docs/CLEANUP_GUIDE.md">Cleanup guide</a> ·
   <a href="#features">Features</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="https://github.com/suroviimustang-ai/VoxLoom-Studio/issues">Report a bug</a>
 </p>
@@ -26,6 +28,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
   <a href="docs/BUILDING.md"><img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python 3.11"></a>
 </p>
+
+Version 0.6.0 source also supports **Vosk** with locally selected language models;
+see [Vosk setup and exact downloads](docs/MODULES.md#vosk-development-source-not-included-in-the-published-050-installers).
+This feature is not present in the published 0.5.0 installers.
 
 ## First launch
 
@@ -40,9 +46,10 @@ download model packs manually using the links; the app verifies and installs the
 ![VoxLoom workspace: original and processed tracks, speech regions and transcript](assets/screenshots/workspace.png)
 
 *Real English speech from LibriSpeech, shown with deliberately added noise (A),
-a processed copy (B), and unedited Whisper output. See the
-[worked example and module gallery](docs/DEMO.md) for the source, processing
-settings, recognition errors, and unsuccessful detections. This is one example,
+a DeepFilterNet3 result (B), detected speech regions and unedited Vosk output.
+See the [strong-noise comparison](docs/STRONG_NOISE_DEMO.md) for all audio,
+settings and recognition errors, and the [module gallery](docs/DEMO.md).
+The screenshot demonstrates the workflow, not accurate recognition. This is one example,
 not a general quality benchmark.*
 
 **Compact apps and separate model packs are distributed through

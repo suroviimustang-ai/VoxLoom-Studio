@@ -20,6 +20,10 @@ versions are recorded in `licenses/dependencies.json` and `requirements-lock.txt
 - Silero VAD: MIT, https://github.com/snakers4/silero-vad
 - faster-whisper: MIT, https://github.com/SYSTRAN/faster-whisper
 - Whisper: MIT, https://github.com/openai/whisper
+- Vosk API: Apache-2.0, https://github.com/alphacep/vosk-api. User-selected model
+  weights have separate licences: https://alphacephei.com/vosk/models.
+  The linked small English 0.15 and Russian 0.22 models are Apache-2.0.
+
 - CTranslate2: MIT, https://github.com/OpenNMT/CTranslate2
 - ONNX Runtime: MIT, https://github.com/microsoft/onnxruntime
 - PyAV and bundled FFmpeg libraries: licenses of the specific binary distribution.

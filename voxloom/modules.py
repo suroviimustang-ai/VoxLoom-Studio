@@ -79,6 +79,14 @@ def catalog():
             ),
         ),
         dict(
+            id="vosk",
+            name="Vosk",
+            upstream="https://alphacephei.com/vosk/models",
+            instructions=tr(
+                "Speech → Vosk → Model folder → select an extracted official model → select audio or All found fragments → Transcribe. The model determines the language. Download and unzip the model first; Vosk ZIPs do not use Install pack."
+            ),
+        ),
+        dict(
             id="whisper-small",
             name="Whisper Small",
             size="448 / 486 MB",
@@ -164,7 +172,9 @@ def catalog_html():
     )
     for module in sorted(catalog(), key=lambda item: "pack" not in item):
         status = (
-            tr("Built in")
+            tr("External model folder")
+            if module["id"] == "vosk"
+            else tr("Built in")
             if "pack" not in module
             else tr("installed")
             if installed(module)
@@ -173,6 +183,18 @@ def catalog_html():
         parts.append(f"<h3>{escape(module['name'])} — {escape(status)}</h3>")
         parts.append("<p>" + escape(module["instructions"]) + "</p>")
         links = []
+        if module["id"] == "vosk":
+            for name, url in (
+                (
+                    "vosk-model-small-en-us-0.15 (40 MB)",
+                    "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+                ),
+                (
+                    "vosk-model-small-ru-0.22 (45 MB)",
+                    "https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip",
+                ),
+            ):
+                links.append(f'<a href="{url}">{name}</a>')
         if "pack" in module:
             url = module.get("pack_release", PACK_RELEASE) + module["pack"]
             links.append(

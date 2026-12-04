@@ -519,12 +519,30 @@ class MainWindow(W.QMainWindow):
         speech_layout.addLayout(vad_fields)
         self.detect_button = self.button(tr("Find speech on track"), self.detect, True)
         speech_layout.addWidget(self.detect_button)
-        speech_layout.addWidget(label(tr("02  SPEECH TO TEXT · WHISPER"), "section"))
+        speech_layout.addWidget(label(tr("02  SPEECH TO TEXT"), "section"))
+        self.asr_backend = W.QComboBox()
+        add_item(self.asr_backend, "Whisper", "whisper")
+        add_item(self.asr_backend, "Vosk", "vosk")
+        bind(
+            self.asr_backend,
+            "setToolTip",
+            tr(
+                "Choose a local speech recognizer. Whisper is multilingual; Vosk uses the language of the selected model folder."
+            ),
+        )
         self.asr_model = W.QComboBox()
         for name in WHISPER_MODELS:
             add_item(self.asr_model, name)
         self.asr_model.setCurrentText("small")
-        speech_layout.addWidget(self.asr_model)
+        self.vosk_model_button = self.button(
+            tr("Model folder…"), self.choose_vosk_model
+        )
+        self.vosk_model_path = str(self.settings.value("vosk_model_path", ""))
+        asr_row = W.QHBoxLayout()
+        asr_row.addWidget(self.asr_backend)
+        asr_row.addWidget(self.asr_model, 1)
+        asr_row.addWidget(self.vosk_model_button, 1)
+        speech_layout.addLayout(asr_row)
         self.language = W.QComboBox()
         for text, key in [
             (tr("English"), "en"),
@@ -533,6 +551,14 @@ class MainWindow(W.QMainWindow):
         ]:
             add_item(self.language, text, key)
         speech_layout.addWidget(self.language)
+        self.vosk_model_label = label("", "muted")
+        self.vosk_model_label.setMinimumWidth(0)
+        self.vosk_model_label.setSizePolicy(
+            W.QSizePolicy.Policy.Ignored, W.QSizePolicy.Policy.Preferred
+        )
+        speech_layout.addWidget(self.vosk_model_label)
+        self.asr_backend.currentIndexChanged.connect(self.update_asr_controls)
+        self.update_asr_controls()
         self.transcribe_all = W.QCheckBox()
         bind(
             self.transcribe_all,
@@ -1650,6 +1676,49 @@ class MainWindow(W.QMainWindow):
         self.update_regions()
         self.select_range(0, 0)
 
+    def update_asr_controls(self):
+        use_vosk = self.asr_backend.currentData() == "vosk"
+        self.asr_model.setVisible(not use_vosk)
+        self.language.setVisible(not use_vosk)
+        self.vosk_model_button.setVisible(use_vosk)
+        self.vosk_model_label.setVisible(use_vosk)
+        name = (
+            Path(self.vosk_model_path).name
+            if self.vosk_model_path
+            else tr("Choose a model folder")
+        )
+        bind(self.vosk_model_label, "setText", name)
+        bind(
+            self.vosk_model_button,
+            "setToolTip",
+            tr(
+                "Extract an official Vosk model ZIP, then select its folder containing am, conf and graph. Language follows the model; no automatic language detection."
+            ),
+        )
+        self.vosk_model_label.setToolTip(self.vosk_model_path)
+
+    def choose_vosk_model(self):
+        path = W.QFileDialog.getExistingDirectory(
+            self, tr("Select an extracted Vosk model"), self.vosk_model_path
+        )
+        if not path:
+            return
+        from .vosk_speech import validate_model_path
+
+        try:
+            validate_model_path(path)
+        except ValueError as exc:
+            self.error(str(exc))
+            return
+        self.vosk_model_path = path
+        self.settings.setValue("vosk_model_path", path)
+        self.update_asr_controls()
+
+    def asr_options(self):
+        return dict(
+            backend=self.asr_backend.currentData(), model_path=self.vosk_model_path
+        )
+
     def transcribe(self):
         if self.job or self.source is None:
             return
@@ -1684,8 +1753,9 @@ class MainWindow(W.QMainWindow):
                 "rate": self.rate,
                 "model": self.asr_model.currentText(),
                 "language": self.language.currentData(),
+                **self.asr_options(),
             },
-            tr("Whisper: transcribing the selected fragment…"),
+            tr("Transcribing the selected fragment…"),
             completed,
             self.selected_audio()[a:b],
         )
@@ -1753,8 +1823,9 @@ class MainWindow(W.QMainWindow):
                 model=self.asr_model.currentText(),
                 language=self.language.currentData(),
                 regions=[r.as_dict() for r in regions],
+                **self.asr_options(),
             ),
-            tr("Whisper: loading the model for all speech fragments…"),
+            tr("Loading the model for all speech fragments…"),
             completed,
             self.selected_audio(),
             on_progress=progress,

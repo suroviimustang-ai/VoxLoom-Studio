@@ -40,6 +40,26 @@ def test_menu_translation_preserves_clap_queries_and_labels(window):
     assert [a.text() for a in window.menuBar().actions()] == expected
 
 
+def test_vosk_switch_preserves_transcript_and_routes_request(window):
+    window.tool_tabs.setCurrentIndex(2)
+    window.source = np.zeros((32000, 1), np.float32)
+    window.rate = 16000
+    window.transcript.setPlainText("Existing transcript")
+    window.asr_backend.setCurrentIndex(window.asr_backend.findData("vosk"))
+    assert window.asr_model.isHidden() and window.language.isHidden()
+    assert not window.vosk_model_button.isHidden()
+    assert window.transcript.toPlainText() == "Existing transcript"
+    window.vosk_model_path = "C:/models/example"
+    window.select_range(0, 1)
+    window.run_job = Mock()
+    window.transcribe()
+    request = window.run_job.call_args.args[0]
+    assert request["backend"] == "vosk"
+    assert request["model_path"] == "C:/models/example"
+    window.asr_backend.setCurrentIndex(0)
+    assert not window.language.isHidden() and window.vosk_model_button.isHidden()
+
+
 def test_separate_transport_buttons_preserve_position(window):
     window.source = np.zeros((48000 * 3, 2), np.float32)
     window.rate = 48000

@@ -55,6 +55,8 @@ TOOLS = (
     "build_model_packs.py",
     "package_release.py",
     "prepare_speech_fixture.py",
+    "prepare_vosk_fixture.py",
+    "run_strong_noise_demo.py",
     "verify_native_bundle.py",
     "check_package.py",
     "release_assets.py",
@@ -71,8 +73,23 @@ DOCS = (
     "MODULES.md",
     "CLEANUP_GUIDE.md",
     "DEMO.md",
+    "STRONG_NOISE_DEMO.md",
     "RELEASE_NOTES.md",
 )
+
+
+PUBLIC_DEMO_AUDIO = {
+    "assets/benchmarks/strong-noise/audio/00-clean.wav": "f5ae7c53857f0629eaa9d0513cfe850c86f126cf8b923526a57f979eac261850",
+    "assets/benchmarks/strong-noise/audio/01-noisy.wav": "3b1211ac34afb22d9509c55604d377d97b395ac1e40118f648f8910640deeee2",
+    "assets/benchmarks/strong-noise/audio/02-notch.wav": "cce31d5c9b9261dc6b111ec65b7cc755370ed8fabf8ab574561920d77adb3f5b",
+    "assets/benchmarks/strong-noise/audio/03-speech-eq.wav": "207ed91439961340713cbca79f7a45de089e25536ae833870295eda43352b006",
+    "assets/benchmarks/strong-noise/audio/04-spectral-adaptive.wav": "4829b079ae78c9942cfa0b9228aea82b3c3f8b3f69186d216b1b2c7341a0330f",
+    "assets/benchmarks/strong-noise/audio/05-spectral-profile.wav": "921568a6652be69d636802a5d84d2911cc8e493726d0f7b53f872725b3b2fe18",
+    "assets/benchmarks/strong-noise/audio/06-rnnoise.wav": "a97b7dda21aa48bccc33de9e437fe3cbe133ba4c2d07afefb1ded675468a15da",
+    "assets/benchmarks/strong-noise/audio/07-deepfilter-80.wav": "3dfa3f70eb7cf266f1f70d4b6aaed003dd191f69b562f7e4e8283144cb3cb115",
+    "assets/benchmarks/strong-noise/audio/08-deepfilter-100.wav": "29747926c1d330e3f58ba76ed7f558b2c374a1faf0bfe7c710469317876f9e86",
+    "assets/benchmarks/strong-noise/audio/09-chain.wav": "b076cbcc47b298a193db7de415ea39272bffe918157a1780fbeeb2b60caaa0d4",
+}
 
 
 def digest(path):
@@ -116,10 +133,13 @@ def export(destination):
             ".bin",
             ".safetensors",
         ):
-            raise ValueError(f"Private/binary data in public source list: {relative}")
+            if PUBLIC_DEMO_AUDIO.get(relative.as_posix()) != digest(source):
+                raise ValueError(
+                    f"Private/binary data in public source list: {relative}"
+                )
         if source.stat().st_size >= 95 * 1024**2:
             raise ValueError(f"File too large for public sources: {relative}")
-        if source.suffix not in (".png", ".ico", ".icns"):
+        if source.suffix not in (".png", ".ico", ".icns", ".wav"):
             content = source.read_text(encoding="utf-8-sig", errors="replace")
             # Literal local-user paths and likely credential formats, not generic examples.
             if re.search(

@@ -387,5 +387,22 @@
   "Mains hum · 50 Hz": "Сетевой гул · 50 Гц",
   "Speech with clicks": "Речь со щелчками",
   "Add preset": "Добавить набор",
-  "Starting points only. Add a preset, review each stage and adjust it for your recording. The hum preset starts at 50 Hz.": "Начальные настройки. Добавьте набор, проверьте каждый этап и настройте под запись. В наборе удаления гула начальная частота — 50 Гц."
+  "Starting points only. Add a preset, review each stage and adjust it for your recording. The hum preset starts at 50 Hz.": "Начальные настройки. Добавьте набор, проверьте каждый этап и настройте под запись. В наборе удаления гула начальная частота — 50 Гц.",
+  "02  SPEECH TO TEXT": "02  РЕЧЬ В ТЕКСТ",
+  "Choose a local speech recognizer. Whisper is multilingual; Vosk uses the language of the selected model folder.": "Выберите локальный движок распознавания. Whisper многоязычный; язык Vosk определяется выбранной моделью.",
+  "Model folder…": "Папка модели…",
+  "Choose a model folder": "Выберите папку модели",
+  "Extract an official Vosk model ZIP, then select its folder containing am, conf and graph. Language follows the model; no automatic language detection.": "Распакуйте официальный ZIP модели Vosk и выберите папку с каталогами am, conf и graph. Язык определяется моделью, автоопределения нет.",
+  "Select an extracted Vosk model": "Выберите распакованную модель Vosk",
+  "Choose an extracted Vosk model folder first.": "Сначала выберите папку распакованной модели Vosk.",
+  "Invalid Vosk model folder. Select the extracted folder containing am, conf and graph, not its parent or ZIP archive.": "Неверная папка модели Vosk. Выберите распакованную папку с am, conf и graph, а не родительскую папку или ZIP-архив.",
+  "Vosk runtime is unavailable. Install the project dependencies or use a build that includes Vosk.": "Среда Vosk недоступна. Установите зависимости проекта или используйте сборку с Vosk.",
+  "Could not load the Vosk model: {v0}": "Не удалось загрузить модель Vosk: {v0}",
+  "Vosk returned invalid timestamps or confidence values.": "Vosk вернул неверные временные метки или оценки уверенности.",
+  "model-defined": "задан моделью",
+  "Unknown speech recognition engine.": "Неизвестный движок распознавания речи.",
+  "Transcribing the selected fragment…": "Распознавание выделенного фрагмента…",
+  "Loading the model for all speech fragments…": "Загрузка модели для всех фрагментов речи…",
+  "External model folder": "Внешняя папка модели",
+  "Speech → Vosk → Model folder → select an extracted official model → select audio or All found fragments → Transcribe. The model determines the language. Download and unzip the model first; Vosk ZIPs do not use Install pack.": "Речь → Vosk → Папка модели → выберите распакованную официальную модель → выделите звук или включите Все найденные фрагменты → Распознать. Язык задаётся моделью. Скачайте и распакуйте модель; ZIP Vosk не устанавливается через Установить пакет."
 }

@@ -99,6 +99,8 @@ jobs:
         run: python tools/release_assets.py download-fixture
       - name: Download optional model packs for validation
         run: python tools/release_assets.py download-models
+      - name: Prepare hash-pinned Vosk model for native validation
+        run: python tools/prepare_vosk_fixture.py
       - name: Test model installation and frozen workers offline
         run: python tools/verify_native_bundle.py --packs artifacts/model-packs
       - name: Package native distribution
