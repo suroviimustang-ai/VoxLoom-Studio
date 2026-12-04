@@ -1,7 +1,7 @@
 # Download and install
 
 
-This guide covers **VoxLoom 0.5.0**. A normal installation needs no separate Python,
+This guide covers **VoxLoom 0.6.0**. A normal installation needs no separate Python,
 Git, Windows terminal, API keys or dedicated graphics card. The interface starts
 in English on Windows, macOS and Linux. Choose **Русский** in the top bar to
 switch immediately; the setting is saved. Transcription language is independent.
@@ -10,14 +10,14 @@ Documentation is provided in English.
 ## 1. Download the app for your system
 
 Use a direct link below. The same files are in **Assets** on the
-[0.5.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.5.0).
+[0.6.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.6.0).
 The **Source code** archives and `.json` build reports are not needed for installation.
 
 | System | Download | Install or launch |
 | --- | --- | --- |
-| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
-| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
-| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
+| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
+| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
+| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
 
 This binary release is a preview. Windows binaries are unsigned and the macOS
 app is not Developer ID signed or notarized. Consult the release reports for the
@@ -27,14 +27,14 @@ this dependency profile.
 On Linux:
 
 ```bash
-chmod +x VoxLoom-Studio-0.5.0-linux-x86_64.AppImage
-./VoxLoom-Studio-0.5.0-linux-x86_64.AppImage
+chmod +x VoxLoom-Studio-0.6.0-linux-x86_64.AppImage
+./VoxLoom-Studio-0.6.0-linux-x86_64.AppImage
 ```
 
 If the system has no FUSE support, the runtime also supports:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.5.0-linux-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.6.0-linux-x86_64.AppImage
 ```
 
 ## 2. Choose your models
@@ -47,14 +47,14 @@ on the model, and accuracy varies with the language and recording. See Whisper's
 [models and languages](https://github.com/openai/whisper#available-models-and-languages).
 Optionally add DeepFilterNet3 for neural speech cleanup. Other packs can be installed later.
 
-Version 0.5.0 has no built-in model downloader: open a link below in your browser,
+Version 0.6.0 has no built-in model downloader: open a link below in your browser,
 save the ZIP, then import it into the app. The same model packs work on Windows,
 macOS and Linux.
 
 The compact app includes Spectral Gate, DSP, RNNoise, Silero VAD and the six
 restoration effects described in the [cleanup guide](CLEANUP_GUIDE.md). Download only
 the additional ZIP packs you need. The verified v1 links below pin release 0.3.0
-and remain compatible with 0.5.0. Russian query translation adds a new pack:
+and remain compatible with 0.6.0. Russian query translation adds a new pack:
 
 | Download pack | Purpose | Download / installed size, approximately |
 | --- | --- | --- |
@@ -81,6 +81,16 @@ clickable download links. Downloads open in your browser; installation is local.
 5. Reopen **Models**. The starter pack should show **Whisper Small — installed**,
    and the cleanup pack **DeepFilterNet3 — installed**, if selected.
    Other models can remain uninstalled.
+
+## Optional: use Vosk instead of Whisper
+
+The app includes the Vosk runtime. Download the [English small model, about 40 MB](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip),
+or choose your spoken language from the [official model catalogue](https://alphacephei.com/vosk/models).
+Unzip it into a permanent folder, then choose **Speech → Vosk → Model folder…**
+and select the folder containing `am`, `conf` and `graph`. Vosk ZIPs are upstream
+models and must be extracted; **Models → Install pack** accepts VoxLoom packs only.
+No restart is needed. The selected model determines Vosk's language.
+See [all Vosk setup details and limitations](MODULES.md#vosk).
 
 ## 4. Get your first transcript
 
@@ -133,7 +143,7 @@ be rejected if a future app version changes its trusted catalog; use matching pa
 Each release includes `SHA256SUMS.txt` and build reports. For example, on Windows:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.5.0-windows-x64.exe
+Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.6.0-windows-x64.exe
 ```
 
 Compare the result with the matching filename in `SHA256SUMS.txt`. On Linux use
@@ -153,7 +163,7 @@ English CLAP queries and event labels are preserved when changing UI language.
 
 ## Listening during transcription
 
-Starting Whisper keeps playback running. Play/Pause, Stop and Listen remain
+Starting Whisper or Vosk keeps playback running. Play/Pause, Stop and Listen remain
 available while it works. The track and selected interval stay locked until the
 task ends. Cancelling transcription does not stop playback. Cleanup, normalization
 and loading a different recording still pause playback before replacing audio.

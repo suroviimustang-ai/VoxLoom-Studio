@@ -29,18 +29,20 @@
   <a href="docs/BUILDING.md"><img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python 3.11"></a>
 </p>
 
-Version 0.6.0 source also supports **Vosk** with locally selected language models;
-see [Vosk setup and exact downloads](docs/MODULES.md#vosk-development-source-not-included-in-the-published-050-installers).
-This feature is not present in the published 0.5.0 installers.
+Version 0.6.0 includes **Vosk** alongside Whisper, with locally selected language models;
+see [Vosk setup and exact downloads](docs/MODULES.md#vosk).
 
 ## First launch
 
-1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Studio-0.5.0-macos-arm64.dmg).
+The 0.6.0 links below become available when native release checks finish successfully.
+If that release is still being built, use the [previous 0.5.0 release](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.5.0).
+
+1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-macos-arm64.dmg).
 2. For your first transcript in English or any other language supported by the model, download [Whisper Small — ZIP, 448 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip). For neural speech cleanup, optionally add [DeepFilterNet3 — ZIP, 8 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip).
 3. Launch VoxLoom and choose **Models → Install pack…**. Select the downloaded ZIP files without unpacking them.
 
 **[Step-by-step installation guide](docs/DOWNLOADS.md) · [All modules: downloads and activation](docs/MODULES.md).**
-No separate Python, Git, API keys or dedicated graphics card are required. In 0.5.0,
+No separate Python, Git, API keys or dedicated graphics card are required. In 0.6.0,
 download model packs manually using the links; the app verifies and installs them.
 
 ![VoxLoom workspace: original and processed tracks, speech regions and transcript](assets/screenshots/workspace.png)
@@ -168,7 +170,7 @@ The local Windows installer pipeline (`build.ps1`) requires Inno Setup 6 and an
 English Windows SAPI voice for its speech fixture. It checks mandatory weights,
 DLL imports, the frozen executable, codecs, VAD, denoisers, FlexSED and all three
 Whisper models without downloading models at runtime.
-Full installer output: `release/VoxLoom-Studio-Setup-0.5.0-Offline-win-x64.exe`.
+Full installer output: `release/VoxLoom-Studio-Setup-0.6.0-Offline-win-x64.exe`.
 The same pipeline's portable output is `dist-flexsed/VoxLoom/VoxLoom.exe`;
 keep the entire directory.
 

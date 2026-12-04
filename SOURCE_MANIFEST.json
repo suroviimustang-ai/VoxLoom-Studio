@@ -26,8 +26,8 @@
   },
   {
     "path": ".github/workflows/release.yml",
-    "bytes": 4783,
-    "sha256": "60155ff96389cfcfe7f57eb10da6b592ce6c585c0f241f89e75f55e8ec18f0ec"
+    "bytes": 4813,
+    "sha256": "54b590cee5d220e7b9d27bf5529b08274eeb91f2d8cd96f9fa2d0634df3199e3"
   },
   {
     "path": ".gitignore",
@@ -416,8 +416,8 @@
   },
   {
     "path": "docs/BUILDING.md",
-    "bytes": 9878,
-    "sha256": "a5ef8538e66f8294ecfacbe0009639b953aa4cfbe85528a6b98a1bee9fecbfc5"
+    "bytes": 9883,
+    "sha256": "daaf8836a2e995a8e23e2f6260025ec0115dc06985f74f443af2840ebb2ed985"
   },
   {
     "path": "docs/CLEANUP_GUIDE.md",
@@ -436,8 +436,8 @@
   },
   {
     "path": "docs/DOWNLOADS.md",
-    "bytes": 9953,
-    "sha256": "e518c2fd163d7a596a48098e77a8a16df3e0c6afff40ba4aaea110364335f8fb"
+    "bytes": 10658,
+    "sha256": "74662ee76096a8ae2b26b37fb9aa036d08df68ef6285968a6c85ab6165525561"
   },
   {
     "path": "docs/LICENSES.md",
@@ -446,8 +446,8 @@
   },
   {
     "path": "docs/MODULES.md",
-    "bytes": 12397,
-    "sha256": "9fea6c21567a0fb9d22af758f47941898f8ae02e7e43a45c338c6db7a270c804"
+    "bytes": 12423,
+    "sha256": "b008bf9d4f8ff61d93483cb1001a7b1ff134a73e6c7d8f1cfd4c932e98a6e8c8"
   },
   {
     "path": "docs/PUBLISHING.md",
@@ -1086,8 +1086,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 12382,
-    "sha256": "66182c7d1197e83c293f140415cfaf0389fe3b7ac188b5ed60153d3fcc9c6555"
+    "bytes": 12497,
+    "sha256": "d97b967e232bcee7f1af7b98a30445c33c1016c825eddfb9cc110fad53e05c8d"
   },
   {
     "path": "requirements-dev.txt",

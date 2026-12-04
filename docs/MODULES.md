@@ -1,9 +1,10 @@
 # Modules: downloads, installation and activation
 
-This is the complete supported catalog for VoxLoom 0.5.0 on Windows, macOS and
+This is the complete supported catalog for VoxLoom 0.6.0 on Windows, macOS and
 Ubuntu. Open **Models** in the app for the same instructions, clickable links and
 installation status in English or Russian. Eleven components are included; six
 optional packs cover Whisper, DeepFilterNet3, FlexSED/CLAP and Russian query translation.
+Vosk's runtime is also included; its language models use separate extracted folders.
 
 ## Install any optional pack
 
@@ -17,7 +18,7 @@ optional packs cover Whisper, DeepFilterNet3, FlexSED/CLAP and Russian query tra
    full track where supported. For batch transcription, enable All found fragments
    after detecting speech; single-fragment transcription requires a selection.
 
-The five original **v1 packs from release 0.3.0** remain compatible with 0.5.0.
+The five original **v1 packs from release 0.3.0** remain compatible with 0.6.0.
 The new query translator is a separate v1 pack from 0.5.0. These are application-ready packs; upstream repositories
 are linked separately for provenance and development. Once installed, all inference
 is offline. You do not need Python, CUDA, an API account or separate CLAP downloads.
@@ -47,7 +48,7 @@ Recognition accuracy varies by language, model and recording quality.
 | [FlexSED + CLAP](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-flexsed-v1.zip) · 862 / 937 MB download / installed | Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts. |
 | [OPUS-MT RU → EN queries](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Models-query-ru-en-v1.zip) · approximately 294 / 311 MB download / installed | Models → Install pack → Events → enter Russian descriptions → review/edit English translations → Find events. Also install FlexSED. English descriptions bypass translation. |
 
-## Vosk (development source; not included in the published 0.5.0 installers)
+## Vosk
 
 Vosk is an additional offline recognizer, alongside Whisper. It uses a separate
 model per language and does not automatically detect the language. Select
@@ -74,9 +75,9 @@ calibrated accuracy percentage. Small models can be useful on modest CPUs, but
 they are not promised to outperform Whisper on noisy recordings or proper names.
 
 Build dependencies include the Vosk runtime and the PyInstaller spec collects its
-native library. Model directories remain separately chosen by the user. This
-integration still needs native release validation on all three platforms before
-shipping new installers; the published 0.5.0 assets remain unchanged.
+native library. Model directories remain separately chosen by the user. The
+0.6.0 release checks recognition in frozen applications and installed/mounted
+distributions on Windows, macOS and Ubuntu. See the release's validation reports.
 
 ## Listen, compare and export
 

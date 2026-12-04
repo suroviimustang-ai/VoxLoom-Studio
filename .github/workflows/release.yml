@@ -10,6 +10,7 @@ on:
       - tools/build_model_packs.py
       - tools/release_assets.py
       - voxloom/smoke.py
+      - docs/RELEASE_NOTES.md
 permissions:
   contents: read
 concurrency:
