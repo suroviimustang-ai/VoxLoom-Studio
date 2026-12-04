@@ -34,9 +34,6 @@ see [Vosk setup and exact downloads](docs/MODULES.md#vosk).
 
 ## First launch
 
-The 0.6.0 links below become available when native release checks finish successfully.
-If that release is still being built, use the [previous 0.5.0 release](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.5.0).
-
 1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-macos-arm64.dmg).
 2. For your first transcript in English or any other language supported by the model, download [Whisper Small — ZIP, 448 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-whisper-small-v1.zip). For neural speech cleanup, optionally add [DeepFilterNet3 — ZIP, 8 MB](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip).
 3. Launch VoxLoom and choose **Models → Install pack…**. Select the downloaded ZIP files without unpacking them.
