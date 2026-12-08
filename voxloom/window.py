@@ -18,7 +18,7 @@ from .i18n import language, tr
 from .jobs import Job
 from .parameter_help import install_parameter_help, update_target_help
 from .playback import Playback
-from .processing import WHISPER_MODELS, resource_root, writable_models
+from .processing import WHISPER_MODELS, resource_root
 from .speech import Region
 from .timeline import Timeline
 from .ui_language import add_item, add_tab, apply_language, bind, retranslate
@@ -537,7 +537,11 @@ class MainWindow(W.QMainWindow):
         self.vosk_model_button = self.button(
             tr("Model folder…"), self.choose_vosk_model
         )
-        self.vosk_model_path = str(self.settings.value("vosk_model_path", ""))
+        from .model_downloads import default_vosk_path
+
+        self.vosk_model_path = default_vosk_path(
+            str(self.settings.value("vosk_model_path", ""))
+        )
         asr_row = W.QHBoxLayout()
         asr_row.addWidget(self.asr_backend)
         asr_row.addWidget(self.asr_model, 1)
@@ -849,7 +853,8 @@ class MainWindow(W.QMainWindow):
 
     def playback_available(self):
         return self.source is not None and (
-            self.job is None or getattr(self.job, "action", None) == "transcribe"
+            self.job is None
+            or getattr(self.job, "action", None) in ("transcribe", "download_model")
         )
 
     def channel_slice(self) -> slice:
@@ -1081,7 +1086,7 @@ class MainWindow(W.QMainWindow):
     ):
         if self.job:
             return
-        if request.get("action") != "transcribe":
+        if request.get("action") not in ("transcribe", "download_model"):
             self.player.pause()
         job = Job(self)
         job.action = request.get("action")
@@ -1970,31 +1975,9 @@ class MainWindow(W.QMainWindow):
         )
 
     def models(self):
-        from .modules import catalog_html
+        from .model_manager import show_model_manager
 
-        dialog = W.QDialog(self)
-        dialog.setWindowTitle(tr("VoxLoom models"))
-        layout = W.QVBoxLayout(dialog)
-        browser = W.QTextBrowser()
-        browser.setOpenExternalLinks(True)
-        browser.document().setDefaultStyleSheet("a { color: #75dfca; }")
-        browser.setHtml(catalog_html())
-        layout.addWidget(browser, 1)
-        folder = label(
-            tr("Models folder: {path}", path=str(writable_models())), "muted"
-        )
-        folder.setWordWrap(True)
-        folder.setTextInteractionFlags(C.Qt.TextInteractionFlag.TextSelectableByMouse)
-        layout.addWidget(folder)
-        actions = W.QHBoxLayout()
-        install = self.button(tr("Install pack…"), lambda: self.install_models(dialog))
-        install.setEnabled(self.job is None)
-        actions.addWidget(install)
-        actions.addWidget(self.button(tr("Close"), dialog.accept))
-        layout.addLayout(actions)
-        available = self.screen().availableGeometry().size() - C.QSize(32, 48)
-        dialog.resize(C.QSize(760, 600).boundedTo(available))
-        dialog.exec()
+        show_model_manager(self)
 
     def install_models(self, dialog=None):
         if self.job:

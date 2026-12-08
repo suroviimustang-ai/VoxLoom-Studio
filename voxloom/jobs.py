@@ -31,6 +31,7 @@ class Job(C.QObject):
         self.settled = False
         self.progress_count = 0
         self.batch_transcription = False
+        self.action = None
         self.progress_timer = C.QTimer(self)
         self.progress_timer.setInterval(100)
         self.progress_timer.timeout.connect(self._read_progress)
@@ -41,7 +42,7 @@ class Job(C.QObject):
         self.action = request.get("action")
         self.batch_transcription = self.action == "transcribe" and "regions" in request
         self.temp = tempfile.TemporaryDirectory(prefix="voxloom-")
-        if self.action == "install_models":
+        if self.action in ("install_models", "download_model"):
             from .processing import writable_models
 
             models = writable_models()
@@ -65,10 +66,18 @@ class Job(C.QObject):
         self.process.setProgram(sys.executable)
         self.process.setArguments(args)
         self.process.start()
-        if self.batch_transcription:
+        if self.batch_transcription or self.action == "download_model":
             self.progress_timer.start()
 
     def _read_progress(self):
+        if self.action == "download_model" and self.temp is not None:
+            path = Path(self.temp.name) / "download-progress.json"
+            if path.is_file():
+                try:
+                    self.progress.emit(json.loads(path.read_text("utf-8")))
+                except (OSError, ValueError):
+                    LOG.exception("Could not read model download progress")
+            return
         if not self.batch_transcription or self.temp is None:
             return
         while True:

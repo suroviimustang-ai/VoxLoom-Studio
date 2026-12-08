@@ -212,12 +212,15 @@ def denoise(
         if not (directory / "config.ini").is_file():
             raise RuntimeError(
                 tr(
-                    "DeepFilterNet3 is missing. Install its pack via Models → Install pack."
+                    "DeepFilterNet3 is missing. Open Models → Download and install, or import an offline pack."
                 )
             )
         torch.set_num_threads(2)
+        # DeepFilterNet's diagnostic logger invokes git even at ERROR level.
+        # Disable that logger for standalone installs; worker exceptions still
+        # reach VoxLoom's own diagnostics and user-facing error handling.
         model, state, _ = init_df(
-            model_base_dir=str(directory), log_file=None, log_level="ERROR"
+            model_base_dir=str(directory), log_file=None, log_level="NONE"
         )
         channels = []
         for channel in data.T:

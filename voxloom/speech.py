@@ -152,7 +152,7 @@ def create_whisper_engine(model: str):
     if not whisper_ready(model):
         raise RuntimeError(
             tr(
-                "Whisper {v0} is missing or damaged. Install its pack via Models → Install pack.",
+                "Whisper {v0} is missing or damaged. Open Models → Download and install, or import an offline pack.",
                 v0=model,
             )
         )

@@ -90,7 +90,7 @@ def translate_queries(queries: list[str]) -> list[str]:
     if not available():
         raise RuntimeError(
             tr(
-                "Russian sound queries require the RU → EN query pack. Install it via Models → Install pack, or enter descriptions in English."
+                "Russian sound queries require OPUS-MT. Open Models → Download and install, import its offline pack, or enter descriptions in English."
             )
         )
     result = list(queries)

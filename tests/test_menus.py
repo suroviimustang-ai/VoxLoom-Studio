@@ -60,6 +60,50 @@ def test_vosk_switch_preserves_transcript_and_routes_request(window):
     assert not window.language.isHidden() and window.vosk_model_button.isHidden()
 
 
+def test_model_download_buttons_show_sources_and_route_without_audio(
+    window, monkeypatch
+):
+    from voxloom import model_manager
+
+    monkeypatch.setattr(model_manager, "ready", lambda *_: False)
+    window.run_job = Mock()
+    window.transcript.setPlainText("Keep my transcript")
+    dialog = model_manager.create_model_manager(window)
+    table = dialog.findChild(W.QTableWidget)
+    assert table.rowCount() == 8
+    assert "huggingface.co/Systran" in dialog.findChild(W.QLabel, "modelSource").text()
+    table.cellWidget(1, 3).click()
+    request = window.run_job.call_args.args[0]
+    assert request == {"action": "download_model", "model": "whisper-small"}
+    progress = window.run_job.call_args.kwargs["on_progress"]
+    progress({"phase": "downloading", "downloaded": 5, "total": 10})
+    assert window.progress.value() == 500
+    callback = window.run_job.call_args.args[2]
+    callback({"ok": True}, None)
+    assert window.asr_model.currentText() == "small"
+    assert window.transcript.toPlainText() == "Keep my transcript"
+    dialog.deleteLater()
+
+
+def test_installed_vosk_selected_after_verification(window, monkeypatch):
+    from voxloom import model_manager
+
+    monkeypatch.setattr(model_manager, "ready", lambda *_: True)
+    window.run_job = Mock()
+    dialog = model_manager.create_model_manager(window)
+    table = dialog.findChild(W.QTableWidget)
+    row = list(model_manager.catalog()).index("vosk-en")
+    table.cellWidget(row, 3).click()
+    assert window.run_job.call_args.args[0] == {
+        "action": "download_model",
+        "model": "vosk-en",
+    }
+    window.run_job.call_args.args[2]({"ok": True, "already_installed": True}, None)
+    assert window.asr_backend.currentData() == "vosk"
+    assert window.vosk_model_path
+    dialog.deleteLater()
+
+
 def test_separate_transport_buttons_preserve_position(window):
     window.source = np.zeros((48000 * 3, 2), np.float32)
     window.rate = 48000
@@ -200,7 +244,10 @@ def test_text_undo_is_separate_from_processing_and_about_shows_version(
 
 
 @pytest.mark.parametrize("outcome", ["success", "error", "cancel", "start_error"])
-def test_whisper_keeps_playback_and_transport_available(window, monkeypatch, outcome):
+@pytest.mark.parametrize("action", ["transcribe", "download_model"])
+def test_read_only_jobs_keep_playback_and_transport_available(
+    window, monkeypatch, outcome, action
+):
     from voxloom.jobs import Job
 
     window.source = np.zeros((48000 * 3, 1), np.float32)
@@ -216,7 +263,12 @@ def test_whisper_keeps_playback_and_transport_available(window, monkeypatch, out
         else None
     )
     monkeypatch.setattr(Job, "start", start)
-    window.transcribe()
+    if action == "transcribe":
+        window.transcribe()
+    else:
+        window.run_job(
+            {"action": action, "model": "whisper-small"}, "Download", lambda *_: None
+        )
     player.pause.assert_not_called()
     assert player.playing
     assert window.play_button.isEnabled() and window.stop_button.isEnabled()
@@ -225,7 +277,7 @@ def test_whisper_keeps_playback_and_transport_available(window, monkeypatch, out
         window.error.assert_called_once()
         return
     assert not window.a_b.isEnabled() and not window.open_button.isEnabled()
-    assert start.call_args.args[0]["action"] == "transcribe"
+    assert start.call_args.args[0]["action"] == action
     window.toggle_play()
     assert not player.playing
     window.toggle_play()

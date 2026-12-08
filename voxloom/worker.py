@@ -25,7 +25,20 @@ def execute(request_path: str) -> int:
         from .speech import detect, transcribe
 
         action = request["action"]
-        if action == "install_models":
+        if action == "download_model":
+            from .files import write_text_atomic
+            from .model_downloads import download_model
+
+            def report_download(record):
+                write_text_atomic(root / "download-progress.json", json.dumps(record))
+
+            result = download_model(
+                request["model"],
+                progress=report_download,
+                staging_root=request.get("staging_root"),
+            )
+            result["message"] = tr("Model ready: {name}", name=request["model"])
+        elif action == "install_models":
             from .modelpacks import install_pack
 
             paths = request.get("paths")

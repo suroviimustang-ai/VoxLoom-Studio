@@ -11,7 +11,7 @@ def test_english_queries_do_not_require_a_translator(monkeypatch):
 
 def test_missing_translator_is_actionable(monkeypatch):
     monkeypatch.setattr(translation, "available", lambda: False)
-    with pytest.raises(RuntimeError, match="RU → EN"):
+    with pytest.raises(RuntimeError, match="OPUS-MT"):
         translation.translate_queries(["речь"])
 
 

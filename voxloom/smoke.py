@@ -63,6 +63,27 @@ def run(app, window, fixture, destination):
         checks.append("classic-desktop-menus")
         assert catalog_html().count("releases/download/") == 6
         checks.append("complete-model-download-catalog")
+        from .model_manager import create_model_manager
+
+        manager = create_model_manager(window)
+        manager.show()
+        app.processEvents()
+        model_table = manager.findChild(W.QTableWidget)
+        assert model_table.rowCount() == 8
+        assert manager.width() <= available.width()
+        assert manager.height() <= available.height()
+        manager.grab().save(str(root / "model-manager.png"))
+        manager.close()
+        manager.deleteLater()
+        verified_model = {}
+        window.run_job(
+            {"action": "download_model", "model": "DeepFilterNet3"},
+            "Verify installed model",
+            lambda response, _: verified_model.update(response),
+        )
+        wait()
+        assert verified_model.get("already_installed") is True
+        checks.append("model-manager-and-offline-verification-worker")
         from .processing import WHISPER_MODELS, whisper_ready
 
         assert all(whisper_ready(name) for name in WHISPER_MODELS), (

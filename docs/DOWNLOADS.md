@@ -1,7 +1,7 @@
 # Download and install
 
 
-This guide covers **VoxLoom 0.6.0**. A normal installation needs no separate Python,
+This guide covers **VoxLoom 0.7.0**. A normal installation needs no separate Python,
 Git, Windows terminal, API keys or dedicated graphics card. The interface starts
 in English on Windows, macOS and Linux. Choose **Русский** in the top bar to
 switch immediately; the setting is saved. Transcription language is independent.
@@ -10,14 +10,14 @@ Documentation is provided in English.
 ## 1. Download the app for your system
 
 Use a direct link below. The same files are in **Assets** on the
-[0.6.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.6.0).
+[0.7.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.7.0).
 The **Source code** archives and `.json` build reports are not needed for installation.
 
 | System | Download | Install or launch |
 | --- | --- | --- |
-| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
-| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
-| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Studio-0.6.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
+| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
+| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
+| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
 
 This binary release is a preview. Windows binaries are unsigned and the macOS
 app is not Developer ID signed or notarized. Consult the release reports for the
@@ -27,14 +27,14 @@ this dependency profile.
 On Linux:
 
 ```bash
-chmod +x VoxLoom-Studio-0.6.0-linux-x86_64.AppImage
-./VoxLoom-Studio-0.6.0-linux-x86_64.AppImage
+chmod +x VoxLoom-Studio-0.7.0-linux-x86_64.AppImage
+./VoxLoom-Studio-0.7.0-linux-x86_64.AppImage
 ```
 
 If the system has no FUSE support, the runtime also supports:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.6.0-linux-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.7.0-linux-x86_64.AppImage
 ```
 
 ## 2. Choose your models
@@ -47,14 +47,24 @@ on the model, and accuracy varies with the language and recording. See Whisper's
 [models and languages](https://github.com/openai/whisper#available-models-and-languages).
 Optionally add DeepFilterNet3 for neural speech cleanup. Other packs can be installed later.
 
-Version 0.6.0 has no built-in model downloader: open a link below in your browser,
-save the ZIP, then import it into the app. The same model packs work on Windows,
-macOS and Linux.
+Open **Models**, choose a model and click **Download and install**. The app shows
+the source and installed size, downloads in the background, verifies SHA-256 hashes
+and activates the model automatically. The status bar shows download progress;
+**Cancel** preserves partial downloads. Click the same button again to resume.
+On servers without resume support the current file restarts safely.
 
-The compact app includes Spectral Gate, DSP, RNNoise, Silero VAD and the six
-restoration effects described in the [cleanup guide](CLEANUP_GUIDE.md). Download only
-the additional ZIP packs you need. The verified v1 links below pin release 0.3.0
-and remain compatible with 0.6.0. Russian query translation adds a new pack:
+Whisper and OPUS-MT use pinned Hugging Face repositories; DeepFilterNet3 uses its
+author's GitHub archive; Vosk uses the publisher's server. FlexSED/CLAP uses a
+clearly labelled, verified VoxLoom pack containing the converted text encoder.
+See [sources and model details](MODULES.md). A network error does not silently
+switch to another source or replace an installed model.
+
+The compact app already includes Spectral Gate, DSP, RNNoise, Silero VAD and six
+[restoration effects](CLEANUP_GUIDE.md). They need no model download.
+
+**Offline alternative:** download the ZIPs below on another computer, transfer
+them intact, then use **Models → Install pack…**. These same packs work on all
+three supported operating systems.
 
 | Download pack | Purpose | Download / installed size, approximately |
 | --- | --- | --- |
@@ -68,9 +78,9 @@ and remain compatible with 0.6.0. Russian query translation adds a new pack:
 For **every built-in and optional component**, including its upstream project,
 activation steps and limitations, see the [complete module catalog](MODULES.md).
 The same catalog is available in English and Russian inside **Models**, with
-clickable download links. Downloads open in your browser; installation is local.
+download buttons, visible sources and a manual ZIP-import fallback.
 
-## 3. Install the downloaded packs
+## 3. Optional: import packs without internet
 
 1. Keep each ZIP intact; do not unpack it manually.
 2. Open **Models → Install pack…** in VoxLoom.
@@ -84,7 +94,11 @@ clickable download links. Downloads open in your browser; installation is local.
 
 ## Optional: use Vosk instead of Whisper
 
-The app includes the Vosk runtime. Download the [English small model, about 40 MB](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip),
+Use **Models → Vosk Small English → Download and install** for automatic setup.
+The Russian small model is also available in the table. The selected Vosk model
+sets the spoken language and becomes available immediately.
+
+For other languages or a manually managed model, download the [English small model, about 40 MB](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip),
 or choose your spoken language from the [official model catalogue](https://alphacephei.com/vosk/models).
 Unzip it into a permanent folder, then choose **Speech → Vosk → Model folder…**
 and select the folder containing `am`, `conf` and `graph`. Vosk ZIPs are upstream
@@ -113,6 +127,7 @@ to transcribe the processed audio.
 | --- | --- |
 | Model not installed | Import its ZIP using Models. In the Speech tab, select that installed model: installing Base does not automatically replace Small |
 | Transcription button disabled | Open audio, then select a speech interval or passage; wait for other processing to finish |
+| Download interrupted | Check the connection, reopen Models and click the download button again; completed files and partial transfers are reused |
 | ZIP rejected or checksum mismatch | Download the pack again using the verified links in Models or this guide. Keep the original ZIP intact; an app source archive is not a model pack |
 | Not enough disk space | Allow space for the app, the downloaded ZIP and the extracted model; model sizes are listed above |
 | Processing is slow or memory runs out | Start with a short selection; install Base and select `base` instead of a larger model |
@@ -123,6 +138,14 @@ with your OS and app versions, the selected model and the exact error message.
 A description is usually enough; do not attach private recordings or transcripts.
 
 ## Model storage and updates
+
+**Models → Open models folder** opens the exact managed location. Models survive
+application updates. There is no need to copy files into Program Files, a mounted
+DMG or an AppImage. **Verify / repair** checks an installed model and downloads a
+replacement if needed. An unavailable publisher or a checksum mismatch is reported;
+previous working revisions stay available. Interrupted data is stored in
+`.downloads` under the models folder and reused on the next attempt.
+
 
 A failed or cancelled installation does not activate an incomplete revision.
 When replacing a model, the previous revision remains on disk. Allow room for
@@ -143,7 +166,7 @@ be rejected if a future app version changes its trusted catalog; use matching pa
 Each release includes `SHA256SUMS.txt` and build reports. For example, on Windows:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.6.0-windows-x64.exe
+Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.7.0-windows-x64.exe
 ```
 
 Compare the result with the matching filename in `SHA256SUMS.txt`. On Linux use

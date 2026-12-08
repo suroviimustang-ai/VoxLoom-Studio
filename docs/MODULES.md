@@ -1,27 +1,41 @@
 # Modules: downloads, installation and activation
 
-This is the complete supported catalog for VoxLoom 0.6.0 on Windows, macOS and
+This is the complete supported catalog for VoxLoom 0.7.0 on Windows, macOS and
 Ubuntu. Open **Models** in the app for the same instructions, clickable links and
 installation status in English or Russian. Eleven components are included; six
 optional packs cover Whisper, DeepFilterNet3, FlexSED/CLAP and Russian query translation.
-Vosk's runtime is also included; its language models use separate extracted folders.
+Vosk's runtime is also included; its small English and Russian models can be installed from the same download table.
 
-## Install any optional pack
+## Download and activate a model
 
-1. Click its **Download ZIP** link below or in **Models**. Your browser saves the file.
-2. Keep the ZIP intact. In VoxLoom choose **Models → Install pack…**, select one to
-   six ZIP files and wait for verification and installation to finish.
-3. Reopen **Models** and check **installed**. Select that component in its tool tab
-   using the activation instructions below. Installing Base does not select it in
-   place of Small; choose `base` explicitly.
-4. Open audio and select the desired passage, or leave no selection to process the
-   full track where supported. For batch transcription, enable All found fragments
-   after detecting speech; single-fragment transcription requires a selection.
+1. Open **Models**, select a row to see its source, then click **Download and install**.
+2. Follow progress in the main status bar. **Cancel** keeps downloaded data; click
+   again to resume. Files are checked before activation, with no manual extraction.
+3. After **Model ready**, use the corresponding tool tab. A downloaded Whisper or
+   Vosk model is selected for recognition automatically. Managed Vosk models are
+   discovered on subsequent launches; a saved valid custom folder takes precedence.
+4. For all-fragment transcription, open audio, detect speech and enable
+   **All found fragments**. Single-fragment recognition needs a selection.
 
-The five original **v1 packs from release 0.3.0** remain compatible with 0.6.0.
-The new query translator is a separate v1 pack from 0.5.0. These are application-ready packs; upstream repositories
-are linked separately for provenance and development. Once installed, all inference
-is offline. You do not need Python, CUDA, an API account or separate CLAP downloads.
+| Download button | Source used by the app |
+| --- | --- |
+| Whisper Base / Small | [Systran's CTranslate2 conversions](https://huggingface.co/Systran), pinned revisions; not the original OpenAI PyTorch files |
+| Whisper Large v3 Turbo | [mobiuslabsgmbh's CTranslate2 conversion](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo), pinned revision |
+| DeepFilterNet3 | [Author's GitHub model archive](https://github.com/Rikorose/DeepFilterNet/tree/main/models), pinned commit |
+| FlexSED + CLAP | [Verified VoxLoom v1 pack](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip); includes app-specific text-encoder conversion. [Original FlexSED weights](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) |
+| OPUS-MT RU → EN | [Helsinki-NLP](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en), pinned revision; local provenance metadata is supplied by VoxLoom |
+| Vosk Small English / Russian | [Official Vosk server](https://alphacephei.com/vosk/models), verified per-file hashes |
+
+Exact download URLs, sizes and SHA-256 digests are committed in
+[`assets/model-downloads.json`](../assets/model-downloads.json). Updating the app
+does not automatically download new weights. Existing models remain available.
+Downloads use HTTPS and do not upload recordings or transcripts.
+
+**Offline alternative:** use the **Download ZIP** links in the catalog below,
+transfer the intact archives, and choose **Models → Install pack…**. Old verified
+v1 packs remain compatible. The app checks every file against its own catalog.
+Imported packs do not change the recognition model selection automatically.
+Once installed, inference works offline without Python, CUDA or an API account.
 
 ## Complete catalog
 
@@ -52,9 +66,12 @@ Recognition accuracy varies by language, model and recording quality.
 
 Vosk is an additional offline recognizer, alongside Whisper. It uses a separate
 model per language and does not automatically detect the language. Select
-**Speech → Vosk → Model folder…**. Both a selected passage and **All found fragments**
+**Models → Vosk Small English → Download and install** for automatic setup, or
+**Speech → Vosk → Model folder…** for a custom extracted model. Both a selected passage and **All found fragments**
 use this engine, with timestamps, TXT/SRT export and cancellation through the worker.
 The folder choice is saved. Switching engines does not replace existing text.
+
+For a manually managed model or a language outside the download table:
 
 1. Download an official model: [English small 0.15, about 40 MB](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip)
    or [Russian small 0.22, about 45 MB](https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip).
@@ -68,15 +85,17 @@ The folder choice is saved. Switching engines does not replace existing text.
    hidden while Vosk is selected.
 
 These are upstream ZIPs, **not VoxLoom model packs**: do not pass them to
-**Models → Install pack**. No automatic downloads, account or GPU are required.
+**Models → Install pack**. The dedicated download buttons handle the two listed
+Vosk archives automatically. No account or GPU is required.
 The adapter converts only the recognition input to mono PCM16 at 16 kHz; the source
 audio and export format are preserved. Word confidence is a review hint, not a
 calibrated accuracy percentage. Small models can be useful on modest CPUs, but
 they are not promised to outperform Whisper on noisy recordings or proper names.
 
 Build dependencies include the Vosk runtime and the PyInstaller spec collects its
-native library. Model directories remain separately chosen by the user. The
-0.6.0 release checks recognition in frozen applications and installed/mounted
+native library. Managed models are discovered automatically; custom folders remain
+under user control. The
+0.7.0 release checks recognition in frozen applications and installed/mounted
 distributions on Windows, macOS and Ubuntu. See the release's validation reports.
 
 ## Listen, compare and export

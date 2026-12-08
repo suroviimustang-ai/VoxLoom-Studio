@@ -83,7 +83,7 @@ def catalog():
             name="Vosk",
             upstream="https://alphacephei.com/vosk/models",
             instructions=tr(
-                "Speech → Vosk → Model folder → select an extracted official model → select audio or All found fragments → Transcribe. The model determines the language. Download and unzip the model first; Vosk ZIPs do not use Install pack."
+                "Models → Download and install a Vosk model → Speech → Transcribe. The model determines the language. For other languages, download and extract a publisher model, then choose Speech → Vosk → Model folder."
             ),
         ),
         dict(
@@ -93,7 +93,7 @@ def catalog():
             pack="VoxLoom-Models-whisper-small-v1.zip",
             upstream="https://huggingface.co/Systran/faster-whisper-small",
             instructions=tr(
-                "Speech → small → English or Auto-detect → select audio → Transcribe selection. The default multilingual model; supports all languages available in Whisper Small. Its pack must be installed."
+                "Models → Download and install Whisper Small → Speech → small → English or Auto-detect → Transcribe selection. The default multilingual model supports all languages available in Whisper Small."
             ),
         ),
         dict(
@@ -134,7 +134,7 @@ def catalog():
             pack_release="https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/",
             upstream="https://huggingface.co/Helsinki-NLP/opus-mt-ru-en",
             instructions=tr(
-                "Models → Install pack → Events → enter Russian sound descriptions separated by commas. Translates text locally for CLAP; also requires the FlexSED pack. English descriptions do not need this translator."
+                "Models → Download and install OPUS-MT → Events → enter Russian sound descriptions separated by commas. Translates text locally for CLAP; also requires FlexSED. English descriptions do not need this translator."
             ),
         ),
     ]
@@ -165,7 +165,7 @@ def catalog_html():
         "<p>"
         + escape(
             tr(
-                "Open Download ZIP in your browser, keep the ZIP intact, then choose Install pack below. Installation verifies every file. Once installed, models work offline on Windows, macOS and Linux."
+                "Use Download and install in the table above. For offline transfer, open Download ZIP, keep the ZIP intact and choose Install pack. Installation verifies every file. Installed models work offline on Windows, macOS and Linux."
             )
         )
         + "</p>"
@@ -209,7 +209,7 @@ def catalog_html():
         "<p>"
         + escape(
             tr(
-                "Use the VoxLoom ZIP links above for installation. Upstream weights, arbitrary .pth/.onnx files and VST plugins cannot be imported directly. UMX SE, ConvTasNet and PANNs are not integrated."
+                "Use the download buttons or import a verified VoxLoom ZIP. Arbitrary .pth/.onnx files and VST plugins cannot be imported directly. UMX SE, ConvTasNet and PANNs are not integrated."
             )
         )
         + "</p>"

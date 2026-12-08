@@ -88,7 +88,7 @@ class FlexSED:
         if not available():
             raise RuntimeError(
                 tr(
-                    "FlexSED / CLAP weights are missing. Install the FlexSED pack via Models → Install pack."
+                    "FlexSED / CLAP weights are missing. Open Models → Download and install FlexSED, or import its offline pack."
                 )
             )
         import torch

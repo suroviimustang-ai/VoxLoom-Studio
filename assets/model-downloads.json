@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "models": {
+    "whisper-base": {
+      "kind": "files",
+      "name": "Whisper Base",
+      "source": "https://huggingface.co/Systran/faster-whisper-base",
+      "files": {
+        "config.json": {
+          "bytes": 2309,
+          "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a",
+          "url": "https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/config.json"
+        },
+        "model.bin": {
+          "bytes": 145217532,
+          "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+          "url": "https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/model.bin"
+        },
+        "tokenizer.json": {
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+          "url": "https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/tokenizer.json"
+        },
+        "vocabulary.txt": {
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+          "url": "https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/vocabulary.txt"
+        }
+      }
+    },
+    "whisper-small": {
+      "kind": "files",
+      "name": "Whisper Small",
+      "source": "https://huggingface.co/Systran/faster-whisper-small",
+      "files": {
+        "config.json": {
+          "bytes": 2370,
+          "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json"
+        },
+        "model.bin": {
+          "bytes": 483546902,
+          "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin"
+        },
+        "tokenizer.json": {
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json"
+        },
+        "vocabulary.txt": {
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt"
+        }
+      }
+    },
+    "whisper-large-v3-turbo": {
+      "kind": "files",
+      "name": "Whisper Large-V3-Turbo",
+      "source": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+      "files": {
+        "config.json": {
+          "bytes": 2263,
+          "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+          "url": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/config.json"
+        },
+        "model.bin": {
+          "bytes": 1617884929,
+          "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+          "url": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/model.bin"
+        },
+        "preprocessor_config.json": {
+          "bytes": 340,
+          "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+          "url": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/preprocessor_config.json"
+        },
+        "tokenizer.json": {
+          "bytes": 2710337,
+          "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+          "url": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/tokenizer.json"
+        },
+        "vocabulary.json": {
+          "bytes": 1068114,
+          "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+          "url": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/vocabulary.json"
+        }
+      }
+    },
+    "query-ru-en": {
+      "kind": "files",
+      "name": "OPUS-MT RU → EN",
+      "source": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en",
+      "files": {
+        "config.json": {
+          "bytes": 1381,
+          "sha256": "5ea76c78596bce8fe005ef89e00de0924bf83e5f532ce08784ff1fcefb699f5f",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/config.json"
+        },
+        "generation_config.json": {
+          "bytes": 293,
+          "sha256": "31cff5e74efc263ff53efac09e3e350cd462d5c8198b1136b455d63a02d8cad5",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/generation_config.json"
+        },
+        "provenance.json": {
+          "bytes": 280,
+          "sha256": "82872aa94040d0986c33821f1a1b69856e635fcb3e06c5721bd25e2d2bb8e18b",
+          "inline": "{\n  \"repository\": \"Helsinki-NLP/opus-mt-ru-en\",\n  \"revision\": \"fbd6dc73284f95536648512cc21d57f19191961a\",\n  \"weights_sha256\": \"535450eb5613f3cc912f9ca3e54cfef6c14d201b319c24a88faf776a65538b5d\",\n  \"license\": \"CC-BY-4.0\",\n  \"purpose\": \"Russian-to-English sound query translation\"\n}\n"
+        },
+        "pytorch_model.bin": {
+          "bytes": 306991893,
+          "sha256": "535450eb5613f3cc912f9ca3e54cfef6c14d201b319c24a88faf776a65538b5d",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/pytorch_model.bin"
+        },
+        "README.md": {
+          "bytes": 3159,
+          "sha256": "58decd5dfb14dfd59bd63a80286869798f94b7d432d249dd289de467ba9a1417",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/README.md"
+        },
+        "source.spm": {
+          "bytes": 1080169,
+          "sha256": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/source.spm"
+        },
+        "target.spm": {
+          "bytes": 802781,
+          "sha256": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/target.spm"
+        },
+        "tokenizer_config.json": {
+          "bytes": 42,
+          "sha256": "8d826099b8c67179c83ab4ff94aff7ca7bf24ca14319cb0287b9a0b4c40b2a96",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/tokenizer_config.json"
+        },
+        "vocab.json": {
+          "bytes": 2601758,
+          "sha256": "33e95da3be3fa3b50169c4c46693ba2f29fbf4cb29d99044bd07d72d181fa1e9",
+          "url": "https://huggingface.co/Helsinki-NLP/opus-mt-ru-en/resolve/fbd6dc73284f95536648512cc21d57f19191961a/vocab.json"
+        }
+      }
+    },
+    "DeepFilterNet3": {
+      "kind": "archive",
+      "name": "DeepFilterNet3",
+      "source": "https://github.com/Rikorose/DeepFilterNet",
+      "url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/82b0c7ad33fc756284104053817d1e855d8d8386/models/DeepFilterNet3.zip",
+      "prefix": "DeepFilterNet3/",
+      "max_bytes": 20971520,
+      "files": {
+        "checkpoints/model_120.ckpt.best": {
+          "bytes": 8714073,
+          "sha256": "23b92884f63ccf54bb026014604625ab231657b6480df65db4095c4c171e6003"
+        },
+        "config.ini": {
+          "bytes": 2067,
+          "sha256": "415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290"
+        }
+      }
+    },
+    "flexsed": {
+      "kind": "pack",
+      "name": "FlexSED + CLAP",
+      "source": "https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.6.0",
+      "upstream": "https://huggingface.co/Higobeatz/FlexSED",
+      "url": "https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip",
+      "bytes": 862498662,
+      "sha256": "7fb8ccb017768dc285cfa3002736bd9249cd7d1d136152b555a6c2ff13ed57b8",
+      "max_bytes": 862498662,
+      "files": {
+        "clap-text/config.json": {
+          "bytes": 832,
+          "sha256": "cdb3253e76613220285b6c4d4a6a8c2353ec13faff2c11ae9c78ef5f723ec413"
+        },
+        "clap-text/merges.txt": {
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        "clap-text/model.safetensors": {
+          "bytes": 501241456,
+          "sha256": "86ab947eff23247400d03fedf3497e70d1d692d0397bfb59cc3cfe24f661acb5"
+        },
+        "clap-text/special_tokens_map.json": {
+          "bytes": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "clap-text/tokenizer.json": {
+          "bytes": 3558802,
+          "sha256": "4fd1d86b4f5b53f40a609fcd11c1f34024b735f870a07439d70202b98493661a"
+        },
+        "clap-text/tokenizer_config.json": {
+          "bytes": 1393,
+          "sha256": "e9c8bf45213b2fa2f0bf2c1a99d701b43fb264b2a33076fef5cd81123a20180d"
+        },
+        "clap-text/vocab.json": {
+          "bytes": 798293,
+          "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+        },
+        "flexsed_as.pt": {
+          "bytes": 430911508,
+          "sha256": "5ec9a9b67ae3e612810ce150de06cd517ff7c8b1c640ba39a1422aa1e9040c32"
+        },
+        "manifest.json": {
+          "bytes": 265,
+          "sha256": "7cf30175124c36888c984f4f541e2bc77bd59d1336f65085f0272e319d7fd7ac"
+        }
+      }
+    },
+    "vosk-en": {
+      "kind": "archive",
+      "name": "Vosk Small English",
+      "source": "https://alphacephei.com/vosk/models",
+      "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+      "prefix": "vosk-model-small-en-us-0.15/",
+      "max_bytes": 104857600,
+      "files": {
+        "am/final.mdl": {
+          "bytes": 15962575,
+          "sha256": "75370a0137f9daf8f469dedd7daa4513ae7a621f03240c6e512e2b50b656a7b6"
+        },
+        "conf/mfcc.conf": {
+          "bytes": 131,
+          "sha256": "1e2228006d01d805ad1c267fee9f79709ca87ac51bd82b0e3f5c69ba543f0fc4"
+        },
+        "conf/model.conf": {
+          "bytes": 290,
+          "sha256": "8f14cb1eeb07c762c371db648c6be688d347236155ca0f64fb13b6567a8ce81f"
+        },
+        "graph/disambig_tid.int": {
+          "bytes": 102,
+          "sha256": "9ad87cc166d0998f08f758f47a6223a120dfffcbee805c4849c3aa5e6bb3c0fc"
+        },
+        "graph/Gr.fst": {
+          "bytes": 24013795,
+          "sha256": "023c8b7e30704a9e37765c635c252e608a02f361235bf94abdcf2a5225d85b20"
+        },
+        "graph/HCLr.fst": {
+          "bytes": 22416994,
+          "sha256": "5caafba3081e1646545ac6bff0dd7a318e53dcbdc86f237909ce1d2ac1293d34"
+        },
+        "graph/phones/word_boundary.int": {
+          "bytes": 1761,
+          "sha256": "da199d9c991e0e84681ddbb34627b915b26302d50a8fdaa23c51e2bc3a50b5c3"
+        },
+        "ivector/final.dubm": {
+          "bytes": 168048,
+          "sha256": "8c5d7dd69d2122313baaf19f61f35dd3fa18b70c62ac0687e311e1c46e6daca7"
+        },
+        "ivector/final.ie": {
+          "bytes": 8288887,
+          "sha256": "3f37faf90c375b9e4740b569398b5829ed9cc07d19be6d441f72c3b71d7efcc6"
+        },
+        "ivector/final.mat": {
+          "bytes": 44975,
+          "sha256": "ddd83586dc5f928cda8738b922c85ffe38fc789cb5f9151a712ca12f37265382"
+        },
+        "ivector/global_cmvn.stats": {
+          "bytes": 1080,
+          "sha256": "33be09afcc80059847a275c3d043b51f1ab954c7c2438ddbbf4745e8ba144ff9"
+        },
+        "ivector/online_cmvn.conf": {
+          "bytes": 95,
+          "sha256": "a2f3571754b64297cb7efb2e7ca3df61995c5a45fcbb97188f90613552bb2dfe"
+        },
+        "ivector/splice.conf": {
+          "bytes": 35,
+          "sha256": "9f0c5f7c82d18eaf25d8bce470efa9f7741f88411fe428774bc0a9bb69a24756"
+        },
+        "README": {
+          "bytes": 199,
+          "sha256": "c0cf286e4f7783306c5f6469b37db69228fb16803b03cae661edb2d7bba64ebb"
+        }
+      },
+      "backend": "vosk",
+      "bundled_folder": "vosk-small-en-us-0.15"
+    },
+    "vosk-ru": {
+      "kind": "archive",
+      "name": "Vosk Small Russian",
+      "source": "https://alphacephei.com/vosk/models",
+      "url": "https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip",
+      "prefix": "vosk-model-small-ru-0.22/",
+      "max_bytes": 104857600,
+      "files": {
+        "am/final.mdl": {
+          "bytes": 15862383,
+          "sha256": "36d67b53dc90d96ea48097f9e17e7c5937689ad76cb8bed25091317bbaf25919"
+        },
+        "conf/mfcc.conf": {
+          "bytes": 131,
+          "sha256": "1e2228006d01d805ad1c267fee9f79709ca87ac51bd82b0e3f5c69ba543f0fc4"
+        },
+        "conf/model.conf": {
+          "bytes": 289,
+          "sha256": "dd7178da0e99fdbe489816c1e9702c3daa28e02accacc2993e0becb7af33b80c"
+        },
+        "graph/disambig_tid.int": {
+          "bytes": 25,
+          "sha256": "c3af3dbc5eb301c4b282480d785c04b1642a8db83210a12332e9790e50146fd2"
+        },
+        "graph/Gr.fst": {
+          "bytes": 32288259,
+          "sha256": "189b4f67c69eb34b9d8b47b12f184665e5445667ca5264579b61c6b9eb2cef1e"
+        },
+        "graph/HCLr.fst": {
+          "bytes": 32993810,
+          "sha256": "0b096f4676f306aa3e60d2244ef1e24c5c699b8794acf3c3946b59bcc9dca831"
+        },
+        "graph/phones/word_boundary.int": {
+          "bytes": 2166,
+          "sha256": "23081404fe1cc7338c013a4beec133637147d60472c06ab64ff88ee3d028a7b5"
+        },
+        "ivector/final.dubm": {
+          "bytes": 168048,
+          "sha256": "7dffe22bd992d7274fba925632bded4756d82dfd9b962d3c703110251fdf35b8"
+        },
+        "ivector/final.ie": {
+          "bytes": 9927287,
+          "sha256": "94f2558d00fe199ac01409281352eb16707ec075baaf9cc0d7b53011583cfa0e"
+        },
+        "ivector/final.mat": {
+          "bytes": 44975,
+          "sha256": "956577d396b636fe359b4321f10df5ed6a76bdfdec366b4a2b7d3242e524f04f"
+        },
+        "ivector/global_cmvn.stats": {
+          "bytes": 1077,
+          "sha256": "c600cbf4acfbfac99d587040d48dc31129cd635b112ff15bfa2e9d3b0cece1f8"
+        },
+        "ivector/online_cmvn.conf": {
+          "bytes": 95,
+          "sha256": "a2f3571754b64297cb7efb2e7ca3df61995c5a45fcbb97188f90613552bb2dfe"
+        },
+        "ivector/splice.conf": {
+          "bytes": 35,
+          "sha256": "9f0c5f7c82d18eaf25d8bce470efa9f7741f88411fe428774bc0a9bb69a24756"
+        },
+        "README": {
+          "bytes": 660,
+          "sha256": "b662517cacda14945e159538d6dd8faff23bd706e024c4fb338b6013c9939b9e"
+        }
+      },
+      "backend": "vosk",
+      "bundled_folder": "vosk-model-small-ru-0.22"
+    }
+  }
+}

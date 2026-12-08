@@ -12,7 +12,11 @@ app_version = tomllib.loads((root / "pyproject.toml").read_text("utf-8"))["proje
     "version"
 ]
 bundle_models = os.environ.get("VOXLOOM_BUNDLE_MODELS", "1") != "0"
-required_assets = [root / "assets/voxloom.ico", root / "assets/model-catalog.json"]
+required_assets = [
+    root / "assets/voxloom.ico",
+    root / "assets/model-catalog.json",
+    root / "assets/model-downloads.json",
+]
 if bundle_models:
     required_assets += [
         root / "models/DeepFilterNet3/config.ini",

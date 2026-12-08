@@ -194,18 +194,23 @@ def check(name):
             check_controls()
             if channel == 2:
                 window.grab().save(str(OUT / f"{name}-{code}-right-channel.png"))
-        if name == "laptop":
+        from voxloom.model_manager import create_model_manager
 
-            def check_models():
-                dialog = app.activeModalWidget()
-                assert available.contains(dialog.frameGeometry())
-                browser = dialog.findChild(W.QTextBrowser)
-                assert browser.toHtml().count("releases/download/") == 6
-                dialog.grab().save(str(OUT / f"{name}-{code}-models.png"))
-                dialog.accept()
-
-            C.QTimer.singleShot(100, check_models)
-            window.models()
+        dialog = create_model_manager(window)
+        dialog.show()
+        app.processEvents()
+        assert available.contains(dialog.frameGeometry()), (
+            name,
+            code,
+            dialog.frameGeometry(),
+            available,
+        )
+        browser = dialog.findChild(W.QTextBrowser)
+        assert browser.toHtml().count("releases/download/") == 6
+        assert dialog.findChild(W.QTableWidget).rowCount() == 8
+        dialog.grab().save(str(OUT / f"{name}-{code}-models.png"))
+        dialog.close()
+        dialog.deleteLater()
     if window._narrow_results:
         window.results_tabs.setCurrentWidget(window.transcript_box)
         app.processEvents()

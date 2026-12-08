@@ -1,8 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-08
 
-No changes yet.
+- Add an English/Russian model manager with Download and install buttons, source
+  links, installed sizes, progress, cancellation and resumable HTTPS downloads.
+- Verify model files against pinned SHA-256 digests before atomic activation;
+  retain the old revision on failure and prevent concurrent writes by two windows.
+- Download Whisper, DeepFilterNet3, OPUS-MT and two Vosk models from their respective
+  publishers/conversion repositories. Label FlexSED/CLAP's prepared VoxLoom pack.
+- Discover managed Vosk folders automatically and preserve manual ZIP imports for
+  computers without internet. Document sources and installation in English.
+
+- Fix DeepFilterNet startup on computers without Git by disabling its optional
+  repository-metadata logger. Worker errors still reach application diagnostics.
+- Add native inference regression coverage with an empty executable search path
+  and exclude developer tools from packaged GUI-worker validation on Windows.
 
 ## 0.6.0 — 2026-12-04
 

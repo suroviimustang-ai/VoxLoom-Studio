@@ -33,6 +33,13 @@ def main():
         QT_QPA_PLATFORM="offscreen",
         VOXLOOM_VOSK_FIXTURE=str(ROOT / "artifacts/vosk-fixture"),
     )
+    environment["PATH"] = (
+        str(Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32")
+        if sys.platform == "win32"
+        else os.defpath
+    )
+    for name in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV", "CONDA_PREFIX"):
+        environment.pop(name, None)
     packs = sorted(args.packs.glob("VoxLoom-Models-*.zip"))
     if len(packs) != 6:
         raise RuntimeError("Expected all six verified model packs")

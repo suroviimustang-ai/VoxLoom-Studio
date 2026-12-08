@@ -33,7 +33,7 @@ operations. Run all commands from the root of the downloaded or cloned project.
 
 ## Windows
 
-Version 0.6.0 includes the Vosk recognizer. Requirements select the official
+Version 0.7.0 includes the Vosk recognizer. Requirements select the official
 `vosk==0.3.45` wheel on Windows/Linux and `vosk==0.3.42` Universal2 on macOS;
 0.3.45 has no macOS wheel on PyPI. Vosk models are separate extracted folders:
 see [model setup](MODULES.md#vosk).
@@ -180,7 +180,11 @@ python tools/package_release.py
 ```
 
 No model download is needed for a compact app build. The reviewed catalog in
-`assets/model-catalog.json` is bundled with the app to verify optional ZIP packs.
+`assets/model-catalog.json` verifies optional ZIP packs; `assets/model-downloads.json`
+pins the in-app downloader sources, expected files, sizes and SHA-256 digests.
+Both catalogs are bundled. Network access is needed only when a user clicks a
+download button; inference remains local. Do not regenerate hashes to accept an
+unexplained mismatch. Review upstream revisions and licences before updating either catalog.
 Windows packaging requires Inno Setup 6 or later. Linux packaging downloads
 appimagetool and its runtime from pinned releases and verifies their SHA-256 hashes
 in `packaging/tool-sources.json`. macOS packaging uses the system `hdiutil`.
