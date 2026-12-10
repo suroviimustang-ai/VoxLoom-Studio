@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, field
 from itertools import groupby
 
 import numpy as np
@@ -17,9 +17,11 @@ class Region:
     start: float
     end: float
     text: str = ""
+    segments: list[dict] = field(default_factory=list, repr=False, compare=False)
 
     def as_dict(self):
-        return asdict(self)
+        # Preserve the marker export and worker input schema. SRT uses segments.
+        return {"start": self.start, "end": self.end, "text": self.text}
 
 
 def review_segment(part, duration: float) -> dict:

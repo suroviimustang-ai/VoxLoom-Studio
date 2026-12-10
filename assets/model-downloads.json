@@ -340,6 +340,18 @@
       },
       "backend": "vosk",
       "bundled_folder": "vosk-model-small-ru-0.22"
+    },
+    "squim-objective": {
+      "kind": "files",
+      "name": "SQUIM Objective",
+      "source": "https://docs.pytorch.org/audio/2.8/generated/torchaudio.pipelines.SQUIM_OBJECTIVE.html",
+      "files": {
+        "squim_objective_dns2020.pth": {
+          "bytes": 29584237,
+          "sha256": "2c54586fea83fb5eb5394d710038ee89f55cab7011a5bf730bebed4c8777e828",
+          "url": "https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth"
+        }
+      }
     }
   }
 }

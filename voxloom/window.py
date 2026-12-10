@@ -15,7 +15,7 @@ from .audio import bounds
 from .diagnostics import LOG
 from .files import write_text_atomic
 from .i18n import language, tr
-from .jobs import Job
+from .jobs import PLAYBACK_ACTIONS, Job
 from .parameter_help import install_parameter_help, update_target_help
 from .playback import Playback
 from .processing import WHISPER_MODELS, resource_root
@@ -131,6 +131,7 @@ class MainWindow(W.QMainWindow):
         self.selection = None
         self.job = None
         self.region_index = -1
+        self._transcript_region: Region | None = None
         self.transcript_segments = []
         self._channel = 0
         self._channel_sessions = {}
@@ -237,6 +238,7 @@ class MainWindow(W.QMainWindow):
         bind(self.stop_button, "setToolTip", tr("Stop — Esc"))
         self.clock = label("00:00.000", "clock")
         self.a_b = W.QComboBox()
+        self.a_b.setSizeAdjustPolicy(W.QComboBox.SizeAdjustPolicy.AdjustToContents)
         add_item(self.a_b, tr("A  ·  Original"), "original")
         add_item(self.a_b, tr("B  ·  Result"), "result")
         bind(
@@ -369,14 +371,14 @@ class MainWindow(W.QMainWindow):
         self.hum_frequency.setRange(20, 1000)
         self.hum_frequency.setDecimals(1)
         self.hum_frequency.setValue(50)
-        self.hum_frequency.setSuffix(" Hz")
+        bind(self.hum_frequency, "setSuffix", tr(" Hz"))
         self.hum_harmonics = W.QSpinBox()
         self.hum_harmonics.setRange(1, 32)
         self.hum_harmonics.setValue(6)
         self.low_cut = W.QDoubleSpinBox()
         self.low_cut.setRange(0, 300)
         self.low_cut.setValue(70)
-        self.low_cut.setSuffix(" Hz")
+        bind(self.low_cut, "setSuffix", tr(" Hz"))
         for title, control, tip in [
             (
                 tr("Fundamental"),
@@ -727,6 +729,7 @@ class MainWindow(W.QMainWindow):
         transcript_title.setWordWrap(True)
         text_layout.addWidget(transcript_title)
         self.transcript = W.QTextEdit()
+        self.transcript.textChanged.connect(self._save_region_edit)
         bind(
             self.transcript,
             "setPlaceholderText",
@@ -853,8 +856,7 @@ class MainWindow(W.QMainWindow):
 
     def playback_available(self):
         return self.source is not None and (
-            self.job is None
-            or getattr(self.job, "action", None) in ("transcribe", "download_model")
+            self.job is None or getattr(self.job, "action", None) in PLAYBACK_ACTIONS
         )
 
     def channel_slice(self) -> slice:
@@ -894,16 +896,25 @@ class MainWindow(W.QMainWindow):
             self.selection,
             self.transcript.toPlainText(),
             self.transcript_segments,
+            self._transcript_region,
+            self.region_index,
         )
         self._channel = self.channel.currentData()
         self.timeline.set_channel(self._channel)
-        regions, selection, text, segments = self._channel_sessions.get(
-            self._channel, ([], self.selection, "", [])
+        regions, selection, text, segments, edited_region, index = (
+            self._channel_sessions.get(
+                self._channel, ([], self.selection, "", [], None, -1)
+            )
         )
         self.regions = regions
         self.update_regions()
         self.select_range(*(selection or (0, 0)))
         self.transcript.setPlainText(text)
+        self._transcript_region = edited_region
+        if 0 <= index < len(regions):
+            self.region_index = index
+            with C.QSignalBlocker(self.table):
+                self.table.selectRow(index)
         self.transcript_segments = segments
         self.refresh()
         if playing:
@@ -920,6 +931,9 @@ class MainWindow(W.QMainWindow):
         self.add_clean_stage.setEnabled(loaded and not busy)
         self.add_normalize_stage.setEnabled(loaded and not busy)
         count = len(self.regions)
+        if not count and self.transcribe_all.isChecked():
+            with C.QSignalBlocker(self.transcribe_all):
+                self.transcribe_all.setChecked(False)
         bind(self.transcribe_all, "setText", tr("All found fragments ({v0})", v0=count))
         self.transcribe_all.setEnabled(loaded and bool(count) and not busy)
         batch = self.transcribe_all.isChecked()
@@ -1004,6 +1018,7 @@ class MainWindow(W.QMainWindow):
             self.menus.refresh()
 
     def error(self, text):
+        text = text or tr("Processing error.")
         bind(self.message, "setText", str(text).splitlines()[0][:180])
         W.QMessageBox.warning(self, "VoxLoom Studio", text)
 
@@ -1050,6 +1065,7 @@ class MainWindow(W.QMainWindow):
                 add_item(
                     self.event_channel, tr("Channel {v0}", v0=channel + 1), channel + 1
                 )
+            self._transcript_region = None
             self.transcript.clear()
             self.transcript_segments = []
             self.use_noise.setChecked(False)
@@ -1064,7 +1080,13 @@ class MainWindow(W.QMainWindow):
             bind(
                 self.file_label,
                 "setText",
-                f"{Path(path).name}   •   {self.rate:,} Hz   •   {output.shape[1]} ch   •   {len(output) / self.rate:.2f} s",
+                tr(
+                    "{name}   •   {rate} Hz   •   {channels} ch   •   {duration:.2f} s",
+                    name=Path(path).name,
+                    rate=self.rate,
+                    channels=output.shape[1],
+                    duration=len(output) / self.rate,
+                ),
             )
             self.settings.setValue("folder", str(Path(path).parent))
 
@@ -1083,10 +1105,11 @@ class MainWindow(W.QMainWindow):
         noise=None,
         on_progress=None,
         on_finished=None,
+        comparison=None,
     ):
         if self.job:
             return
-        if request.get("action") not in ("transcribe", "download_model"):
+        if request.get("action") not in PLAYBACK_ACTIONS:
             self.player.pause()
         job = Job(self)
         job.action = request.get("action")
@@ -1127,7 +1150,7 @@ class MainWindow(W.QMainWindow):
 
         job.finished.connect(finished)
         try:
-            job.start(request, data, noise)
+            job.start(request, data, noise, comparison=comparison)
         except Exception as exc:
             job.cleanup()
             LOG.exception("Starting worker failed")
@@ -1238,7 +1261,9 @@ class MainWindow(W.QMainWindow):
             return
         from .pipeline import PipelineDialog
 
-        PipelineDialog(self).exec()
+        dialog = PipelineDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
 
     def run_pipeline(self):
         if self.source is None or self.job or self._pipeline_run is not None:
@@ -1307,6 +1332,7 @@ class MainWindow(W.QMainWindow):
         dialog = EffectSettings(self, method, self.effect_options.get(method))
         if dialog.exec() == W.QDialog.DialogCode.Accepted:
             self.effect_options[method] = dialog.options()
+        dialog.deleteLater()
 
     def preview_cleanup(self):
         if self.source is None or self.job:
@@ -1318,7 +1344,9 @@ class MainWindow(W.QMainWindow):
             return self.error(tr("Capture a noise profile before previewing."))
         a, b = self.processing_range()
         if self.selection is None:
-            a = min(max(0, self.player.position), len(self.source) - 1)
+            a = min(
+                max(0, round(self.timeline.cursor * self.rate)), len(self.source) - 1
+            )
         b = min(b, a + 10 * self.rate)
         original = self.active()[a:b, self.channel_slice()].copy()
         rate = self.rate
@@ -1326,7 +1354,9 @@ class MainWindow(W.QMainWindow):
         def completed(response, output):
             from .effect_ui import PreviewDialog
 
-            PreviewDialog(self, original, output, rate).exec()
+            dialog = PreviewDialog(self, original, output, rate)
+            dialog.exec()
+            dialog.deleteLater()
 
         self.run_job(
             dict(self.cleanup_request(), rate=rate),
@@ -1462,7 +1492,7 @@ class MainWindow(W.QMainWindow):
             if not available():
                 raise ValueError(
                     tr(
-                        "FlexSED is missing. Install the FlexSED pack via Models → Install pack."
+                        "FlexSED is missing. Open Models → Download and install FlexSED, or import its offline pack."
                     )
                 )
         except ValueError as exc:
@@ -1476,6 +1506,7 @@ class MainWindow(W.QMainWindow):
                 dialog = QueryReview(self, queries, response["model_queries"])
                 if dialog.exec() == W.QDialog.DialogCode.Accepted:
                     approved.extend(dialog.queries())
+                dialog.deleteLater()
 
             self.run_job(
                 {"action": "translate_queries", "text": self.event_queries.text()},
@@ -1629,7 +1660,8 @@ class MainWindow(W.QMainWindow):
         self.timeline.cursor = region.start
         if not self.transcribe_all.isChecked():
             self.transcript.setPlainText(region.text)
-            self.transcript_segments = []
+            self._transcript_region = region
+            self.transcript_segments = region.segments
         if (
             not self.timeline.left
             <= region.start
@@ -1641,7 +1673,12 @@ class MainWindow(W.QMainWindow):
         self.timeline.update()
         self.refresh()
 
+    def _save_region_edit(self) -> None:
+        if self._transcript_region is not None:
+            self._transcript_region.text = self.transcript.toPlainText()
+
     def select_range(self, start, end):
+        self._transcript_region = None
         if not self.transcribe_all.isChecked():
             self.transcript.clear()
             self.transcript_segments = []
@@ -1697,7 +1734,7 @@ class MainWindow(W.QMainWindow):
             self.vosk_model_button,
             "setToolTip",
             tr(
-                "Extract an official Vosk model ZIP, then select its folder containing am, conf and graph. Language follows the model; no automatic language detection."
+                "Choose a custom Vosk folder containing am, conf and graph. To download a supported model, open Models. The model determines the spoken language."
             ),
         )
         self.vosk_model_label.setToolTip(self.vosk_model_path)
@@ -1744,6 +1781,8 @@ class MainWindow(W.QMainWindow):
             ]
             if 0 <= region_index < len(self.regions):
                 self.regions[region_index].text = response["text"]
+                self._transcript_region = self.regions[region_index]
+                self._transcript_region.segments = self.transcript_segments
             response["message"] = tr(
                 "Transcription complete. Language: {v0}.", v0=response["language"]
             )
@@ -1778,6 +1817,7 @@ class MainWindow(W.QMainWindow):
             if index in received:
                 return
             if not received:
+                self._transcript_region = None
                 self.transcript_segments = []
                 heading = tr("Transcription run · {v0} · {v1}", v0=track, v1=channel)
                 cursor = self.transcript.textCursor()
@@ -1791,6 +1831,7 @@ class MainWindow(W.QMainWindow):
                 text = tr("[Recognition failed: {v0}]", v0=record["error"])
             else:
                 regions[index].text = record["text"]
+                regions[index].segments = record["segments"]
                 self.transcript_segments.extend(record["segments"])
             caption = tr("[{v0:.3f}–{v1:.3f} s]", v0=record["start"], v1=record["end"])
             cursor = self.transcript.textCursor()

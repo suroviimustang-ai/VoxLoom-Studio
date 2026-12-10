@@ -87,6 +87,15 @@ def execute(request_path: str) -> int:
                 output, note = normalize(data, rate, request["mode"], request["target"])
                 np.save(root / "output.npy", output, allow_pickle=False)
                 result = {"message": note}
+            elif action == "intelligibility":
+                from .intelligibility import assess
+
+                comparison = (
+                    np.load(request["comparison"], mmap_mode="r", allow_pickle=False)
+                    if request.get("comparison")
+                    else None
+                )
+                result = assess(data, rate, comparison)
             elif action == "detect":
                 result = {
                     "regions": [

@@ -1,6 +1,17 @@
-# VoxLoom Studio 0.7.0 — download models inside the app
+# VoxLoom Studio 0.8.0 — compare speech intelligibility before and after cleanup
 
 Preview release for Windows 10/11 x64, Ubuntu 24.04 x86_64 and macOS 15+ Apple Silicon.
+
+Choose **Models → SQUIM Objective → Download and install** to get the official
+29.6 MB TorchAudio model. Open a recording and select **Process → Speech
+intelligibility…**. After filtering, run it again to compare A and B on up to six
+matched speech excerpts per channel. Select a row to listen to the same passage.
+Higher predicted STOI suggests clearer speech. Measuring how many words a person
+understands requires a listening test.
+
+This release also preserves edits to speech regions, restores single-fragment
+recognition when a channel has no markers, and improves filter previews and
+recovery from interrupted model downloads.
 
 Open **Models**, select a model and click **Download and install**. VoxLoom shows
 its source and installed size, downloads with progress, checks SHA-256 and makes
@@ -19,9 +30,9 @@ Models live in the app's persistent data folder and survive application updates.
 - Fix DeepFilterNet startup on computers without Git. Packaged-app checks now
   exclude developer executables from the search path.
 
-[Install](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.7.0/docs/DOWNLOADS.md) ·
-[Models and exact sources](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.7.0/docs/MODULES.md) ·
-[Changelog](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.7.0/CHANGELOG.md)
+[Install](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.8.0/docs/DOWNLOADS.md) ·
+[Models and exact sources](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.8.0/docs/MODULES.md) ·
+[Changelog](https://github.com/suroviimustang-ai/VoxLoom-Studio/blob/v0.8.0/CHANGELOG.md)
 
 Compact installers contain the runtimes and built-in filters, with optional models
 downloaded only on request. Existing verified v1 packs remain compatible. After

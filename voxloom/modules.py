@@ -29,6 +29,15 @@ def catalog():
             for key, effect in effects().items()
         ],
         dict(
+            id="squim-objective",
+            name="SQUIM Objective",
+            download=True,
+            upstream="https://docs.pytorch.org/audio/2.8/generated/torchaudio.pipelines.SQUIM_OBJECTIVE.html",
+            instructions=tr(
+                "Models → download SQUIM Objective → Process → Speech intelligibility. Select a passage to compare the same words before and after processing."
+            ),
+        ),
+        dict(
             id="spectral",
             name="Spectral Gate",
             upstream="https://github.com/timsainb/noisereduce",
@@ -143,6 +152,10 @@ def catalog():
 def installed(module):
     from .processing import model_directory, whisper_ready
 
+    if module.get("download"):
+        from .model_downloads import ready
+
+        return ready(module["id"])
     if "pack" not in module:
         return True
     key = module["id"]
@@ -175,7 +188,7 @@ def catalog_html():
             tr("External model folder")
             if module["id"] == "vosk"
             else tr("Built in")
-            if "pack" not in module
+            if "pack" not in module and not module.get("download")
             else tr("installed")
             if installed(module)
             else tr("not installed")

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.0 — 2026-12-10
+
+- Estimate speech intelligibility offline with SQUIM Objective. Compare original
+  and processed speech on matched excerpts per channel, inspect the predicted
+  STOI and select an excerpt for listening. Install the weights from Models.
+
+- Keep manual speech-region text edits when navigating markers and exporting JSON.
+  Restore the original timed subtitles when returning to a transcribed region.
+- Restore selection transcription when the active channel has no speech regions.
+- Start filter previews at the visible timeline cursor after seeking or stopping.
+- Reuse fully received, verified partial downloads and fall back to an installed
+  Vosk model when the saved custom folder is incomplete.
+- Localize waveform labels, file information and frequency units. Update Vosk
+  and FlexSED setup hints for the in-app model manager.
+
 ## 0.7.0 — 2026-12-08
 
 - Add an English/Russian model manager with Download and install buttons, source

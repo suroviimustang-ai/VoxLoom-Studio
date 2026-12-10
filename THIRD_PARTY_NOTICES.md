@@ -32,6 +32,14 @@ versions are recorded in `licenses/dependencies.json` and `requirements-lock.txt
 Redistribution requires the applicable corresponding source and notices for
 copyleft components, including PyQt. This file does not relicense dependencies.
 
+## TorchAudio SQUIM Objective
+
+Speech intelligibility estimation uses the unmodified SQUIM Objective DNS 2020
+weights by Kumar et al. and the TorchAudio contributors. TorchAudio identifies
+the checkpoint as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Model card and attribution](https://docs.pytorch.org/audio/2.8/generated/torchaudio.pipelines.SQUIM_OBJECTIVE.html)
+and [TorchAudio source](https://github.com/pytorch/audio/tree/v2.8.0/src/torchaudio/models/squim).
+
 ## FlexSED
 
 FlexSED inference sources: JHU-LCAP/FlexSED, copyright (c) 2025 Jiarui Hai,

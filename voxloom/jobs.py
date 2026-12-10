@@ -11,6 +11,8 @@ from PyQt6 import QtCore as C
 from .diagnostics import LOG
 from .i18n import language, tr
 
+PLAYBACK_ACTIONS = {"transcribe", "download_model", "intelligibility"}
+
 
 class Job(C.QObject):
     finished = C.pyqtSignal(dict, object)
@@ -30,13 +32,14 @@ class Job(C.QObject):
         self.cancelled = False
         self.settled = False
         self.progress_count = 0
+        self.last_download_progress = None
         self.batch_transcription = False
         self.action = None
         self.progress_timer = C.QTimer(self)
         self.progress_timer.setInterval(100)
         self.progress_timer.timeout.connect(self._read_progress)
 
-    def start(self, request, data=None, noise=None):
+    def start(self, request, data=None, noise=None, *, comparison=None):
         request = dict(request)
         request["ui_language"] = language()
         self.action = request.get("action")
@@ -58,6 +61,9 @@ class Job(C.QObject):
         if noise is not None:
             np.save(root / "noise.npy", noise, allow_pickle=False)
             request["noise"] = str(root / "noise.npy")
+        if comparison is not None:
+            np.save(root / "comparison.npy", comparison, allow_pickle=False)
+            request["comparison"] = str(root / "comparison.npy")
         path = root / "request.json"
         path.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
         args = ["--worker", str(path)]
@@ -74,7 +80,20 @@ class Job(C.QObject):
             path = Path(self.temp.name) / "download-progress.json"
             if path.is_file():
                 try:
-                    self.progress.emit(json.loads(path.read_text("utf-8")))
+                    record = json.loads(path.read_text("utf-8"))
+                    if (
+                        not isinstance(record, dict)
+                        or record.get("phase")
+                        not in ("checking", "downloading", "installing")
+                        or any(
+                            type(record.get(key)) is not int or record[key] < 0
+                            for key in ("downloaded", "total")
+                        )
+                    ):
+                        raise ValueError("Invalid model download progress record")
+                    if record != self.last_download_progress:
+                        self.last_download_progress = record
+                        self.progress.emit(record)
                 except (OSError, ValueError):
                     LOG.exception("Could not read model download progress")
             return

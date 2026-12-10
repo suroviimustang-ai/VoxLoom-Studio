@@ -29,12 +29,14 @@
   <a href="docs/BUILDING.md"><img src="https://img.shields.io/badge/Python-3.11-blue" alt="Python 3.11"></a>
 </p>
 
-Version 0.7.0 adds **one-click model downloads** with visible sources, resumable
-transfers, SHA-256 verification and automatic activation.
+Version 0.8.0 adds **speech intelligibility estimates** for the original and
+processed recording. Open **Models → SQUIM Objective → Download and install**
+once, then choose **Process → Speech intelligibility…** to compare the same
+speech excerpts on each channel.
 
 ## First launch
 
-1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-macos-arm64.dmg).
+1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-macos-arm64.dmg).
 2. Launch VoxLoom and open **Models**. Click **Download and install** next to **Whisper Small** for multilingual speech recognition, including English and all other languages supported by that model.
 3. Optionally install **DeepFilterNet3** the same way for neural speech cleanup. Wait for **Model ready**, then use the Speech or Cleanup tab. No folder selection or restart is needed.
 
@@ -77,6 +79,9 @@ passed 47 tests and six simulated display configurations on each operating syste
 - Restore speech with Spectral Gate, RNNoise and DeepFilterNet3; filter hum and
   normalize loudness using LUFS or sample peaks.
 - Find speech with Silero VAD and sound events with FlexSED + CLAP, with colored regions.
+- Estimate speech intelligibility on the original and after filtering. Compare
+  the same excerpts per channel and jump to a phrase for listening.
+  [SQUIM setup and interpretation](docs/MODULES.md#speech-intelligibility)
 - Transcribe English and all other languages supported by the selected multilingual
   Whisper model (base, small or large-v3-turbo); export TXT and SRT. Choose English
   for English recordings or Auto-detect for other supported languages.
@@ -168,7 +173,7 @@ The local Windows installer pipeline (`build.ps1`) requires Inno Setup 6 and an
 English Windows SAPI voice for its speech fixture. It checks mandatory weights,
 DLL imports, the frozen executable, codecs, VAD, denoisers, FlexSED and all three
 Whisper models without downloading models at runtime.
-Full installer output: `release/VoxLoom-Studio-Setup-0.7.0-Offline-win-x64.exe`.
+Full installer output: `release/VoxLoom-Studio-Setup-0.8.0-Offline-win-x64.exe`.
 The same pipeline's portable output is `dist-flexsed/VoxLoom/VoxLoom.exe`;
 keep the entire directory.
 

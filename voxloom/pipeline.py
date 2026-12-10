@@ -264,7 +264,7 @@ class PipelineDialog(W.QDialog):
             elif key == "strength":
                 control.setSuffix(" %")
             elif key in ("hum_frequency", "low_cut"):
-                control.setSuffix(" Hz")
+                control.setSuffix(tr(" Hz"))
             caption = W.QLabel(title)
             caption.setToolTip(control.toolTip())
             form.addRow(caption, control)

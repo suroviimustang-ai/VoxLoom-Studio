@@ -1,4 +1,7 @@
-#define AppVersion "0.7.0"
+#define AppVersion "0.8.0"
+#ifndef BundleDir
+#define BundleDir "..\dist-flexsed\VoxLoom"
+#endif
 [Setup]
 AppId={{E7154787-0A29-47F9-AC3F-031CA0F2C83A}
 AppName=VoxLoom Studio
@@ -27,7 +30,7 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 
 [Files]
-Source: "..\dist-flexsed\VoxLoom\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#BundleDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\VoxLoom Studio"; Filename: "{app}\VoxLoom.exe"

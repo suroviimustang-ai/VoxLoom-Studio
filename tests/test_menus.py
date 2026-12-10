@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -70,7 +71,7 @@ def test_model_download_buttons_show_sources_and_route_without_audio(
     window.transcript.setPlainText("Keep my transcript")
     dialog = model_manager.create_model_manager(window)
     table = dialog.findChild(W.QTableWidget)
-    assert table.rowCount() == 8
+    assert table.rowCount() == len(model_manager.catalog())
     assert "huggingface.co/Systran" in dialog.findChild(W.QLabel, "modelSource").text()
     table.cellWidget(1, 3).click()
     request = window.run_job.call_args.args[0]
@@ -168,7 +169,8 @@ def test_preview_uses_channel_cursor_and_does_not_commit(window, monkeypatch):
     window.rate = 16000
     window.reset_channels()
     window.channel.setCurrentIndex(window.channel.findData(2))
-    window.player.position = 32000
+    window.player.position = 12345
+    window.seek(2.0)
     window.run_job = Mock()
     window.preview_cleanup()
     args = window.run_job.call_args.args
@@ -244,7 +246,7 @@ def test_text_undo_is_separate_from_processing_and_about_shows_version(
 
 
 @pytest.mark.parametrize("outcome", ["success", "error", "cancel", "start_error"])
-@pytest.mark.parametrize("action", ["transcribe", "download_model"])
+@pytest.mark.parametrize("action", ["transcribe", "download_model", "intelligibility"])
 def test_read_only_jobs_keep_playback_and_transport_available(
     window, monkeypatch, outcome, action
 ):
@@ -355,6 +357,68 @@ def test_channel_edits_preserve_other_samples_and_undo(stereo_window):
     np.testing.assert_array_equal(window.source, original)
 
 
+def test_intelligibility_routes_timeline_selection_and_reopens_excerpt(
+    stereo_window, monkeypatch
+):
+    from voxloom import intelligibility_ui as ui
+
+    window = stereo_window
+    window.result = window.source * 0.5
+    window.channel.setCurrentIndex(2)
+    window.select_range(0.02, 0.08)
+    window.run_job = Mock()
+    monkeypatch.setattr(ui, "ready", lambda _: True)
+    window.menus.actions["intelligibility"].trigger()
+    call = window.run_job.call_args
+    assert call.args[0]["action"] == "intelligibility"
+    np.testing.assert_array_equal(call.args[3], window.source[960:3840, 1:2])
+    np.testing.assert_array_equal(
+        call.kwargs["comparison"], window.result[960:3840, 1:2]
+    )
+
+    def review(dialog):
+        table = dialog.findChild(W.QTableWidget)
+        assert table.item(1, 0).text() == "2"
+        assert table.item(1, 4).text() == "+0.100"
+        table.selectRow(1)
+        select = next(
+            b
+            for b in dialog.findChildren(W.QPushButton)
+            if b.text() == "Select excerpt"
+        )
+        assert select.isEnabled()
+        select.click()
+
+    monkeypatch.setattr(W.QDialog, "exec", review)
+    report = {
+        "channels": [
+            {
+                "medians": [0.6, 0.7],
+                "excerpts": [{"start": 0.01, "end": 0.04, "scores": [0.6, 0.7]}],
+            }
+        ]
+    }
+    call.args[2](report, None)
+    assert window.selection == pytest.approx((0.03, 0.06))
+
+
+def test_missing_intelligibility_model_opens_correct_download(
+    stereo_window, monkeypatch
+):
+    from voxloom import intelligibility_ui as ui
+    from voxloom.model_manager import create_model_manager
+
+    monkeypatch.setattr(ui, "ready", lambda _: False)
+    manager = Mock()
+    monkeypatch.setattr(ui, "show_model_manager", manager)
+    stereo_window.menus.actions["intelligibility"].trigger()
+    manager.assert_called_once_with(stereo_window, "squim-objective")
+    dialog = create_model_manager(stereo_window, "squim-objective")
+    table = dialog.findChild(W.QTableWidget)
+    assert table.item(table.currentRow(), 0).text() == "SQUIM Objective"
+    dialog.deleteLater()
+
+
 def test_selected_channel_reaches_audio_jobs_and_noise_profile(stereo_window):
     window = stereo_window
     window.noise = window.source[:1000].copy()
@@ -434,6 +498,56 @@ def test_channel_labels_translate_and_loading_resets_selection(stereo_window):
     assert not window._channel_sessions
 
 
+def test_empty_channel_allows_selection_asr_after_batch_mode(stereo_window):
+    from voxloom.speech import Region
+
+    window = stereo_window
+    window.regions = [Region(0.01, 0.04)]
+    window.update_regions()
+    window.transcribe_all.setChecked(True)
+    window.channel.setCurrentIndex(1)
+    window.select_range(0.01, 0.03)
+    assert not window.transcribe_all.isChecked()
+    assert window.transcribe_button.isEnabled()
+    window.run_job = Mock()
+    window.transcribe()
+    assert "regions" not in window.run_job.call_args.args[0]
+
+
+def test_region_edit_survives_navigation_language_and_json_export(stereo_window):
+    from voxloom.speech import Region
+
+    window = stereo_window
+    window.regions = [Region(0.01, 0.04, "first"), Region(0.05, 0.08, "second")]
+    window.update_regions()
+    window.select_region(0)
+    window.run_job = Mock()
+    window.transcribe()
+    window.run_job.call_args.args[2](
+        {
+            "text": "first",
+            "language": "en",
+            "segments": [{"start": 0, "end": 0.03, "text": "first"}],
+        },
+        None,
+    )
+    window.transcript.selectAll()
+    window.transcript.insertPlainText("Исправленный текст")
+    window.ui_language.setCurrentIndex(window.ui_language.findData("ru"))
+    window.select_region(1)
+    assert window.transcript.toPlainText() == "second"
+    window.select_region(0)
+    assert window.transcript.toPlainText() == "Исправленный текст"
+    assert window.save_srt_button.isEnabled()
+    assert window.transcript_segments == [{"start": 0.01, "end": 0.04, "text": "first"}]
+    window.write_text = Mock()
+    window.export_regions()
+    assert (
+        json.loads(window.write_text.call_args.args[2])["regions"][0]["text"]
+        == "Исправленный текст"
+    )
+
+
 def test_parameter_help_translates_without_changing_settings(window):
     controls = [
         window.strength,
@@ -464,6 +578,8 @@ def test_parameter_help_translates_without_changing_settings(window):
     assert window.threshold.value() == 0.35 and window.silence.value() == 700
     assert "Меньше" in window.threshold.toolTip()
     assert window.auto_height.text() == "Автомасштабирование"
+    assert window.hum_frequency.suffix() == window.low_cut.suffix() == " Гц"
+    assert window.listen_button.text() == "Прослушать"
     assert window.strength_label.toolTip() == window.strength.toolTip()
     for form in window.findChildren(W.QFormLayout):
         for control in (

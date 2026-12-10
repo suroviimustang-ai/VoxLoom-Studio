@@ -6,6 +6,7 @@ from PyQt6 import QtWidgets as W
 
 from . import __version__
 from .i18n import tr
+from .intelligibility_ui import start_assessment
 from .ui_language import bind
 
 
@@ -113,6 +114,14 @@ class WorkspaceMenus:
             ("transcribe", tr("&Transcribe selection"), window.transcribe_button),
         ):
             self.link(self.process, key, title, button)
+        self.loaded.append(
+            self.action(
+                self.process,
+                "intelligibility",
+                tr("Speech intelligibility…"),
+                lambda: start_assessment(window),
+            )
+        )
         self.process.addSeparator()
         self.link(self.process, "models", tr("&Models…"), window.models_button)
         self.action(self.process, "cancel", tr("Cancel &task"), window.cancel_job)

@@ -55,10 +55,15 @@ def ready(name, spec=None):
         return False
 
 
-def default_vosk_path(saved=""):
+def default_vosk_path(saved: str = "") -> str:
     """Keep a user's chosen model; otherwise discover a managed or bundled one."""
-    if saved and (Path(saved) / "am/final.mdl").is_file():
-        return saved
+    from .vosk_speech import validate_model_path
+
+    if saved:
+        try:
+            return str(validate_model_path(saved))
+        except (OSError, ValueError):
+            pass  # A moved or incomplete custom model must not mask a usable one.
     for name, spec in catalog().items():
         if spec.get("backend") == "vosk" and ready(name, spec):
             return str(model_path(name, spec))
@@ -111,6 +116,14 @@ def fetch(url, target, *, limit, expected=None, progress=lambda *_: None):
     last = None
     for attempt in range(3):
         start = partial.stat().st_size if partial.exists() else 0
+        if (
+            expected is not None
+            and start == expected["bytes"]
+            and matches(partial, expected)
+        ):
+            os.replace(partial, target)
+            progress(start, start)
+            return target
         if start >= limit:
             partial.unlink()
             start = 0
@@ -189,7 +202,8 @@ def download_model(name, *, progress=lambda *_: None, staging_root=None):
 
     from .processing import writable_models
 
-    if name not in catalog():
+    sources = catalog()
+    if name not in sources:
         raise ValueError(tr("Unknown model download."))
     root = writable_models()
     root.mkdir(parents=True, exist_ok=True)
@@ -202,19 +216,16 @@ def download_model(name, *, progress=lambda *_: None, staging_root=None):
             )
         )
     try:
-        return _download_model(name, progress=progress, staging_root=staging_root)
+        return _download_model(
+            name, sources[name], root, progress=progress, staging_root=staging_root
+        )
     finally:
         lock.unlock()
 
 
-def _download_model(name, *, progress, staging_root):
+def _download_model(name, spec, root: Path, *, progress, staging_root):
     from .modelpacks import install_pack
-    from .processing import writable_models
 
-    sources = catalog()
-    if name not in sources:
-        raise ValueError(tr("Unknown model download."))
-    spec = sources[name]
     expected = spec["files"]
     for filename in expected:
         path = PurePosixPath(filename)
@@ -229,8 +240,6 @@ def _download_model(name, *, progress, staging_root):
     current = model_path(name, spec)
     if all(matches(current / f, info) for f, info in expected.items()):
         return {"model": name, "path": str(current), "already_installed": True}
-    root = writable_models()
-    root.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:24]
     cache = root / ".downloads" / key
     cache.mkdir(parents=True, exist_ok=True)

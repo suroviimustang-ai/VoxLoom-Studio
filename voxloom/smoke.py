@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from PyQt6 import QtCore as C
 from PyQt6 import QtWidgets as W
 
 
@@ -69,7 +70,7 @@ def run(app, window, fixture, destination):
         manager.show()
         app.processEvents()
         model_table = manager.findChild(W.QTableWidget)
-        assert model_table.rowCount() == 8
+        assert model_table.findItems("SQUIM Objective", C.Qt.MatchFlag.MatchExactly)
         assert manager.width() <= available.width()
         assert manager.height() <= available.height()
         manager.grab().save(str(root / "model-manager.png"))

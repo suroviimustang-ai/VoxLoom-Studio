@@ -12,7 +12,7 @@ from .processing import writable_models
 from .ui_language import bind
 
 
-def create_model_manager(window):
+def create_model_manager(window, selected_model=None):
     from .modules import catalog_html
 
     dialog = W.QDialog(window)
@@ -20,6 +20,10 @@ def create_model_manager(window):
     layout = W.QVBoxLayout(dialog)
     intro = W.QLabel(
         tr(
+            "Speech intelligibility requires SQUIM Objective. Click Download and install on the selected row, then run Speech intelligibility again."
+        )
+        if selected_model == "squim-objective"
+        else tr(
             "Choose a model and click Download and install. VoxLoom verifies it and makes it available automatically. Interrupted downloads can be resumed. Models stay installed when the app is updated."
         )
     )
@@ -100,7 +104,10 @@ def create_model_manager(window):
             row,
             1,
             W.QTableWidgetItem(
-                f"{sum(f['bytes'] for f in spec['files'].values()) / 1e6:.0f} MB"
+                tr(
+                    "{size:.0f} MB",
+                    size=sum(f["bytes"] for f in spec["files"].values()) / 1e6,
+                )
             ),
         )
         table.setItem(
@@ -143,7 +150,9 @@ def create_model_manager(window):
 
     table.setSelectionBehavior(W.QAbstractItemView.SelectionBehavior.SelectRows)
     table.currentCellChanged.connect(show_source)
-    table.setCurrentCell(0, 0)
+    table.setCurrentCell(
+        list(sources).index(selected_model) if selected_model else 0, 0
+    )
     layout.addWidget(source)
     details = W.QTextBrowser()
     details.setOpenExternalLinks(True)
@@ -190,5 +199,9 @@ def create_model_manager(window):
     return dialog
 
 
-def show_model_manager(window):
-    create_model_manager(window).exec()
+def show_model_manager(window, selected_model=None):
+    dialog = create_model_manager(window, selected_model)
+    try:
+        dialog.exec()
+    finally:
+        dialog.deleteLater()

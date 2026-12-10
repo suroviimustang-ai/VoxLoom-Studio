@@ -29,6 +29,25 @@ Lower is better. WER = (substitutions + deletions + insertions) / 68 reference w
 
 Whisper Large-v3-Turbo with adaptive SpectralGate had the lowest WER on the noisy variants (66.18%). That is still unreliable transcription. RNNoise substantially attenuated pauses but did not improve Small WER. Compact Vosk did not outperform Whisper here; these results say nothing about larger Vosk models or other recordings. No human intelligibility or MOS study was performed.
 
+## Speech intelligibility estimates
+
+On 2026-12-10, the VoxLoom assessment worker compared the noisy WAV above with
+two filtered versions. Silero found speech on the noisy track. Both runs scored
+the same six mono excerpts (14.71 s total) with SQUIM Objective. The model used
+only the waveform being scored. The clean recording and transcript were used
+in neither prediction.
+
+| Recording | Median predicted STOI | Change from noisy | Whisper Small WER |
+| --- | ---: | ---: | ---: |
+| Strong noise | 0.555 | — | 91.18% |
+| SpectralGate adaptive 95% | 0.677 | +0.122 | 79.41% |
+| DeepFilterNet3 80% | 0.732 | +0.177 | 88.24% |
+
+DeepFilterNet3 had the higher predicted intelligibility on this clip. Whisper
+Small made fewer word errors after SpectralGate. To listen to the same passage
+in all three WAVs, try 14.716–17.104 s. The scores there were 0.552, 0.685 and
+0.734 respectively. [Assessment method](MODULES.md#speech-intelligibility)
+
 ## Source, licence and exact method
 
 LibriSpeech dev-clean, utterance **1272-128104-0004**, 29.4 s, 16 kHz mono. Vassil Panayotov with the assistance of Daniel Povey; source LibriVox audiobooks. [OpenSLR source and licence](https://www.openslr.org/12), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Pinned mirror](https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy/tree/5be91486e11a2d616f4ec5db8d3fd248585ac07a), clean/validation row 4. Original SHA256: `07244790e9a8300bfcbf12c28ac5230792e75238d03b2ac167a72bf3943c5404`.

@@ -20,7 +20,7 @@ required_assets = [
 if bundle_models:
     required_assets += [
         root / "models/DeepFilterNet3/config.ini",
-        root / "assets/voxloom.ico",
+        root / "models/squim-objective/squim_objective_dns2020.pth",
         root / "models/flexsed/manifest.json",
         root / "models/flexsed/flexsed_as.pt",
         root / "models/flexsed/clap-text/model.safetensors",

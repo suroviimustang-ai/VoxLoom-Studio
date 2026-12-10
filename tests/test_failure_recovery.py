@@ -42,6 +42,22 @@ def test_cleanup_failure_does_not_swallow_completion(app):
     assert replies == [{"ok": True}]
 
 
+def test_download_progress_ignores_bad_and_repeated_records(app, tmp_path):
+    job = Job()
+    job.action = "download_model"
+    job.temp = SimpleNamespace(name=str(tmp_path), cleanup=lambda: None)
+    records, replies = [], []
+    job.progress.connect(records.append)
+    job.finished.connect(lambda response, _: replies.append(response))
+    good = {"phase": "downloading", "downloaded": 55, "total": 100}
+    for value in ([], {"phase": "downloading", "downloaded": None}, good, good):
+        (tmp_path / "download-progress.json").write_text(json.dumps(value))
+        job._read_progress()
+    job._settle({"ok": True}, None)
+    assert records == [good]
+    assert replies == [{"ok": True}]
+
+
 def test_worker_bad_request_is_structured(tmp_path):
     request = tmp_path / "request.json"
     request.write_text("{", encoding="utf-8")

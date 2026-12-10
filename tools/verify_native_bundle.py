@@ -59,6 +59,23 @@ def main():
     result = json.loads((folder / "result.json").read_text("utf-8"))
     if not result.get("ok"):
         raise RuntimeError(result)
+    request.write_text(
+        json.dumps({"action": "download_model", "model": "squim-objective"}),
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [str(executable), "--worker", str(request)],
+        env=environment,
+        check=True,
+        timeout=300,
+    )
+    result = json.loads((folder / "result.json").read_text("utf-8"))
+    if not result.get("ok") or not Path(result["path"]).resolve().is_relative_to(
+        models.resolve()
+    ):
+        raise RuntimeError(
+            f"SQUIM was not installed into the selected model folder: {result}"
+        )
     smoke = subprocess.run(
         [
             str(executable),

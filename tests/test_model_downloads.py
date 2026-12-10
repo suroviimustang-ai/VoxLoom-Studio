@@ -205,7 +205,7 @@ def test_two_instances_cannot_write_same_download(tmp_path, sandbox):
 
 def test_catalog_paths_and_urls_are_pinned():
     catalog = downloads.catalog()
-    assert len(catalog) == 8
+    assert "squim-objective" in catalog and len(catalog) == 9
     for name, spec in catalog.items():
         assert spec["source"].startswith("https://")
         for filename, record in spec["files"].items():
@@ -226,6 +226,30 @@ def test_http_and_unknown_models_rejected(tmp_path, sandbox):
         downloads.fetch("http://example.test/model", tmp_path / "model", limit=10)
     with pytest.raises(ValueError, match="Unknown"):
         downloads.download_model("../outside")
+
+
+def test_fully_received_partial_is_verified_without_network(tmp_path, monkeypatch):
+    target = tmp_path / "weights.bin"
+    payload = b"complete weights"
+    target.with_suffix(".bin.partial").write_bytes(payload)
+    monkeypatch.setattr(
+        downloads.urllib.request,
+        "urlopen",
+        Mock(side_effect=AssertionError("unexpected network request")),
+    )
+    downloads.fetch(
+        "https://example.test/model", target, limit=len(payload), expected=info(payload)
+    )
+    assert target.read_bytes() == payload
+
+
+def test_incomplete_saved_vosk_falls_back_to_managed_model(tmp_path, monkeypatch):
+    saved = tmp_path / "old"
+    (saved / "am").mkdir(parents=True)
+    (saved / "am/final.mdl").write_bytes(b"left over")
+    monkeypatch.setattr(downloads, "ready", lambda name, _: name == "vosk-ru")
+    monkeypatch.setattr(downloads, "model_path", lambda *_: tmp_path / "managed")
+    assert downloads.default_vosk_path(str(saved)) == str(tmp_path / "managed")
 
 
 def test_managed_vosk_found_on_next_start(tmp_path, monkeypatch):

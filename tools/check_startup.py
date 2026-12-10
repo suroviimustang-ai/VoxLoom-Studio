@@ -207,7 +207,9 @@ def check(name):
         )
         browser = dialog.findChild(W.QTextBrowser)
         assert browser.toHtml().count("releases/download/") == 6
-        assert dialog.findChild(W.QTableWidget).rowCount() == 8
+        assert dialog.findChild(W.QTableWidget).findItems(
+            "SQUIM Objective", C.Qt.MatchFlag.MatchExactly
+        )
         dialog.grab().save(str(OUT / f"{name}-{code}-models.png"))
         dialog.close()
         dialog.deleteLater()

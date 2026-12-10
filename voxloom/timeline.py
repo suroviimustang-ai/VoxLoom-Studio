@@ -144,12 +144,12 @@ class Timeline(W.QWidget):
             p.setPen(G.QColor("#27303d"))
             p.drawLine(x, 30, x, height)
             p.setPen(G.QColor("#8d9aaf"))
-            p.drawText(x + 5, 21, f"{tick:.2f}s")
+            p.drawText(x + 5, 21, tr("{v0:.2f} s", v0=tick))
             tick += step
         for i, (title, subtitle, color) in enumerate(
             [
-                ("01  ORIGINAL", tr("Original recording"), "#758aa6"),
-                ("02  RESTORED", tr("Result"), "#5bdac6"),
+                (tr("01  ORIGINAL"), tr("Original recording"), "#758aa6"),
+                (tr("02  RESTORED"), tr("Result"), "#5bdac6"),
             ]
         ):
             top = 36 + i * track_height
@@ -162,7 +162,7 @@ class Timeline(W.QWidget):
             p.drawText(
                 12,
                 round(top + 66),
-                f"{self.data[i].shape[1]} ch"
+                tr("{count} ch", count=self.data[i].shape[1])
                 if self.data[i] is not None
                 else tr("Waiting for processing"),
             )

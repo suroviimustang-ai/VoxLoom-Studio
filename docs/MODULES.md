@@ -1,6 +1,6 @@
 # Modules: downloads, installation and activation
 
-This is the complete supported catalog for VoxLoom 0.7.0 on Windows, macOS and
+This is the supported catalog for the current source tree on Windows, macOS and
 Ubuntu. Open **Models** in the app for the same instructions, clickable links and
 installation status in English or Russian. Eleven components are included; six
 optional packs cover Whisper, DeepFilterNet3, FlexSED/CLAP and Russian query translation.
@@ -25,6 +25,7 @@ Vosk's runtime is also included; its small English and Russian models can be ins
 | FlexSED + CLAP | [Verified VoxLoom v1 pack](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.6.0/VoxLoom-Models-flexsed-v1.zip); includes app-specific text-encoder conversion. [Original FlexSED weights](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) |
 | OPUS-MT RU → EN | [Helsinki-NLP](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en), pinned revision; local provenance metadata is supplied by VoxLoom |
 | Vosk Small English / Russian | [Official Vosk server](https://alphacephei.com/vosk/models), verified per-file hashes |
+| SQUIM Objective | [TorchAudio model card](https://docs.pytorch.org/audio/2.8/generated/torchaudio.pipelines.SQUIM_OBJECTIVE.html) · [Official weights, 29.6 MB](https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth) |
 
 Exact download URLs, sizes and SHA-256 digests are committed in
 [`assets/model-downloads.json`](../assets/model-downloads.json). Updating the app
@@ -61,6 +62,41 @@ Recognition accuracy varies by language, model and recording quality.
 | [DeepFilterNet3](https://github.com/Rikorose/DeepFilterNet) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-DeepFilterNet3-v1.zip) · 8 / 9 MB download / installed | Cleanup → DeepFilterNet3 → Clean. Compare original A and processed B by listening. Uses 48 kHz internally; input sample rate and channel layout are preserved. |
 | [FlexSED + CLAP](https://huggingface.co/Higobeatz/FlexSED/tree/main/ckpts) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.3.0/VoxLoom-Models-flexsed-v1.zip) · 862 / 937 MB download / installed | Events → enter descriptions separated by commas → Find events. English works directly; Russian needs the RU → EN query pack. Results are listening markers, not separated audio or transcripts. |
 | [OPUS-MT RU → EN queries](https://huggingface.co/Helsinki-NLP/opus-mt-ru-en) | [Download ZIP](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.5.0/VoxLoom-Models-query-ru-en-v1.zip) · approximately 294 / 311 MB download / installed | Models → Install pack → Events → enter Russian descriptions → review/edit English translations → Find events. Also install FlexSED. English descriptions bypass translation. |
+
+## Speech intelligibility
+
+1. Open **Models**, select **SQUIM Objective** and click **Download and install**.
+   VoxLoom verifies the official weights. Assessment then works offline on CPU.
+2. Open a recording. Select a phrase to assess that passage, or clear the
+   selection to sample the recording. Pick **All channels**, **Left** or **Right**
+   as needed.
+3. Choose **Process → Speech intelligibility…**. With just the original, the
+   report shows A. After applying a filter or a chain, run the command again for
+   A, B and their difference. Each row compares the same channel and time range.
+4. Select a time range in the report and click **Select excerpt**. Use the
+   transport and A/B switch to hear both versions of those words.
+
+SQUIM predicts the Short-Time Objective Intelligibility (STOI) index from a
+single waveform. Higher scores on its 0–1 scale suggest clearer speech.
+Estimating the fraction of words a person understands requires a listening test.
+The model was trained on DNS 2020. Overlapping voices, whispering, severe
+distortion or unusual noise can make its estimates unreliable.
+
+VoxLoom runs Silero VAD independently on each track and channel. It takes up to six
+1–4 second excerpts spread across the detected speech regions on A. When A has no
+eligible regions it selects them on B. It scores the same intervals on each track
+at 16 kHz. A dash marks insufficient detected speech or an unusable estimate.
+The summary shows each track's median only when all sampled excerpts have a score.
+The difference column subtracts A from B in index units. Detection may miss quiet
+words, and unscored parts can still contain speech. Compare scores for the same
+recording, time range and channel. [TorchAudio SQUIM implementation](https://github.com/pytorch/audio/blob/v2.8.0/src/torchaudio/models/squim/objective.py)
+
+For controlled experiments with a time-aligned clean recording of the same
+utterance, [pystoi](https://github.com/mpariente/pystoi) computes reference-based
+STOI and extended STOI. If a checked transcript is available, [JiWER](https://github.com/jitsi/jiwer)
+measures the recognizer's word and character error rates. See the project's
+[strong-noise comparison](STRONG_NOISE_DEMO.md) for an example of how the
+intelligibility prediction and recognition errors can rank filters differently.
 
 ## Vosk
 

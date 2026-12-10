@@ -139,7 +139,11 @@ class PreviewDialog(W.QDialog):
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(
             lambda: self.clock.setText(
-                f"{self.player.position / rate:.1f} / {len(original) / rate:.1f} s"
+                tr(
+                    "{position:.1f} / {duration:.1f} s",
+                    position=self.player.position / rate,
+                    duration=len(original) / rate,
+                )
             )
         )
         self.timer.start(100)

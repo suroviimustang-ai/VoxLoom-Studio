@@ -70,7 +70,7 @@ def test_all_trusted_packs_have_download_and_activation_instructions():
     )
     modules = catalog()
     packs = [module for module in modules if "pack" in module]
-    assert len(modules) == 18 and len(packs) == 6
+    assert len(modules) == 19 and len(packs) == 6
     assert {module["id"] for module in packs} == set(trusted["models"])
     for module in modules:
         assert "→" in module["instructions"]

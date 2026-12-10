@@ -1,7 +1,7 @@
 # Download and install
 
 
-This guide covers **VoxLoom 0.7.0**. A normal installation needs no separate Python,
+This guide covers **VoxLoom 0.8.0**. A normal installation needs no separate Python,
 Git, Windows terminal, API keys or dedicated graphics card. The interface starts
 in English on Windows, macOS and Linux. Choose **Русский** in the top bar to
 switch immediately; the setting is saved. Transcription language is independent.
@@ -10,14 +10,14 @@ Documentation is provided in English.
 ## 1. Download the app for your system
 
 Use a direct link below. The same files are in **Assets** on the
-[0.7.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.7.0).
+[0.8.0 release page](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/tag/v0.8.0).
 The **Source code** archives and `.json` build reports are not needed for installation.
 
 | System | Download | Install or launch |
 | --- | --- | --- |
-| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
-| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
-| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.7.0/VoxLoom-Studio-0.7.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
+| Windows 10/11 x64 | [Download EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-windows-x64.exe) | Open the EXE, finish the installer, then launch VoxLoom from Start |
+| Ubuntu 24.04 x64 | [Download AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-linux-x86_64.AppImage) | Make the file executable, then launch it |
+| macOS 15+ Apple Silicon | [Download DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-macos-arm64.dmg) | Open the image, drag VoxLoom into Applications, then launch it from Applications |
 
 This binary release is a preview. Windows binaries are unsigned and the macOS
 app is not Developer ID signed or notarized. Consult the release reports for the
@@ -27,14 +27,14 @@ this dependency profile.
 On Linux:
 
 ```bash
-chmod +x VoxLoom-Studio-0.7.0-linux-x86_64.AppImage
-./VoxLoom-Studio-0.7.0-linux-x86_64.AppImage
+chmod +x VoxLoom-Studio-0.8.0-linux-x86_64.AppImage
+./VoxLoom-Studio-0.8.0-linux-x86_64.AppImage
 ```
 
 If the system has no FUSE support, the runtime also supports:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.7.0-linux-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./VoxLoom-Studio-0.8.0-linux-x86_64.AppImage
 ```
 
 ## 2. Choose your models
@@ -46,6 +46,11 @@ you do not need a separate pack for each spoken language. Language coverage depe
 on the model, and accuracy varies with the language and recording. See Whisper's
 [models and languages](https://github.com/openai/whisper#available-models-and-languages).
 Optionally add DeepFilterNet3 for neural speech cleanup. Other packs can be installed later.
+
+For speech intelligibility, choose **Models → SQUIM Objective → Download and
+install**. The 29.6 MB checkpoint comes from PyTorch. Open a recording and choose
+**Process → Speech intelligibility…** to estimate STOI. Run the command again
+after applying a filter to compare the same excerpts. [Model and interpretation](MODULES.md#speech-intelligibility)
 
 Open **Models**, choose a model and click **Download and install**. The app shows
 the source and installed size, downloads in the background, verifies SHA-256 hashes
@@ -166,7 +171,7 @@ be rejected if a future app version changes its trusted catalog; use matching pa
 Each release includes `SHA256SUMS.txt` and build reports. For example, on Windows:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.7.0-windows-x64.exe
+Get-FileHash -Algorithm SHA256 .\VoxLoom-Studio-0.8.0-windows-x64.exe
 ```
 
 Compare the result with the matching filename in `SHA256SUMS.txt`. On Linux use

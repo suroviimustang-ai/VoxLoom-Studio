@@ -1,10 +1,11 @@
-"""Build-time downloads only; installed applications never download weights."""
+"""Prepare verified Whisper, DeepFilterNet and SQUIM weights for full builds."""
 
 import argparse
 import hashlib
 import json
 import os
 import shutil
+import sys
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -80,6 +81,16 @@ def main():
         with (target / name).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
                 raise ValueError(f"Checksum mismatch: DeepFilterNet3/{name}")
+    sys.path.insert(0, str(ROOT))
+    from voxloom.model_downloads import catalog, fetch
+
+    for filename, record in catalog()["squim-objective"]["files"].items():
+        fetch(
+            record["url"],
+            ROOT / "models/squim-objective" / filename,
+            limit=record["bytes"],
+            expected=record,
+        )
     print("Offline models ready. FlexSED: run tools/prepare_flexsed.py.", flush=True)
 
 

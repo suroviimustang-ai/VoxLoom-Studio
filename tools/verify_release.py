@@ -88,6 +88,15 @@ base, _ = worker(
     samples,
 )
 assert "speech" in base["text"].lower(), base
+squim, _ = worker(
+    "squim-objective-offline",
+    dict(action="intelligibility", rate=info["rate"]),
+    samples,
+)
+assert any(
+    channel["medians"][0] is not None and 0 < channel["medians"][0] <= 1
+    for channel in squim["channels"]
+), squim
 transcript, _ = worker(
     "whisper-turbo-offline",
     dict(action="transcribe", rate=info["rate"], model="large-v3-turbo", language="en"),
