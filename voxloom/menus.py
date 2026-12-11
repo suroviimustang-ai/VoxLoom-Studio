@@ -106,6 +106,10 @@ class WorkspaceMenus:
             self.idle.append(action)
 
         self.process = self.menu(bar, tr("&Process"))
+        self.link(
+            self.process, "chain", tr("Processing chain…"), window.pipeline_button
+        )
+        self.process.addSeparator()
         for key, title, button in (
             ("clean", tr("&Clean audio"), window.clean_button),
             ("normalize", tr("&Normalize audio"), window.normalize_button),

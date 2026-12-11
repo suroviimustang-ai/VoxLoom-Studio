@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Build a filter sequence inside **Process → Processing chain…**. Start from the
+  original or a previous result and choose audio, speech markers, or a timed
+  transcript of every detected fragment. Select the recognizer in the same dialog.
+- Preserve earlier edits on other channels and outside a selection when starting
+  again from the original track. Keep speech and subtitle times relative to the file.
+
 ## 0.8.0 — 2026-12-10
 
 - Estimate speech intelligibility offline with SQUIM Objective. Compare original
