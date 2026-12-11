@@ -12,8 +12,7 @@ from voxloom.window import MainWindow
 
 
 @pytest.fixture
-def window(tmp_path):
-    app = W.QApplication.instance() or W.QApplication([])
+def window(tmp_path, app):
     settings = C.QSettings(str(tmp_path / "settings.ini"), C.QSettings.Format.IniFormat)
     initialize(app, settings)
     widget = MainWindow(settings)
@@ -25,6 +24,7 @@ def window(tmp_path):
     widget.deleteLater()
     settings.setValue("ui_language", "en")
     initialize(app, settings)
+    app.sendPostedEvents(None, C.QEvent.Type.DeferredDelete)
     app.processEvents()
 
 

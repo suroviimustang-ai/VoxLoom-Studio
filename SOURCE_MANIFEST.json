@@ -26,8 +26,8 @@
   },
   {
     "path": ".github/workflows/release.yml",
-    "bytes": 4813,
-    "sha256": "54b590cee5d220e7b9d27bf5529b08274eeb91f2d8cd96f9fa2d0634df3199e3"
+    "bytes": 4959,
+    "sha256": "2cec4f9b43b4102035f01d259edbdfbfe84be8c8d317f8e9f39c186e94c36355"
   },
   {
     "path": ".gitignore",
@@ -1135,6 +1135,11 @@
     "sha256": "e0098fab8868799d6d147ce07475f5f2160b8d14961a667c987ca1417dd683fe"
   },
   {
+    "path": "tests/conftest.py",
+    "bytes": 314,
+    "sha256": "31eb2c627c80acca2067602bc63b5cf2e3950bf83279e33e14ccdf5064220393"
+  },
+  {
     "path": "tests/test_audio.py",
     "bytes": 4641,
     "sha256": "05fcf158e72490e2dc14eb0ed555128cb36052d6f3b7cac7fe2c0e290cd964c6"
@@ -1161,8 +1166,8 @@
   },
   {
     "path": "tests/test_failure_recovery.py",
-    "bytes": 3169,
-    "sha256": "cf405c56d86343aa2ae58d23f90a63ec9ab6f938a546e5b36fc47399dd1bf32d"
+    "bytes": 2955,
+    "sha256": "fb75d21bf04263c26291a01c447d787359ca4e57be90537214d75167d973f3ee"
   },
   {
     "path": "tests/test_i18n.py",
@@ -1176,8 +1181,8 @@
   },
   {
     "path": "tests/test_menus.py",
-    "bytes": 29290,
-    "sha256": "906b8c27aebbe4a0a060ac48843622e219d776c17c1bf10be677e33dce4fb107"
+    "bytes": 29298,
+    "sha256": "1f3c49d4dc625b8f67c5d8b5f91616a19f731c7ed36c195a5ee15443afc83859"
   },
   {
     "path": "tests/test_model_downloads.py",
@@ -1216,8 +1221,8 @@
   },
   {
     "path": "tests/test_timeline.py",
-    "bytes": 2139,
-    "sha256": "293cfc416eddacc55218b86d32d461323db88170429352ecae3e985bdb2741fa"
+    "bytes": 2142,
+    "sha256": "df2faf9a577ad70f74fab23d0e2552848c0225cdfb76685a61d2efba3de55657"
   },
   {
     "path": "tests/test_vosk_speech.py",

@@ -1,17 +1,17 @@
 import numpy as np
 import pytest
-from PyQt6 import QtWidgets as W
+from PyQt6 import QtCore as C
 
 from voxloom.timeline import Timeline
 
 
 @pytest.fixture
-def timeline():
-    app = W.QApplication.instance() or W.QApplication([])
+def timeline(app):
     widget = Timeline()
     yield widget
     widget.close()
     widget.deleteLater()
+    app.sendPostedEvents(None, C.QEvent.Type.DeferredDelete)
     app.processEvents()
 
 

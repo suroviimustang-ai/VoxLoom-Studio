@@ -1,20 +1,12 @@
 import json
-import os
 from types import SimpleNamespace
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import pytest
-from PyQt6.QtCore import QCoreApplication
 
 from voxloom.files import write_text_atomic
 from voxloom.jobs import Job
 from voxloom.playback import Playback
 from voxloom.worker import execute
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QCoreApplication.instance() or QCoreApplication([])
 
 
 @pytest.mark.parametrize("response", ["{", "[]", '{"ok": "yes"}', '{"ok": true}'])

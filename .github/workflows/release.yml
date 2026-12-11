@@ -94,6 +94,9 @@ jobs:
           python -m venv .venv-ci
           python tools/ci_install.py
       - name: Build compact native bundle
+        env:
+          # Keep the active test name and native stderr in CI if a process aborts.
+          PYTEST_ADDOPTS: "-vv --capture=tee-sys"
         run: python tools/build_portable.py --compact
       - name: Download and verify synthetic speech fixture
         timeout-minutes: 8
