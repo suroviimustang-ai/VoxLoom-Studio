@@ -771,3 +771,211 @@ def test_chain_editor_uses_stage_units_not_current_mode(stereo_window):
     assert observed[0][0] == " dBFS" and "dBFS" in observed[0][1]
     assert window.pipeline_stages[0].request["target"] == -8
     dialog.close()
+
+
+def test_chain_editor_adds_single_steps_presets_and_bypass(stereo_window):
+    from PyQt6.QtTest import QTest
+
+    from voxloom.pipeline import PipelineDialog
+
+    window = stereo_window
+    dialog = PipelineDialog(window)
+    dialog.show()
+
+    def click(button):
+        QTest.mouseClick(button, C.Qt.MouseButton.LeftButton)
+
+    assert not dialog.run_button.isEnabled() and dialog.hint.text()
+    dialog.filter.setCurrentIndex(dialog.filter.findData("peak"))
+    click(dialog.add_button)
+    assert window.pipeline_stages[0].request == dict(
+        action="normalize", mode="peak", target=-1
+    )
+    click(dialog.preset_button)
+    assert dialog.list.count() == 4 and dialog.list.currentRow() == 1
+    click(dialog.buttons[0])
+    assert window.pipeline_stages[0].request["method"] == "spectral"
+    dialog.list.item(0).setCheckState(C.Qt.CheckState.Unchecked)
+    assert not window.pipeline_stages[0].enabled
+    click(dialog.buttons[3])
+    assert dialog.list.count() == 3 and dialog.run_button.isEnabled()
+    window.result = window.source.copy()
+    window.a_b.setCurrentIndex(1)
+    second = PipelineDialog(window)
+    assert (
+        second.input_track.currentData() == "original"
+        and second.input_track.model().item(1).isEnabled()
+    )
+    second.close()
+    dialog.close()
+
+
+def test_chain_checks_model_before_processing(stereo_window, monkeypatch):
+    from voxloom import processing
+    from voxloom.pipeline import PipelineDialog
+
+    monkeypatch.setattr(processing, "whisper_ready", lambda _: False)
+    window = stereo_window
+    dialog = PipelineDialog(window)
+    dialog.outcome.setCurrentIndex(dialog.outcome.findData("text"))
+    assert not dialog.run_button.isEnabled() and "Models" in dialog.hint.text()
+    dialog.add_filter()
+    window.error = Mock()
+    window.run_job = Mock()
+    window.run_pipeline("text", "original")
+    window.error.assert_called_once()
+    window.run_job.assert_not_called()
+    dialog.recognizer.setCurrentIndex(dialog.recognizer.findData("vosk"))
+    window.vosk_model_path = ""
+    dialog.refresh_buttons()
+    assert not dialog.run_button.isEnabled() and "folder" in dialog.hint.text()
+    dialog.outcome.setCurrentIndex(dialog.outcome.findData("speech"))
+    assert dialog.run_button.isEnabled()
+    dialog.close()
+
+
+def test_missing_filter_model_is_named_and_can_be_bypassed(stereo_window, monkeypatch):
+    from voxloom import model_downloads, model_manager
+    from voxloom.pipeline import PipelineDialog
+
+    window = stereo_window
+    monkeypatch.setattr(model_downloads, "ready", lambda key: False)
+    window.add_pipeline_stage("denoise", "deepfilter")
+    window.add_pipeline_stage("normalize", "peak")
+    dialog = PipelineDialog(window)
+    assert not dialog.run_button.isEnabled() and "DeepFilterNet3" in dialog.hint.text()
+    dialog.list.item(0).setCheckState(C.Qt.CheckState.Unchecked)
+    assert dialog.run_button.isEnabled()
+    dialog.list.item(0).setCheckState(C.Qt.CheckState.Checked)
+    show = Mock()
+    monkeypatch.setattr(model_manager, "show_model_manager", show)
+    dialog.models_button.click()
+    show.assert_called_once_with(window, "DeepFilterNet3")
+    assert len(window.pipeline_stages) == 2
+    dialog.close()
+
+
+def test_chain_cap_and_repeated_filter_settings_are_independent(
+    stereo_window, monkeypatch
+):
+    from voxloom.pipeline import PipelineDialog
+
+    window = stereo_window
+    dialog = PipelineDialog(window)
+    dialog.add_filter()
+    window.strength.setValue(20)
+    dialog.add_filter()
+    assert [s.request["strength"] for s in window.pipeline_stages] == [0.8, 0.2]
+    for _ in range(10):
+        dialog.add_preset()
+    assert dialog.list.count() == 32
+    window.error = Mock()
+    warn = Mock()
+    monkeypatch.setattr(W.QMessageBox, "warning", warn)
+    dialog.add_preset()
+    warn.assert_called_once()
+    dialog.add_filter()
+    window.error.assert_called_once()
+    assert dialog.list.count() == len(window.pipeline_stages) == 32
+    dialog.close()
+
+
+def test_repeat_runs_start_from_original_unless_result_chosen(
+    stereo_window, monkeypatch
+):
+    from voxloom.jobs import Job
+
+    window = stereo_window
+    window.add_pipeline_stage("denoise", "spectral")
+    start = Mock()
+    monkeypatch.setattr(Job, "start", start)
+    for track, fraction in [("original", 1.0), ("original", 1.0), ("result", 0.5)]:
+        window.run_pipeline("audio", track)
+        data = start.call_args.args[1]
+        np.testing.assert_array_equal(data, window.source * fraction)
+        window.job.finished.emit(dict(ok=True), data.copy() * 0.5)
+        np.testing.assert_array_equal(window.result, window.source * (fraction / 2))
+
+
+def test_chain_transcribes_clean_selection_and_retains_other_edits(
+    stereo_window, monkeypatch
+):
+    from voxloom import processing
+    from voxloom.jobs import Job
+    from voxloom.speech import Region
+
+    window = stereo_window
+    monkeypatch.setattr(processing, "whisper_ready", lambda _: True)
+    start = Mock()
+    monkeypatch.setattr(Job, "start", start)
+    original = window.source.copy()
+    previous = window.source.copy() * 0.3
+    window.result = previous
+    window.channel.setCurrentIndex(2)
+    window.select_range(0.02, 0.08)
+    outside = Region(0.09, 0.1, "outside")
+    window.regions = [
+        Region(0.01, 0.025, "old annotation"),
+        Region(0.04, 0.05),
+        outside,
+    ]
+    window.add_pipeline_stage("normalize", "peak")
+    window.run_pipeline("text", "original")
+    assert start.call_args.args[0]["action"] == "normalize"
+    np.testing.assert_array_equal(start.call_args.args[1], original[960:3840, 1:2])
+    window.job.finished.emit(dict(ok=True), original[960:3840, 1:2].copy() * 0.5)
+    assert start.call_args.args[0]["action"] == "detect"
+    np.testing.assert_array_equal(start.call_args.args[1], window.result[960:3840, 1:2])
+    window.job.finished.emit(dict(ok=True, regions=[dict(start=0.01, end=0.035)]), None)
+    request, audio = start.call_args.args[:2]
+    assert request["action"] == "transcribe" and len(request["regions"]) == 1
+    assert request["regions"][0]["start"] == pytest.approx(0.03)
+    assert request["regions"][0]["end"] == pytest.approx(0.055)
+    np.testing.assert_array_equal(audio, window.result[:, 1:2])
+    assert window.regions[-1] is outside and (
+        window.regions[0].start,
+        window.regions[0].end,
+    ) == (0.01, 0.02)
+    assert "old annotation" in window.transcript.toPlainText()
+    segment = dict(start=0.03, end=0.055, text="speech")
+    record = dict(index=0, **segment, ok=True, segments=[segment], completed=1, total=1)
+    window.job.progress.emit(record)
+    window.job.finished.emit(dict(ok=True, regions=[record], errors=0), None)
+    assert window.transcript.toPlainText().count("speech") == 1
+    assert (
+        window.transcript_segments == [segment] and window.regions[1].text == "speech"
+    )
+    assert window.selection == (0.02, 0.08) and window.transcribe_all.isChecked()
+    np.testing.assert_array_equal(window.result[:, 0], previous[:, 0])
+    np.testing.assert_array_equal(window.result[:960], previous[:960])
+    np.testing.assert_array_equal(window.source, original)
+    window.undo()
+    np.testing.assert_array_equal(window.result, previous)
+
+
+@pytest.mark.parametrize("outcome", ["silence", "cancel", "error"])
+def test_chain_skips_asr_when_detection_cannot_return_speech(
+    stereo_window, monkeypatch, outcome
+):
+    from voxloom import processing
+    from voxloom.jobs import Job
+    from voxloom.speech import Region
+
+    window = stereo_window
+    monkeypatch.setattr(processing, "whisper_ready", lambda _: True)
+    start = Mock()
+    monkeypatch.setattr(Job, "start", start)
+    window.error = Mock()
+    window.regions = [Region(0.01, 0.02)]
+    window.transcript.setPlainText("keep this transcript")
+    window.run_pipeline("text")
+    assert start.call_args.args[0]["action"] == "detect"
+    if outcome == "silence":
+        window.job.finished.emit(dict(ok=True, regions=[]), None)
+        assert not window.regions and "No speech" in window.message.text()
+    else:
+        window.job.cancelled = outcome == "cancel"
+        window.job.finished.emit(dict(ok=False, error="Interrupted"), None)
+        assert len(window.regions) == 1
+    assert window.job is None and start.call_count == 1
+    assert window.transcript.toPlainText() == "keep this transcript"

@@ -74,23 +74,34 @@ class PipelineDialog(W.QDialog):
         layout = W.QVBoxLayout(self)
         note = W.QLabel(
             tr(
-                "Each enabled stage processes the previous result. Add filters from Cleanup or normalization from Level using Add stage."
+                "Choose an input, add filters in the order you want, then choose what to produce."
             )
         )
         note.setWordWrap(True)
         layout.addWidget(note)
-        scope = W.QLabel(
+        inputs = W.QHBoxLayout()
+        self.input_track = W.QComboBox()
+        for i in range(window.a_b.count()):
+            self.input_track.addItem(window.a_b.itemText(i), window.a_b.itemData(i))
+        self.input_track.model().item(1).setEnabled(window.result is not None)
+        self.input_track.setToolTip(
             tr(
-                "Input: {v0} · {v1} · {v2}",
-                v0=window.a_b.currentText(),
-                v1=window.channel.currentText(),
-                v2=window.selection_label.text(),
+                "Start from A to compare repeat runs. Choose B to apply this chain to your previous result."
             )
         )
+        input_label = W.QLabel(tr("Start from"))
+        input_label.setBuddy(self.input_track)
+        inputs.addWidget(input_label)
+        inputs.addWidget(self.input_track)
+        scope = W.QLabel(
+            f"{window.channel.currentText()} · {window.selection_label.text()}"
+        )
         scope.setWordWrap(True)
-        layout.addWidget(scope)
+        inputs.addWidget(scope, 1)
+        layout.addLayout(inputs)
         presets = W.QHBoxLayout()
         self.preset = W.QComboBox()
+        self.preset.setAccessibleName(tr("Starter preset"))
         for title, key in [
             (tr("Gentle speech cleanup"), "gentle"),
             (tr("Mains hum · 50 Hz"), "hum"),
@@ -103,11 +114,37 @@ class PipelineDialog(W.QDialog):
             )
         )
         presets.addWidget(self.preset, 1)
-        add_preset = W.QPushButton(tr("Add preset"))
-        add_preset.clicked.connect(self.add_preset)
-        presets.addWidget(add_preset)
+        self.preset_button = W.QPushButton(tr("Add preset"))
+        self.preset_button.clicked.connect(self.add_preset)
+        presets.addWidget(self.preset_button)
         layout.addLayout(presets)
+        filters = W.QHBoxLayout()
+        self.filter = W.QComboBox()
+        self.filter.setAccessibleName(tr("Step to add"))
+        for control in (window.method, window.norm_mode):
+            for i in range(control.count()):
+                self.filter.addItem(control.itemText(i), control.itemData(i))
+                tip = (
+                    control.itemData(i, C.Qt.ItemDataRole.ToolTipRole)
+                    or control.toolTip()
+                )
+                self.filter.setItemData(
+                    self.filter.count() - 1, tip, C.Qt.ItemDataRole.ToolTipRole
+                )
+        self.filter.currentIndexChanged.connect(
+            lambda i: self.filter.setToolTip(
+                self.filter.itemData(i, C.Qt.ItemDataRole.ToolTipRole)
+            )
+        )
+        self.filter.setCurrentIndex(window.method.currentIndex())
+        self.filter.setToolTip(self.filter.currentData(C.Qt.ItemDataRole.ToolTipRole))
+        filters.addWidget(self.filter, 1)
+        self.add_button = W.QPushButton(tr("Add step"))
+        self.add_button.clicked.connect(self.add_filter)
+        filters.addWidget(self.add_button)
+        layout.addLayout(filters)
         self.list = W.QListWidget()
+        self.list.setAccessibleName(tr("Processing steps in order"))
         self.list.setMinimumHeight(100)
         self.list.itemChanged.connect(self.toggle)
         self.list.currentRowChanged.connect(self.refresh_buttons)
@@ -126,19 +163,85 @@ class PipelineDialog(W.QDialog):
             row.addWidget(button)
             self.buttons.append(button)
         layout.addLayout(row)
+        results = W.QHBoxLayout()
+        output_label = W.QLabel(tr("After the filters"))
+        results.addWidget(output_label)
+        self.outcome = W.QComboBox()
+        output_label.setBuddy(self.outcome)
+        self.outcome.addItem(tr("Finish with audio"), "audio")
+        self.outcome.addItem(tr("Mark speech on the waveform"), "speech")
+        self.outcome.addItem(tr("Mark speech and transcribe every fragment"), "text")
+        self.outcome.setCurrentIndex(self.outcome.findData(window.pipeline_outcome))
+        results.addWidget(self.outcome, 1)
+        layout.addLayout(results)
+        self.asr_row = W.QWidget()
+        choices = W.QHBoxLayout(self.asr_row)
+        choices.setContentsMargins(0, 0, 0, 0)
+        self.recognizer, self.model, self.language = [W.QComboBox() for _ in range(3)]
+        for copy, source, title in (
+            (self.recognizer, window.asr_backend, tr("Speech recognizer")),
+            (self.model, window.asr_model, tr("Model")),
+            (self.language, window.language, tr("Spoken language")),
+        ):
+            for i in range(source.count()):
+                copy.addItem(source.itemText(i), source.itemData(i))
+            copy.setCurrentIndex(source.currentIndex())
+            copy.setAccessibleName(title)
+            copy.setToolTip(source.toolTip())
+            copy.currentIndexChanged.connect(source.setCurrentIndex)
+            choices.addWidget(copy)
+        self.vosk_folder = W.QPushButton(tr("Model folder…"))
+        self.vosk_folder.clicked.connect(self.choose_vosk)
+        choices.addWidget(self.vosk_folder)
+        choices.addStretch()
+        layout.addWidget(self.asr_row)
+        self.hint = W.QLabel()
+        self.hint.setWordWrap(True)
+        layout.addWidget(self.hint)
         footer = W.QDialogButtonBox()
+        self.models_button = footer.addButton(
+            tr("Models…"), W.QDialogButtonBox.ButtonRole.ActionRole
+        )
+        self.models_button.clicked.connect(self.open_models)
         self.run_button = footer.addButton(
             tr("Run chain"), W.QDialogButtonBox.ButtonRole.AcceptRole
         )
+        self.run_button.setObjectName("primary")
         footer.addButton(W.QDialogButtonBox.StandardButton.Close)
         footer.accepted.connect(self.run)
         footer.rejected.connect(self.reject)
         layout.addWidget(footer)
+        self.outcome.currentIndexChanged.connect(self.refresh_buttons)
+        self.recognizer.currentIndexChanged.connect(self.refresh_buttons)
+        self.model.currentIndexChanged.connect(self.refresh_buttons)
         self.rebuild()
         self.resize(
             min(620, window.screen().availableGeometry().width() - 32),
-            min(420, window.screen().availableGeometry().height() - 32),
+            min(480, window.screen().availableGeometry().height() - 40),
         )
+
+    def add_filter(self):
+        key = self.filter.currentData()
+        action = "normalize" if key in ("peak", "lufs") else "denoise"
+        if self.window.add_pipeline_stage(action, key):
+            self.rebuild(len(self.window.pipeline_stages) - 1)
+
+    def open_models(self):
+        from .model_manager import show_model_manager
+
+        model, _ = self.window.chain_model_issue(self.outcome.currentData())
+        if (
+            model is None
+            and self.outcome.currentData() == "text"
+            and self.recognizer.currentData() == "whisper"
+        ):
+            model = f"whisper-{self.model.currentText()}"
+        self.accept()
+        show_model_manager(self.window, model)
+
+    def choose_vosk(self):
+        self.window.choose_vosk_model()
+        self.refresh_buttons()
 
     def rebuild(self, selected=0):
         blocker = C.QSignalBlocker(self.list)
@@ -173,10 +276,36 @@ class PipelineDialog(W.QDialog):
             button.setEnabled(index >= 0)
         self.buttons[0].setEnabled(index > 0)
         self.buttons[1].setEnabled(0 <= index < self.list.count() - 1)
+        outcome = self.outcome.currentData()
+        self.window.pipeline_outcome = outcome
+        text = outcome == "text"
+        whisper = self.recognizer.currentData() == "whisper"
+        self.asr_row.setVisible(text)
+        self.model.setVisible(whisper)
+        self.language.setVisible(whisper)
+        self.vosk_folder.setVisible(not whisper)
+        self.vosk_folder.setToolTip(self.window.vosk_model_path)
+        _, missing = self.window.chain_model_issue(outcome)
+        self.models_button.setVisible(text or bool(missing))
+        has_filters = any(s.enabled for s in self.window.pipeline_stages)
+        if missing:
+            hint = missing
+        elif outcome != "audio":
+            hint = tr(
+                "Speech markers within the chosen range come from the final audio."
+            )
+        elif not has_filters:
+            hint = tr("Add a preset or a step, or enable a step in the list.")
+        else:
+            hint = ""
+        self.hint.setText(hint)
+        self.hint.setVisible(bool(hint))
         self.run_button.setEnabled(
             self.window.source is not None
-            and any(s.enabled for s in self.window.pipeline_stages)
+            and not missing
+            and (outcome != "audio" or has_filters)
         )
+        self.run_button.setDefault(True)
 
     def toggle(self, item):
         self.window.pipeline_stages[self.list.row(item)].enabled = (
@@ -290,4 +419,6 @@ class PipelineDialog(W.QDialog):
 
     def run(self):
         self.accept()
-        self.window.run_pipeline()
+        self.window.run_pipeline(
+            self.outcome.currentData(), self.input_track.currentData()
+        )

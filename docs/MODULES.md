@@ -98,6 +98,18 @@ measures the recognizer's word and character error rates. See the project's
 [strong-noise comparison](STRONG_NOISE_DEMO.md) for an example of how the
 intelligibility prediction and recognition errors can rank filters differently.
 
+### Measuring a room or a transmission system
+
+The SQUIM feature accepts an ordinary speech recording. The following acoustic
+measures require additional measurements:
+
+| Measure | Required input and interpretation |
+| --- | --- |
+| STI / STIPA | Use a calibrated test signal through the transmission path. An indirect STI calculation can use an appropriate impulse response with speech and noise levels under the method's conditions. The index ranges from 0 to 1. [IEC 60268-16](https://webstore.iec.ch/en/publication/26771) |
+| RASTI | A legacy, two-band STI method using the 500 Hz and 2 kHz bands. It is mainly relevant to historical comparisons. [Brüel & Kjær measurement note](https://www.bksv.com/-/media/literature/Application-Note/bo0521.ashx) |
+| C50 / C80 | Use a measured room impulse response aligned to the direct arrival. Compare energy in the first 50 ms (speech) or 80 ms (music) with the remaining energy, in dB. [Python Acoustics implementation](https://github.com/python-acoustics/python-acoustics/blob/master/acoustics/room.py) |
+| %ALcons | The percentage of consonants lost in an articulation test. The Peutz method estimates it from room and source conditions. A checked transcript measures a recognizer's errors separately. [ETH Zürich room acoustics notes, §7.2](https://people.ee.ethz.ch/~isistaff/courses/ak2/skriptA2-english.pdf#page=97) |
+
 ## Vosk
 
 Vosk is an additional offline recognizer, alongside Whisper. It uses a separate

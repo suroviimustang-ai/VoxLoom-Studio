@@ -34,6 +34,10 @@ processed recording. Open **Models → SQUIM Objective → Download and install*
 once, then choose **Process → Speech intelligibility…** to compare the same
 speech excerpts on each channel.
 
+In the development version, **Process → Processing chain…** lets you clean a
+recording, mark its speech and transcribe every detected fragment in one run.
+You can also finish with audio or speech markers. [Processing chain walkthrough](docs/CLEANUP_GUIDE.md#processing-chains)
+
 ## First launch
 
 1. Download the app for your system: [Windows EXE](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-windows-x64.exe), [Ubuntu AppImage](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-linux-x86_64.AppImage), or [macOS Apple Silicon DMG](https://github.com/suroviimustang-ai/VoxLoom-Studio/releases/download/v0.8.0/VoxLoom-Studio-0.8.0-macos-arm64.dmg).
